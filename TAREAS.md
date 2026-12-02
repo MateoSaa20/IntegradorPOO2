@@ -45,10 +45,10 @@
 
 | # | Tarea | Skill AIUP | Commit | Hecha por | Fecha |
 |---|-------|-----------|--------|-----------|-------|
-| 0.1 | Leer `ejecutar.md` y probar `ejecutar.sh` (ver qué argumento lleva `/implement`) | — | — | | |
-| 0.2 | Crear `registro/` | — | 🔧 `chore: carpeta registro` | | |
-| 0.3 | `pom.xml`: agregar `maven-failsafe-plugin` (para las `*IT`) y la dependencia `archunit-junit5` (test) | — (los skills no tocan el pom) | 🔧 `build: failsafe y archunit` | | |
-| 0.4 | `./mvnw verify` (compila, todavía sin pruebas) + merge | — | 🔀 | | |
+| 0.1 | Leer `ejecutar.md` y probar `ejecutar.sh` (ver qué argumento lleva `/implement`) | — | — |Saavedra Mateo|2026-12-02|
+| 0.2 | Crear `registro/` | — | 🔧 `chore: carpeta registro` |Saavedra Mateo|2026-12-02|
+| 0.3 | `pom.xml`: agregar `maven-failsafe-plugin` (para las `*IT`) y la dependencia `archunit-junit5` (test) | — (los skills no tocan el pom) | 🔧 `build: failsafe y archunit` |Saavedra Mateo|2026-12-02 |
+| 0.4 | `./mvnw verify` (compila, todavía sin pruebas) + merge | — | 🔀 |Saavedra Mateo |2026-12-02|
 
 ### Fase 1 — Paquetes por capa
 
@@ -56,13 +56,13 @@ Hoy: `alta`, `inscribir`, `cancelar`, `consultar`, `inicio`. Ciclo: `alta.Taller
 
 | # | Tarea | Skill AIUP | Commit | Hecha por | Fecha |
 |---|-------|-----------|--------|-----------|-------|
-| 1.1 | Escribir `docs/adr/ADR-005.md`: paquetes `controlador`, `servicio`, `modelo`, `repositorio`, `dto` | — (ADR a mano) | 📝 junto con 1.2–1.3 | | |
-| 1.2 | `AGENTS.md`: reemplazar "Un paquete por caso de uso" | — | 📝 junto con 1.1 | | |
-| 1.3 | `.opencode/skills/implement/SKILL.md`: reemplazar "Un paquete por caso de uso" (sección Backend) y "seguí sus paquetes" | — | 📝 `docs: ADR-005 paquetes por capa` | | |
-| 1.4 | Reorganizar el código | `/implement` | 🤖 `/implement` | | |
-| 1.5 | Revisar que el diff tenga **solo** clases movidas e imports | — | — | | |
-| 1.6 | Prueba ArchUnit: sin ciclos y cada capa usa solo las que le corresponden | — (a mano) | 🔧 `test: ArchUnit capas y ciclos` | | |
-| 1.7 | `./mvnw verify` + merge | — | 🔀 | | |
+| 1.1 | Escribir `docs/adr/ADR-005.md`: paquetes `controlador`, `servicio`, `modelo`, `repositorio`, `dto` | — (ADR a mano) | 📝 junto con 1.2–1.3 | Saavedra Mateo |2026-12-02|
+| 1.2 | `AGENTS.md`: reemplazar "Un paquete por caso de uso" | — | 📝 junto con 1.1 |Saavedra Mateo |2026-12-02|
+| 1.3 | `.opencode/skills/implement/SKILL.md`: reemplazar "Un paquete por caso de uso" (sección Backend) y "seguí sus paquetes" | — | 📝 `docs: ADR-005 paquetes por capa` |Saavedra Mateo |2026-12-02|
+| 1.4 | Reorganizar el código | `/implement` | 🤖 `/implement` |Saavedra Mateo |2026-12-02|
+| 1.5 | Revisar que el diff tenga **solo** clases movidas e imports | — | — |Saavedra Mateo |2026-12-02|
+| 1.6 | Prueba ArchUnit: sin ciclos y cada capa usa solo las que le corresponden | — (a mano) | 🔧 `test: ArchUnit capas y ciclos` |Saavedra Mateo |2026-12-02|
+| 1.7 | `./mvnw verify` + merge | — | 🔀 |Saavedra Mateo |2026-12-02|
 
 ### Fase 2 — Red de pruebas
 
