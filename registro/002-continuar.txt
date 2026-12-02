@@ -1,0 +1,73 @@
+Comando: continuar ses_dc70a8b18ffeGK475QgWMR4xV6: Reorganizá todos los paquetes existentes del proyecto (alta, inscribir, cancelar, consultar e inicio) en los paquetes por capa definidos en ADR-005 (controlador, servicio, modelo, repositorio y dto) para UC-001, UC-002, UC-003, UC-004 y el inicio, sin cambiar ningún comportamiento ni la base de datos.
+Modelo: opencode/deepseek-v4.1-flash-free
+Inicio: 2026-12-02 19:53:20
+Fin: 2026-12-02 19:54:42  código de salida: 0
+
+[bash] find . -path ./target -prune -o -type f \( -name "*.java" -o -name "*.jte" -o -name "*.sql" \) -print | sort -> completed
+[bash] find docs -path '*/adr/*' -name '*.md' | sort; echo '---'; cat docs/architecture/decisions/ADR-005* 2>/dev/null; find docs -iname '*005*' -> completed
+[bash] cat docs/adr/ADR-005.md; echo '===='; cat pom.xml -> completed
+[bash] for f in src/main/java/edu/unam/talleres/*/*.java src/main/java/edu/unam/talleres/*.java; do echo "===== $f"; cat "$f"; done -> completed
+[bash] find src/test -type f 2>/dev/null | sort; echo '---'; grep -rn "edu.unam.talleres" src/test 2>/dev/null | head -100 -> completed
+[bash] for f in src/main/jte/*/*.jte; do echo "===== $f"; cat "$f"; done -> completed
+[bash] cd src/main/java/edu/unam/talleres && mkdir -p controlador servicio modelo repositorio dto && \
+git mv alta/TallerController.java controlador/TallerController.java && \
+git mv inscribir/InscripcionController.java controlador/InscripcionController.java && \
+git mv cancelar/CancelacionController.java controlador/CancelacionController.java && \
+git mv consultar/ConsultaController.java controlador/ConsultaController.java && \
+git mv inicio/InicioController.java controlador/InicioController.java && \
+git mv alta/TallerService.java servicio/TallerService.java && \
+git mv inscribir/InscripcionService.java servicio/InscripcionService.java && \
+git mv cancelar/CancelacionService.java servicio/CancelacionService.java && \
+git mv consultar/ConsultaService.java servicio/ConsultaService.java && \
+git mv alta/Taller.java modelo/Taller.java && \
+git mv inscribir/Inscripcion.java modelo/Inscripcion.java && \
+git mv alta/TallerException.java modelo/TallerException.java && \
+git mv inscribir/InscripcionException.java modelo/InscripcionException.java && \
+git mv alta/TallerRepository.java repositorio/TallerRepository.java && \
+git mv inscribir/InscripcionRepository.java repositorio/InscripcionRepository.java && \
+git mv alta/FormularioAltaTaller.java dto/FormularioAltaTaller.java && \
+git mv inscribir/FormularioInscripcion.java dto/FormularioInscripcion.java && \
+git mv inscribir/TallerOpcion.java dto/TallerOpcion.java && \
+git mv cancelar/FormularioCancelacion.java dto/FormularioCancelacion.java && \
+git mv cancelar/InscripcionOpcion.java dto/InscripcionOpcion.java && \
+git mv consultar/ConsultaFormulario.java dto/ConsultaFormulario.java && \
+git mv consultar/InscriptoOpcion.java dto/InscriptoOpcion.java && \
+rmdir alta inscribir cancelar consultar inicio 2>/dev/null; find . -type d | sort -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/modelo/Taller.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/modelo/Inscripcion.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/modelo/TallerException.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/modelo/InscripcionException.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/repositorio/TallerRepository.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/repositorio/InscripcionRepository.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/dto/FormularioAltaTaller.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/dto/FormularioInscripcion.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/dto/TallerOpcion.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/dto/FormularioCancelacion.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/dto/InscripcionOpcion.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/dto/ConsultaFormulario.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/dto/InscriptoOpcion.java -> completed
+[write] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/dto/ConsultaResultado.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/servicio/TallerService.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/servicio/InscripcionService.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/servicio/CancelacionService.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/servicio/ConsultaService.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/servicio/ConsultaService.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/controlador/TallerController.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/controlador/InscripcionController.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/controlador/CancelacionController.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/controlador/ConsultaController.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/controlador/InicioController.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/jte/alta/formulario.jte -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/jte/inscribir/formulario.jte -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/jte/cancelar/formulario.jte -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/jte/consultar/inscriptos.jte -> completed
+[bash] grep -rn "edu\.unam\.talleres\.\(alta\|inscribir\|cancelar\|consultar\|inicio\)" src || true; echo '--- packages'; grep -rh "^package " src/main/java | sort | uniq -c -> completed
+[bash] mvn -q test-compile -> completed
+[bash] git status --short; echo '---'; git diff --stat -> completed
+Reorganicé el código en `controlador`, `servicio`, `modelo`, `repositorio` y `dto` según ADR-005:
+
+- Controladores, servicios, entidades/excepciones, repositorios y formularios/DTOs movidos a sus capas; `ConsultaResultado` pasó de record anidado en el servicio a `dto.ConsultaResultado`.
+- Actualicé imports y los `@param` de las plantillas JTE. No cambié rutas HTTP, vistas, nombres de plantillas, lógica ni migraciones.
+- `mvn -q test-compile` compila correctamente.
+
+Sesión: ses_dc70a8b18ffeGK475QgWMR4xV6
