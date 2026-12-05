@@ -1,0 +1,74 @@
+Comando: /playwright-test UC-002
+Modelo: opencode/deepseek-v4.1-flash-free
+Inicio: 2026-12-05 13:35:47
+Fin: 2026-12-05 13:40:28  código de salida: 0
+
+I'll load the skill first.
+
+[skill]  -> completed
+[grep] playwright -> completed
+[shell] ls docs/use_cases/ && ls src/test/java -R | head -50 -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[shell] ls -R src/main/java/edu/unam/talleres src/main/resources | head -80 -> completed
+[shell] find src -name "*.jte" | head -20; echo ---; cat src/main/java/edu/unam/talleres/controlador/InscripcionController.java -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[shell] ls docs/adr/ 2>/dev/null; ls docs/; git status --short; git log --oneline -5 -> completed
+[shell] ls registro/; echo ---; cat registro/009-playwright-test-UC-002.txt; echo ---; head -40 docs/adr/ADR-002.md 2>/dev/null || ls docs/adr -> completed
+[read]  -> completed
+[shell] head -12 docs/adr/ADR-00*.md; echo ===; grep -rn -i "playwright\|A4\|optimista" docs/pantalla.md docs/requirements.md | head -20 -> completed
+[shell] cat src/main/resources/application.properties; echo ===; sed -n '1,120p' pom.xml -> completed
+[read]  -> completed
+[shell] grep -n -A25 -i "inscribir" docs/pantalla.md | head -60 -> completed
+[read]  -> completed
+[read]  -> completed
+[shell] cat docs/pantalla.md; echo =====; sed -n '1,80p' README.md -> completed
+[shell] find .opencode/skills/playwright-test -type f | head -20 -> completed
+[read]  -> completed
+[shell] cat src/main/resources/db/migration/V002__create_inscripcion_table.sql; grep -n "failsafe\|surefire" -A6 pom.xml | head -60 -> completed
+Now I'll write the browser test.
+
+[write]  -> completed
+[shell] ./mvnw -q verify -Dit.test=UC002InscribirUnParticipanteIT -Dsurefire.skip=true 2>&1 | tail -60 -> completed
+[shell] cat target/failsafe-reports/failsafe-summary.xml; echo ---; grep -h "Tests run" target/failsafe-reports/*.txt 2>/dev/null; ls target/failsafe-reports/ -> completed
+[shell] ./mvnw verify 2>&1 | grep -E "Tests run|BUILD|ERROR" | tail -20; echo ---; cat target/failsafe-reports/failsafe-summary.xml | grep -E "completed|failures|errors" -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[shell] git status --short -> completed
+Listo. `UC-002` quedó probado en el navegador real.
+
+**Qué hice**
+- Leí `docs/use_cases/UC-002-inscribir-un-participante.md` (Status: `Approved`) y la pantalla `src/main/jte/inscribir/formulario.jte`.
+- Creé `src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteIT.java` con `RANDOM_PORT` y `com.microsoft.playwright`. No toqué `pom.xml` ni `**Status:**`.
+- Reutilicé `TestDeCasoDeUso`. La precondición «existe un taller abierto» se siembra manejando la propia pantalla de UC-001, y el cupo se llena inscribiendo por la pantalla; `jdbc` queda solo para afirmar el estado final. Localizadores por rol y por etiqueta, sin `waitForTimeout`.
+
+**Los cinco tests**
+1. Flujo principal: taller Yoga cupo 2 → inscribe a Ana Pérez → «Participante inscripto.» y fila `VIGENTE` en el taller elegido (BR-004).
+2. A1: sin nombre → alerta en español y se conservan documento y taller; sin documento → alerta y se conserva el nombre; cero inscripciones (BR-001).
+3. A2: cupo 1 ya ocupado por Beto → «El taller ya no tiene lugar.», sin fila nueva (BR-002).
+4. A3: mismo documento con otro nombre → «La persona ya está inscripta en el taller.»; prueba que reconoce por documento (BR-003).
+5. A5: abandona y vuelve → campos vacíos, cero inscripciones.
+
+**A4 (el taller cambió durante la confirmación)**: requiere una escritura concurrente sobre el mismo taller, y ninguna sesión de navegador la produce de forma determinista. Ya está cubierto por `UC002InscribirUnParticipanteCambioDeTallerTest` con el servicio reemplazado. Lo dejé escrito en el Javadoc del IT para que la omisión sea visible, no silenciosa.
+
+**Verificación**
+- `./mvnw verify -Dit.test=UC002InscribirUnParticipanteIT -Dsurefire.skip=true` → 5/5 OK.
+- `./mvnw verify` completo → 41 unitarios + 8 de integración, 0 fallos.
+
+`Risk: none` (solo pruebas). Dejé el archivo sin commitear, igual que `registro/009-playwright-test-UC-002.txt`.
+
+Siguiente: `/coverage-check UC-002`
+
+Sesión: ses_db8f032bfffenul3ZMMrP4jT7Q
