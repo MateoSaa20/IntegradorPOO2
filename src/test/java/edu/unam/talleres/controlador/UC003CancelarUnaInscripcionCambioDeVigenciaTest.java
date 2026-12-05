@@ -13,11 +13,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import java.util.List;
 
 import edu.unam.talleres.UseCase;
-import edu.unam.talleres.modelo.Inscripcion;
+import edu.unam.talleres.modelo.ConflictoDeConcurrenciaException;
 import edu.unam.talleres.servicio.CancelacionService;
 import edu.unam.talleres.soporte.TestDeCasoDeUso;
 import org.junit.jupiter.api.Test;
-import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 /**
@@ -36,7 +35,7 @@ class UC003CancelarUnaInscripcionCambioDeVigenciaTest extends TestDeCasoDeUso {
     @UseCase(id = "UC-003", scenario = "A1: La inscripción ya no está vigente", businessRules = {"BR-001"})
     void avisaQueLaInscripcionYaNoEstaVigenteYNoPersisteLaCancelacion() throws Exception {
         when(cancelaciones.vigentes()).thenReturn(List.of());
-        doThrow(new ObjectOptimisticLockingFailureException(Inscripcion.class, 1L))
+        doThrow(new ConflictoDeConcurrenciaException(YA_NO_VIGENTE))
                 .when(cancelaciones).cancelar(any());
 
         mockMvc.perform(post("/inscripciones/cancelar").param("inscripcionId", "1"))
