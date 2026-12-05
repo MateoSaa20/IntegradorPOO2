@@ -11,7 +11,9 @@ import edu.unam.talleres.repositorio.InscripcionRepository;
 import edu.unam.talleres.repositorio.TallerRepository;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 
 @Service
 public class CancelacionService {
@@ -20,9 +22,13 @@ public class CancelacionService {
 
     private final InscripcionRepository inscripciones;
 
-    public CancelacionService(TallerRepository talleres, InscripcionRepository inscripciones) {
+    private final TransactionTemplate transacciones;
+
+    public CancelacionService(TallerRepository talleres, InscripcionRepository inscripciones,
+            PlatformTransactionManager transactionManager) {
         this.talleres = talleres;
         this.inscripciones = inscripciones;
+        this.transacciones = new TransactionTemplate(transactionManager);
     }
 
     @Transactional(readOnly = true)
@@ -34,8 +40,18 @@ public class CancelacionService {
                 .toList();
     }
 
-    @Transactional
     public void cancelar(Long inscripcionId) {
+        try {
+            // ADR-008: la transacción se confirma dentro del servicio para traducir el
+            // conflicto de versión que aparece al confirmar (ADR-003).
+            transacciones.executeWithoutResult(estado -> cancelarEnTransaccion(inscripcionId));
+        } catch (ObjectOptimisticLockingFailureException ex) {
+            // UC-003 A1: al confirmar, la inscripción ya no está vigente por conflicto de concurrencia.
+            throw new ConflictoDeConcurrenciaException("La inscripción ya no está vigente.");
+        }
+    }
+
+    private void cancelarEnTransaccion(Long inscripcionId) {
         Inscripcion inscripcion = inscripcionId == null ? null
                 : inscripciones.findById(inscripcionId).orElse(null);
         if (inscripcion == null) {
@@ -46,12 +62,6 @@ public class CancelacionService {
         talleres.buscarParaInscribir(inscripcion.getTaller().getId());
         inscripcion.cancelar();
         inscripciones.save(inscripcion);
-        try {
-            talleres.flush();
-        } catch (ObjectOptimisticLockingFailureException ex) {
-            // UC-003 A1: al confirmar, la inscripción ya no está vigente por conflicto de concurrencia.
-            throw new ConflictoDeConcurrenciaException("La inscripción ya no está vigente.");
-        }
         // UC-003 BR-003: el lugar vuelve al cupo; la disponibilidad sale de contar
         // las vigentes, sin contador almacenado.
     }
