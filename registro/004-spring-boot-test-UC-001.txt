@@ -1,0 +1,94 @@
+Comando: /spring-boot-test UC-001
+Modelo: opencode/deepseek-v4.1-flash-free
+Inicio: 2026-12-05 13:03:02
+Fin: 2026-12-05 13:06:54  código de salida: 0
+
+I'll load the skill first.
+
+[skill]  -> completed
+Voy a leer la especificación de UC-001 y las convenciones existentes del proyecto.
+
+[glob] docs/use_cases/UC-001* -> completed
+[glob] src/test/**/*.java -> completed
+[glob] src/main/java/**/*.java -> completed
+[read]  -> completed
+[read]  -> completed
+Status: **Approved**. Sigo. Ahora leo el controlador, servicio, DTO y configuración de test.
+
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[grep] @interface UseCase -> completed
+[read]  -> completed
+[glob] src/main/resources/**/* -> completed
+[glob] src/main/jte/**/*.jte -> completed
+[read]  -> completed
+[glob] docs/adr/**/*.md -> completed
+[glob] src/test/resources/**/* -> completed
+[read]  -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && for f in docs/adr/*.md; do echo "===== $f"; head -40 "$f"; done -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && git status --short && git log --oneline -5 -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && ls registro/ 2>/dev/null | tail -20 && echo "---" && cat registro/004-spring-boot-test-UC-001.txt -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && cat registro/003-spring-boot-test-UC-001.txt -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && ls ~/.m2/repository/org/springframework/boot/ | grep -i -E "webmvc|test"  -> completed
+[shell] cd ~/.m2/repository/org/springframework/boot/spring-boot-webmvc-test && ls && for j in */*.jar; do echo "== $j"; unzip -l "$j" | grep -E "AutoConfigureMockMvc.class|MockMvcTester" | head -5; done -> completed
+[shell] cd ~/.m2/repository/org/springframework/spring-test && ls && unzip -l */spring-test-*.jar 2>/dev/null | grep -E "servlet/MockMvc.class|MockMvcRequestBuilders.class|MockMvcResultMatchers.class" | head -> completed
+[shell] cd ~/.m2/repository/org/springframework/boot && ls spring-boot-jdbc* 2>/dev/null; unzip -l spring-boot-jdbc/4.1.1/spring-boot-jdbc-4.1.1.jar 2>/dev/null | grep -E "JdbcTemplateAutoConfiguration|DataSourceAutoConfiguration" | head -> completed
+[shell] cd ~/.m2/repository/org/springframework/boot && grep -A3 "<artifactId>spring-boot-" spring-boot-starter-data-jpa/4.1.1/spring-boot-starter-data-jpa-4.1.1.pom | head -40 -> completed
+[shell] cd ~/.m2/repository/gg/jte && ls; find . -name "*.jar" | head;  -> completed
+[shell] cd /tmp/opencode && rm -rf jteview && mkdir jteview && cd jteview && unzip -o -q ~/.m2/repository/gg/jte/jte-spring-boot-starter-3/3.1.16/jte-spring-boot-starter-3-3.1.16.jar && find . -name "*.class" | head -20 && javap -p -c gg/jte/spring/*View*.class 2>/dev/null | head -60 -> error
+[shell] cd ~/.m2/repository/gg/jte/jte-spring-boot-starter-3/3.1.16 && unzip -l jte-spring-boot-starter-3-3.1.16.jar | grep -i view -> completed
+[shell] cd ~/.m2/repository/gg/jte/jte-spring-boot-starter-3/3.1.16 && javap -p -c -classpath jte-spring-boot-starter-3-3.1.16.jar gg.jte.springframework.boot.autoconfigure.JteView | sed -n '1,80p' -> completed
+[shell] cd ~/.m2/repository/org/springframework/boot/spring-boot-test/4.1.1 && unzip -l spring-boot-test-4.1.1.jar | grep -E "context/SpringBootTest.class|SpringBootConfiguration.class" -> completed
+Status `Approved`, sin bloqueo. No existe `@interface UseCase`, así que la creo (como manda el skill) y luego escribo el test.
+
+[write]  -> completed
+[write]  -> completed
+Ahora corro el test para verificar que pasa.
+
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && mvn -q -Dtest=UC001DarDeAltaUnTallerTest test 2>&1 | tail -60 -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && cat target/surefire-reports/*UC001*.txt -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && mvn -q test 2>&1 | grep -E "Tests run|ERROR|BUILD|FAIL" | tail -20 -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && grep -h "Tests run" target/surefire-reports/*.txt -> completed
+Todo verde: 25 tests, 0 fallos. Guardo el aprendizaje no obvio del proyecto en memoria.
+
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+Listo. Flujo completo del skill ejecutado.
+
+**Qué hice**
+
+- Leí `docs/use_cases/UC-001-dar-de-alta-un-taller.md`: **Status: Approved**, así que no hubo que preguntar nada ni toqué esa línea.
+- No existía `@interface UseCase`, la creé en `src/main/java/edu/unam/talleres/UseCase.java` con `id`, `scenario` (default `Main Success Scenario`) y `businessRules`.
+- Escribí `src/test/java/edu/unam/talleres/controlador/UC001DarDeAltaUnTallerTest.java`: `@SpringBootTest` + `@AutoConfigureMockMvc` + MockMvc contra `TallerController`, H2 en memoria con el esquema aplicado por Flyway (nada de `ddl-auto=create`).
+
+**Cobertura del caso (8 tests)**
+
+| Test | Escenario | Reglas |
+|---|---|---|
+| `daDeAltaElTallerAbierto` | Principal | BR-001, BR-002, BR-003 |
+| `abandonarElAltaNoDaDeAltaNingunTaller` | A2 | — |
+| `exigeElNombreYConservaLoIngresado` | A1 | BR-001 |
+| `exigeLaFecha` | A1 | BR-001 |
+| `rechazaLaFechaConFormatoInvalido` | A1 | BR-001 |
+| `rechazaLaFechaDeHoy` | A1 | BR-001 |
+| `rechazaElCupoNoNumerico` | A1 | BR-002 |
+| `rechazaElCupoMayorQueCien` | A1 | BR-002 |
+
+Cada alternativa verifica vista `alta/formulario`, el mensaje exacto de la regla, el eco de los datos ingresados y que **no** se persiste ningún taller. El flujo principal verifica redirección a `/talleres/nuevo`, el mensaje de confirmación y la fila real en `taller` (nombre, fecha, cupo) leída por `JdbcTemplate`, porque `Taller` no expone getters de fecha/cupo por ADR-002 y no quise tocar la entidad.
+
+**Resultado**: `Tests run: 25, Failures: 0, Errors: 0` (incluye ArchUnit y las unitarias de dominio).
+
+Dos detalles no obvios que vale la pena que tengas presentes: en Spring Boot 4.1.1 `@AutoConfigureMockMvc` se movió a `org.springframework.boot.webmvc.test.autoconfigure`, y como la H2 es compartida entre clases, la limpieza va en `@BeforeEach` con SQL (`inscripcion` antes que `taller`), no con rollback.
+
+`Risk: none` (solo agregué la anotación y la prueba; cero cambios de comportamiento).
+
+Siguiente: `/coverage-check UC-001`
+
+Sesión: ses_db90e2f5dffeILbakrT5nJW58z
