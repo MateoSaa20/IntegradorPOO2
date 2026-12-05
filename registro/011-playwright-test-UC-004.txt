@@ -1,0 +1,57 @@
+Comando: /playwright-test UC-004
+Modelo: opencode/deepseek-v4.1-flash-free
+Inicio: 2026-12-05 13:45:24
+Fin: 2026-12-05 13:48:13  código de salida: 0
+
+I'll load the skill first.
+
+[skill]  -> completed
+[glob] docs/use_cases/UC-004*.md -> completed
+[read]  -> completed
+[glob] src/test/java/**/*.java -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[glob] src/main/**/* -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[grep] playwright -> completed
+[glob] docs/**/adr/*.md -> completed
+[shell] for f in docs/adr/ADR-00*.md; do echo "=== $f"; grep -E '^#|^## ' "$f" | head -5; done -> completed
+[read]  -> completed
+[read]  -> completed
+[grep] verify|it.test|failsafe|mvn -> completed
+[shell] ls; ls docs; grep -rn "IT\b\|failsafe\|verify" --include=*.md . --exclude-dir=target --exclude-dir=.git | head -30 -> completed
+[grep] Consultar|inscriptos -> completed
+[read]  -> completed
+[write]  -> completed
+[shell] ./mvnw -q verify -Dit.test=UC004ConsultarInscriptosIT -Dtest=UC004ConsultarInscriptosTest -DfailIfNoTests=false 2>&1 | tail -40 -> completed
+[shell] ls -la target/failsafe-reports/ 2>/dev/null | tail -10; echo ---; grep -h "tests=" target/failsafe-reports/*.xml 2>/dev/null | sed 's/ timestamp.*//' | head -> completed
+[shell] cat target/failsafe-reports/2026-12-05T13-47-29_902-jvmRun1.dumpstream; echo ---; cat target/failsafe-reports/failsafe-summary.xml -> completed
+[shell] grep -h "tests=" target/surefire-reports/*.xml 2>/dev/null | sed -E 's/.*name="([^"]+)".*tests="([0-9]+)" errors="([0-9]+)" skipped="([0-9]+)" failures="([0-9]+)".*/\1 tests=\2 err=\3 skip=\4 fail=\5/' -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+Listo. Creé `src/test/java/edu/unam/talleres/controlador/UC004ConsultarInscriptosIT.java` (no existía, así que no hubo reconciliación), con Playwright sobre Spring Boot en `RANDOM_PORT`.
+
+**Qué prueba, leído de `docs/use_cases/UC-004-consultar-inscriptos.md` (Status: Approved):**
+
+| Test | Alcance | Qué afirma |
+|---|---|---|
+| `muestraLosInscriptosVigentesDelTallerElegido` | Steps 2-4, BR-001, BR-002 | el combo ofrece los talleres sin haber consultado; al elegir Yoga aparecen Ana Pérez/12345678 y Beto Gómez/20111222, Carla Ruiz (cancelada) no aparece, y la base no cambió |
+| `avisaQueElTallerNoTieneInscriptosVigentes` | A1 | taller con solo una inscripción cancelada → «El taller no tiene inscriptos vigentes.», sin tabla, datos intactos |
+| `abandonarLaConsultaNoMuestraInscriptosNiCambiaDatos` | A2 | elige el taller, se va a Inicio sin confirmar; al volver no hay inscriptos ni mensaje, datos intactos |
+
+Decisiones de diseño:
+- **Precondiciones por pantalla, no por SQL**: alta (UC-001), inscribir (UC-002) y cancelar (UC-003). El taller «sin vigentes» de A1 se arma cancelando por la pantalla de UC-003.
+- **Localizadores por rol/etiqueta**: `getByLabel("Taller")`, `getByRole(HEADING/CELL/BUTTON/LINK)`, y `hasCount(0)` para lo que NO debe verse.
+- **Sin `waitForTimeout`**, sin tocar `pom.xml` ni `**Status:**`.
+
+**Verificación observada:** `./mvnw verify -Dit.test=UC004ConsultarInscriptosIT -Dtest=UC004ConsultarInscriptosTest` → UC004 IT **3/3 verde** (failsafe) y la MockMvc de UC-004 **3/3 verde**, más el resto de la suite sin fallos. El «dumpstream» con el aviso de sistema operativo no soportado por Playwright es benigno (Chromium bajó y ejecutó).
+
+Siguiente: /coverage-check UC-004
+
+Sesión: ses_db8e763bcffeRIcUOt4aSVuEAh
