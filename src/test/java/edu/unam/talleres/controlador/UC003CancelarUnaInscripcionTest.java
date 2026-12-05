@@ -29,9 +29,11 @@ class UC003CancelarUnaInscripcionTest extends TestDeCasoDeUso {
 
     private static final String YA_NO_VIGENTE = "La inscripción ya no está vigente.";
 
-    private long siguienteTaller = 100;
+    // Las pruebas insertan con id explícito; el offset queda lejos del rango que alcanza la
+    // secuencia de Hibernate en una corrida (arranca en 1 y no se reinicia entre pruebas).
+    private long siguienteTaller = 1_000_000;
 
-    private long siguienteInscripcion = 500;
+    private long siguienteInscripcion = 1_000_000;
 
     @Test
     @UseCase(id = "UC-003", businessRules = {"BR-001", "BR-002", "BR-003"})
