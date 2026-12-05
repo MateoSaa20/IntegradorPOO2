@@ -1,0 +1,93 @@
+Comando: /coverage-check UC-002
+Modelo: opencode/deepseek-v4.1-flash-free
+Inicio: 2026-12-05 13:55:55
+Fin: 2026-12-05 13:58:29  código de salida: 0
+
+I'll load the skill first.
+
+[skill]  -> completed
+[glob] **/agents/uc-coverage.md -> completed
+[glob] docs/use_cases/UC-002* -> completed
+[read]  -> completed
+[glob] .opencode/agent/**/*.md -> completed
+[shell] ls ~/.config/opencode/agent 2>/dev/null; echo "---"; ls .opencode/agent 2>/dev/null; echo "---"; ls aiup-jte-jpa/.opencode/agent 2>/dev/null -> completed
+[shell] ls -la; echo "---"; cat opencode.json 2>/dev/null | head -80 -> completed
+[shell] find aiup-jte-jpa -maxdepth 3 -type d | head -50; echo "---"; ls .opencode -> completed
+[execute]  -> completed
+[execute]  -> completed
+[shell] ls ~/.config/opencode; echo "---"; ls ~/.config/opencode/agents 2>/dev/null; echo "--- config"; cat ~/.config/opencode/opencode.json 2>/dev/null | head -60 -> completed
+[shell] grep -n "agent" -A5 ~/.config/opencode/opencode.jsonc | head -60; echo "---"; ls ~/.config/opencode/skills | head -40 -> completed
+[shell] grep -n '"uc-coverage"\|uc-coverage' ~/.config/opencode/opencode.jsonc | head -> completed
+El agente `uc-coverage` no está registrado en este runtime (solo existe el archivo de checklist en `aiup-jte-jpa/agents/uc-coverage.md`), así que ejecuto la auditoría yo mismo, en modo solo lectura, siguiendo ese checklist al pie de la letra.
+
+Auditando UC-002, modo both.
+
+[read]  -> completed
+[shell] grep -n "FR-002\|NFR-001\|NFR-002\|C-001\|C-002\|C-003\|C-004" docs/requirements.md -> completed
+[shell] grep -rn "UC-002" --include=*.java --include=*.jte --include=*.sql --include=*.md src docs 2>/dev/null | head -50; echo "=== tree"; find src -type f | sort | head -100 -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[shell] grep -n -i "documento" docs/entity_model.md | head -20; echo "=== TestDeCasoDeUso"; sed -n 1,80p src/test/java/edu/unam/talleres/soporte/TestDeCasoDeUso.java -> completed
+## UC-002 Inscribir un participante — implementation and tests
+
+Implementation 24/25 · Tests 23/25 · Spec: `docs/use_cases/UC-002-inscribir-un-participante.md`
+
+| Unit | Description | Implementation | Test | Verdict |
+| --- | --- | --- | --- | --- |
+| Step 1 | El bedel solicita inscribir | marco.jte:30 · InscripcionController.java:25 | UC002InscribirUnParticipanteIT.java:172 | Covered |
+| Step 2 | Muestra los talleres abiertos | InscripcionService.java:27 · formulario.jte:17 | UC002InscribirUnParticipanteTest.java:166 | Covered |
+| Step 3 | Elige taller, ingresa nombre y documento | formulario.jte:17-33 | UC002InscribirUnParticipanteIT.java:77 | Covered |
+| Step 4 | Confirma la inscripción | InscripcionController.java:33 | UC002InscribirUnParticipanteIT.java:80 | Covered |
+| Step 5 | Deja vigente y confirma | InscripcionService.java:45 · Taller.java:72 · InscripcionController.java:39 | UC002InscribirUnParticipanteTest.java:50-57 | Covered |
+| A1 | Datos faltantes o inválidos | InscripcionController.java:41-43 · Inscripcion.java:42-51 | UC002InscribirUnParticipanteTest.java:60-122 · IT:90 | Covered |
+| A2 | Cupo completo | Taller.java:64-66 | UC002InscribirUnParticipanteTest.java:125-139 · IT:116 | Covered |
+| A3 | Documento ya inscripto | Taller.java:68-70 · InscripcionService.java:43-44 | UC002InscribirUnParticipanteTest.java:142-155 · IT:136 | Covered |
+| A4 | El taller cambió al confirmar | InscripcionController.java:45-49 · TallerRepository.java:19-21 | UC002InscribirUnParticipanteCambioDeTallerTest.java:33-47 | Covered |
+| A5 | El bedel abandona | InscripcionController.java:25-31 · formulario.jte:29-33 | UC002InscribirUnParticipanteTest.java:158-170 · IT:155 | Covered |
+| BR-001 | Datos obligatorios | Inscripcion.java:42-51 · InscripcionService.java:35-38 | UC002InscribirUnParticipanteTest.java:60-122 · IT:90 | Covered |
+| BR-002 | Cupo | Taller.java:64-66 | TallerTest.java:96-114 · UC002Test:125 | Covered |
+| BR-003 | Sin duplicados por documento | Taller.java:68-70 · InscripcionService.java:43-44 | TallerTest.java:116-125 · IT:143 | Covered |
+| BR-004 | Nace vigente | Inscripcion.java:55 | InscripcionTest.java:25-31 · UC002Test:55 · IT:84 | Covered |
+| Pre-1 | Taller abierto dado de alta por UC-001 | Taller.java:34-53 | IT:180-187 · UC002Test:172-177 | Covered |
+| Post-S-1 | Queda inscripto vigente en el taller | Inscripcion.java:55 | UC002InscribirUnParticipanteTest.java:56 | Covered |
+| Post-S-2 | Un lugar disponible menos | Taller.java:65 · InscripcionService.java:42 | UC002InscribirUnParticipanteTest.java:127-138 | Covered |
+| Post-F-1 | No se crea ninguna inscripción | InscripcionController.java:41-50 | UC002InscribirUnParticipanteTest.java:73,105,121,169 | Covered |
+| Post-F-2 | Las vigentes existentes no se modifican | Taller.java:63-72 | UC002InscribirUnParticipanteTest.java:137,153 | Covered |
+| NFR-001 | Respuesta < 2 s por página | Sin medición ni instrumentación | — | Partial |
+| NFR-002 | Rechazo en español, misma pantalla, sin perder datos | InscripcionController.java:41-50 | Solo A1 afirma la conservación (IT:102-111) | Partial |
+| C-001 | Java 21, Spring Boot, módulo único | pom.xml:30,5-10 | TestDeCasoDeUso.java:16 | Covered |
+| C-002 | JPA + H2 + Flyway, `validate`, `open-in-view=false` | application.properties:2-7 | TestDeCasoDeUso.java:16 | Covered |
+| C-003 | MVC + JTE + Bootstrap 5.3.3 en `layout/marco.jte` | pom.xml:80 · marco.jte:9 · formulario.jte:3 | IT:34 (contexto real y HTML renderizado) | Covered |
+| C-004 | Sin seguridad | pom.xml:32-99 | IT:172-178 navega sin autenticarse | Covered |
+
+### Gaps
+
+1. **NFR-002 solo está afirmado para A1.** Los tests de A2 (`UC002Test:125-139`, `IT:116-133`) y A3 (`UC002Test:142-155`, `IT:136-152`) verifican el mensaje y el estado de la base, pero nadie afirma que el nombre y el documento sigan en el formulario. Se cierra con `/spring-boot-test UC-002`.
+2. **NFR-001 no se mide en ningún lado.** El límite de 2 s es legible y no hay prueba ni instrumentación que lo acote en esta pantalla, que es `Partial` por definición. No lo cierra ninguno de los skills de prueba: requiere una medición explícita (corrida cronometrada o umbral en el IT), y nada en el código actual lo contradice.
+
+### Drift
+
+Sin deriva: no encontré campos, mensajes, pantallas ni métodos de test de UC-002 que la especificación ya no describa. El límite de 9 caracteres de `documento` (`Inscripcion.java:32`) está respaldado por `docs/entity_model.md:31`.
+
+### Suggested status
+
+`Implemented` queda justificado: no hay huecos de código. `Tested` no, porque los dos huecos son de prueba y nadie confirmó todavía que la suite pase (no la corrí, como manda el checklist).
+
+Cierre ofrecido: `/spring-boot-test UC-002` para el hueco de NFR-002. No lo ejecuto salvo que me lo pidas.
+
+Sesión: ses_db8ddc27dffe0rZKcBwtGXAGL5
