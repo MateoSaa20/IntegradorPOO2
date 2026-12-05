@@ -74,10 +74,10 @@ Hoy: `alta`, `inscribir`, `cancelar`, `consultar`, `inicio`. Ciclo: `alta.Taller
 | 2.4 | MockMvc UC-002 (principal, A1–A5) | `/spring-boot-test` | 🤖 `/spring-boot-test UC-002` | Juan Pablo Mencia | 2026-12-05 |
 | 2.5 | MockMvc UC-003 (principal, A1, A2) | `/spring-boot-test` | 🤖 `/spring-boot-test UC-003` | Juan Pablo Mencia | 2026-12-05 |
 | 2.6 | MockMvc UC-004 (principal, A1, A2) | `/spring-boot-test` | 🤖 `/spring-boot-test UC-004` | Juan Pablo Mencia | 2026-12-05 |
-| 2.7 | Playwright UC-001 | `/playwright-test` | 🤖 `/playwright-test UC-001` | | |
-| 2.8 | Playwright UC-002 | `/playwright-test` | 🤖 `/playwright-test UC-002` | | |
-| 2.9 | Playwright UC-003 | `/playwright-test` | 🤖 `/playwright-test UC-003` | | |
-| 2.10 | Playwright UC-004 | `/playwright-test` | 🤖 `/playwright-test UC-004` | | |
+| 2.7 | Playwright UC-001 | `/playwright-test` | 🤖 `/playwright-test UC-001` | Juan Pablo Mencia | 2026-12-05 |
+| 2.8 | Playwright UC-002 | `/playwright-test` | 🤖 `/playwright-test UC-002` | Juan Pablo Mencia | 2026-12-05 |
+| 2.9 | Playwright UC-003 | `/playwright-test` | 🤖 `/playwright-test UC-003` | Juan Pablo Mencia | 2026-12-05 |
+| 2.10 | Playwright UC-004 | `/playwright-test` | 🤖 `/playwright-test UC-004` | Juan Pablo Mencia | 2026-12-05 |
 | 2.11 | Limpieza en cada clase (`@BeforeEach`): borrar **inscripciones → talleres**, sin depender de otras clases | — | 🔧 `test: limpieza de datos por clase` (si hubo que ajustar) | Juan Pablo Mencia | 2026-12-05 |
 | 2.12 | Si ArchUnit marca `@UseCase` (quedó en `src/main/java`), ajustar la regla | — | — (no aplica: ArchUnit en verde) | Juan Pablo Mencia | 2026-12-05 |
 | 2.13 | Auditoría opcional de cobertura de cada UC | `/coverage-check` | — (no escribe archivos) | | |
