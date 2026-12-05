@@ -1,0 +1,44 @@
+Comando: /spring-boot-test UC-002
+Modelo: opencode/big-pickle
+Inicio: 2026-12-05 15:55:37
+Fin: 2026-12-05 15:58:48  código de salida: 0
+
+[skill]  -> completed
+[bash] ls docs/use_cases/ && echo "---" && ls src/main/java/edu/unam/talleres 2>/dev/null && echo "---" && ls src/test/java 2>/dev/null -> completed
+[read] /home/valentino/IntegradorPOO2/docs/use_cases/UC-002-inscribir-un-participante.md -> completed
+[bash] find src -type f | sort && echo "---USECASE---" && cat src/main/java/edu/unam/talleres/UseCase.java 2>/dev/null -> completed
+[read] /home/valentino/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteTest.java -> completed
+[read] /home/valentino/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteCambioDeTallerTest.java -> completed
+[read] /home/valentino/IntegradorPOO2/src/test/java/edu/unam/talleres/soporte/TestDeCasoDeUso.java -> completed
+[read] /home/valentino/IntegradorPOO2/src/main/java/edu/unam/talleres/controlador/InscripcionController.java -> completed
+[read] /home/valentino/IntegradorPOO2/src/main/java/edu/unam/talleres/servicio/InscripcionService.java -> completed
+[read] /home/valentino/IntegradorPOO2/src/main/java/edu/unam/talleres/dto/FormularioInscripcion.java -> completed
+[read] /home/valentino/IntegradorPOO2/src/main/java/edu/unam/talleres/modelo/Inscripcion.java -> completed
+[bash] for f in src/main/java/edu/unam/talleres/modelo/Taller.java src/main/java/edu/unam/talleres/modelo/InscripcionException.java src/main/java/edu/unam/talleres/modelo/ConflictoDeConcurrenciaException.java src/main/java/edu/unam/talleres/modelo/EstadoInscripcion.java src/main/java/edu/unam/talleres/repositorio/TallerRepository.java src/main/java/edu/unam/talleres/repositorio/InscripcionRepository.java; do echo "=== $f ==="; cat "$f"; done -> completed
+[bash] grep -rn "ControllerAdvice\|ExceptionHandler\|ObjectOptimistic\|ConflictoDeConcurrencia" src/main/java src/test/java || true -> completed
+[bash] ls && echo "---" && sed -n '1,200p' pom.xml | grep -n "artifactId\|<java\|maven-surefire\|<version>" | head -50 -> completed
+[read] /home/valentino/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteIT.java -> completed
+[bash] ./mvnw -q -Dtest='UC002*Test' test 2>&1 | tail -60 -> completed
+[edit] /home/valentino/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteCambioDeTallerTest.java -> completed
+All UC-002 scenarios already have tests. Running them revealed one broken test: A4 mocks the service to throw the raw `ObjectOptimisticLockingFailureException`, but the controller only catches `InscripcionException`. The real service translates the lock failure into `ConflictoDeConcurrenciaException`. Fixing the test to throw what the controller actually receives.
+
+[edit] /home/valentino/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteCambioDeTallerTest.java -> completed
+[bash] ./mvnw -q -Dtest='UC002*Test' test 2>&1 | grep -E "Tests run|ERROR|BUILD" | tail -20 -> completed
+[bash] ./mvnw -Dtest='UC002*Test' test 2>&1 | tail -25 -> completed
+[bash] ./mvnw test 2>&1 | grep -E "Tests run:|BUILD|ERROR" | tail -30 -> completed
+[read] /home/valentino/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteCambioDeTallerTest.java -> completed
+UC-002 está en **Approved**. Las pruebas ya existían; ejecuté el flujo completo y encontré un test roto de A4: mockeaba el servicio con `ObjectOptimisticLockingFailureException`, pero el controlador solo captura `InscripcionException`. El servicio real traduce el conflicto a `ConflictoDeConcurrenciaException`, así que corregí el test para lanzar esa excepción.
+
+Cobertura UC-002 (9 tests, todos verdes):
+- Flujo principal + BR-004
+- A1 (taller/nombre/documento obligatorios y taller inexistente) + BR-001
+- A2 cupo completo + BR-002
+- A3 documento ya inscripto + BR-003
+- A4 taller cambiado (clase aparte, por la carrera con bloqueo optimista)
+- A5 abandono de la inscripción
+
+Nota: `./mvnw test` falla en un test preexistente ajeno a UC-002, `UC003CancelarUnaInscripcionCambioDeVigenciaTest:42`, con el mismo patrón de excepción equivocada. No lo toqué por estar fuera del alcance.
+
+Siguiente: /coverage-check UC-002
+
+Sesión: ses_db8701ee4ffeAvgfDMHPpVR5Jz

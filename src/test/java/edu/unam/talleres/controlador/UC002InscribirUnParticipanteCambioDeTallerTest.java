@@ -10,11 +10,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
 import edu.unam.talleres.UseCase;
-import edu.unam.talleres.modelo.Taller;
+import edu.unam.talleres.modelo.ConflictoDeConcurrenciaException;
 import edu.unam.talleres.servicio.InscripcionService;
 import edu.unam.talleres.soporte.TestDeCasoDeUso;
 import org.junit.jupiter.api.Test;
-import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 /**
@@ -32,7 +31,7 @@ class UC002InscribirUnParticipanteCambioDeTallerTest extends TestDeCasoDeUso {
     @Test
     @UseCase(id = "UC-002", scenario = "A4: El taller cambió durante la confirmación", businessRules = {})
     void avisaQueElTallerCambioYNoDejaLaInscripcionHecha() throws Exception {
-        doThrow(new ObjectOptimisticLockingFailureException(Taller.class, 1L))
+        doThrow(new ConflictoDeConcurrenciaException(TALLER_CAMBIO))
                 .when(inscripciones).inscribir(any(), any(), any());
 
         mockMvc.perform(post("/inscripciones")

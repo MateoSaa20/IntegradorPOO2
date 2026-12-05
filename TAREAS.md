@@ -95,33 +95,33 @@ Hoy: `alta`, `inscribir`, `cancelar`, `consultar`, `inicio`. Ciclo: `alta.Taller
 
 | # | Tarea | Skill AIUP | Commit | Hecha por | Fecha |
 |---|-------|-----------|--------|-----------|-------|
-| 3A.1 | `ADR-006`: la consulta devuelve `Optional` si el taller no existe | — | 📝 `docs: ADR-006 Optional en consulta` | | |
-| 3A.2 | Aplicar | `/implement` | 🤖 `/implement UC-004` | | |
-| 3A.3 | Regenerar pruebas afectadas | `/spring-boot-test` | 🤖 `/spring-boot-test UC-004` | | |
-| 3A.4 | `./mvnw verify` + merge | — | 🔀 | | |
+| 3A.1 | `ADR-006`: la consulta devuelve `Optional` si el taller no existe | — | 📝 `docs: ADR-006 Optional en consulta` | Valentino | 2026-12-05 |
+| 3A.2 | Aplicar | `/implement` | 🤖 `/implement UC-004` | Valentino | 2026-12-05 |
+| 3A.3 | Regenerar pruebas afectadas | `/spring-boot-test` | 🤖 `/spring-boot-test UC-004` | Valentino | 2026-12-05 |
+| 3A.4 | `./mvnw verify` + merge | — | 🔀 | Valentino | 2026-12-05 |
 
 **3B — Estado como `enum`** (UC-002, UC-003, UC-004 usan `Inscripcion.VIGENTE`)
 
 | # | Tarea | Skill AIUP | Commit | Hecha por | Fecha |
 |---|-------|-----------|--------|-----------|-------|
-| 3B.1 | `ADR-007`: `enum` con `@Enumerated(EnumType.STRING)`; la columna `estado` no cambia | — | 📝 `docs: ADR-007 estado como enum` | | |
-| 3B.2 | Aplicar en inscribir | `/implement` | 🤖 `/implement UC-002` | | |
-| 3B.3 | Aplicar en cancelar | `/implement` | 🤖 `/implement UC-003` | | |
-| 3B.4 | Aplicar en consultar | `/implement` | 🤖 `/implement UC-004` | | |
-| 3B.5 | Verificar que no apareció ninguna migración nueva | — | — | | |
-| 3B.6 | Regenerar pruebas que no compilen | `/spring-boot-test` | 🤖 una corrida por UC afectado | | |
-| 3B.7 | `./mvnw verify` + merge | — | 🔀 | | |
+| 3B.1 | `ADR-007`: `enum` con `@Enumerated(EnumType.STRING)`; la columna `estado` no cambia | — | 📝 `docs: ADR-007 estado como enum` | Valentino | 2026-12-05 |
+| 3B.2 | Aplicar en inscribir | `/implement` | 🤖 `/implement UC-002` | Valentino | 2026-12-05 |
+| 3B.3 | Aplicar en cancelar | `/implement` | 🤖 `/implement UC-003` | Valentino | 2026-12-05 |
+| 3B.4 | Aplicar en consultar | `/implement` | 🤖 `/implement UC-004` | Valentino | 2026-12-05 |
+| 3B.5 | Verificar que no apareció ninguna migración nueva | — | — (sin migración nueva) | Valentino | 2026-12-05 |
+| 3B.6 | Regenerar pruebas que no compilen | `/spring-boot-test` | — (compilaban sin cambios) | Valentino | 2026-12-05 |
+| 3B.7 | `./mvnw verify` + merge | — | 🔀 | Valentino | 2026-12-05 |
 
 **3C — Conflicto de concurrencia como excepción del dominio** (controladores de UC-002 y UC-003 capturan `ObjectOptimisticLockingFailureException`)
 
 | # | Tarea | Skill AIUP | Commit | Hecha por | Fecha |
 |---|-------|-----------|--------|-----------|-------|
-| 3C.1 | `ADR-008` (complementa ADR-003): traducir a una excepción del dominio; el conflicto aparece **al confirmar la transacción**, después de que termina el método del servicio | — | 📝 `docs: ADR-008 conflicto de concurrencia` | | |
-| 3C.2 | Aplicar en inscribir | `/implement` | 🤖 `/implement UC-002` | | |
-| 3C.3 | Aplicar en cancelar | `/implement` | 🤖 `/implement UC-003` | | |
-| 3C.4 | Regenerar las pruebas que simulaban la excepción de Spring (UC-002 A4, UC-003) | `/spring-boot-test` | 🤖 `/spring-boot-test UC-002`, `UC-003` | | |
-| 3C.5 | Prueba de concurrencia **real**: dos operaciones simultáneas sobre el mismo taller y verificar qué excepción llega (sin mock) | — (a mano) | 🔧 `test: conflicto de concurrencia real` | | |
-| 3C.6 | `./mvnw verify` + merge | — | 🔀 | | |
+| 3C.1 | `ADR-008` (complementa ADR-003): traducir a una excepción del dominio; el conflicto aparece **al confirmar la transacción**, después de que termina el método del servicio | — | 📝 `docs: ADR-008 conflicto de concurrencia` | Valentino | 2026-12-05 |
+| 3C.2 | Aplicar en inscribir | `/implement` | 🤖 `/implement UC-002` | Valentino | 2026-12-05 |
+| 3C.3 | Aplicar en cancelar | `/implement` | 🤖 `/implement UC-003` | Valentino | 2026-12-05 |
+| 3C.4 | Regenerar las pruebas que simulaban la excepción de Spring (UC-002 A4, UC-003) | `/spring-boot-test` | 🤖 `/spring-boot-test UC-002`, `UC-003` | Valentino | 2026-12-05 |
+| 3C.5 | Prueba de concurrencia **real**: dos operaciones simultáneas sobre el mismo taller y verificar qué excepción llega (sin mock) | — (a mano) | 🔧 `test: conflicto de concurrencia real` | Valentino | 2026-12-05 |
+| 3C.6 | `./mvnw verify` + merge | — | 🔀 | Valentino | 2026-12-05 |
 
 ### Fase 4 — Fecha límite de inscripción
 
