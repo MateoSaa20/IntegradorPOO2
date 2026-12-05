@@ -1,0 +1,80 @@
+Comando: /coverage-check UC-003
+Modelo: opencode/deepseek-v4.1-flash-free
+Inicio: 2026-12-05 13:58:29
+Fin: 2026-12-05 14:03:05  código de salida: 0
+
+I'll load the skill first.
+
+[skill]  -> completed
+[glob] **/agents/uc-coverage.md -> completed
+[glob] docs/use_cases/UC-003* -> completed
+[glob] docs/test_cases/* -> completed
+[glob] .opencode/agent/** -> completed
+[glob] .opencode/**/*.md -> completed
+[glob] aiup-jte-jpa/agents/* -> completed
+[shell] ls -a .opencode 2>/dev/null; echo ---; ls .opencode/agent 2>/dev/null; echo ---; cat opencode.json 2>/dev/null | head -50; echo ---; ls aiup-jte-jpa | head -30 -> completed
+[read]  -> completed
+[subagent]  -> error
+No hay agente `uc-coverage` registrado en este runtime. Delego la auditoría al explorador de solo lectura con la lista de comprobación del plugin.
+
+⏳ Delegating coverage audit to gentle-ai-explore...
+
+[subagent]  -> completed
+Auditando UC-003, modo both.
+
+El agente `uc-coverage` del plugin no está registrado en este runtime, así que la auditoría corre delegada a un explorador de solo lectura con la lista de comprobación de `aiup-jte-jpa/agents/uc-coverage.md`. Te paso el informe cuando termine.
+
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && sed -n '74,82p' src/main/java/edu/unam/talleres/modelo/Inscripcion.java && echo '--- controller 36-56' && sed -n '36,56p' src/main/java/edu/unam/talleres/controlador/CancelacionController.java && echo '--- jte 8-24' && sed -n '8,24p' src/main/jte/cancelar/formulario.jte -> completed
+Confirmé por muestreo `Inscripcion.java:74-82`, `CancelacionController.java:39-49` y `cancelar/formulario.jte:14-24`: las citas y la deriva se sostienen. Informe tal cual:
+
+---
+
+## UC-003 Cancelar una inscripción — implementation and tests
+
+Implementation 18/19 · Tests 14/18 · Spec: docs/use_cases/UC-003-cancelar-una-inscripcion.md
+
+| Unit | Description | Implementation | Test | Verdict |
+| --- | --- | --- | --- | --- |
+| Step 1 | El bedel solicita cancelar una inscripción | layout/marco.jte:35 (enlace); CancelacionController.java:25 | UC003CancelarUnaInscripcionIT.java:143 | Covered |
+| Step 2 | Muestra las vigentes con taller, nombre y documento | CancelacionService.java:26; cancelar/formulario.jte:20 | UC003CancelarUnaInscripcionTest.java:46; UC003CancelarUnaInscripcionIT.java:76 | Covered |
+| Step 3 | El bedel elige y confirma | cancelar/formulario.jte:17; CancelacionController.java:33 | UC003CancelarUnaInscripcionTest.java:53; UC003CancelarUnaInscripcionIT.java:80 | Covered |
+| Step 4 | Deja la inscripción cancelada y muestra la confirmación | CancelacionService.java:44; CancelacionController.java:38; cancelar/formulario.jte:7 | UC003CancelarUnaInscripcionTest.java:54; UC003CancelarUnaInscripcionIT.java:84 | Covered |
+| A1 | La inscripción ya no está vigente al confirmar | Inscripcion.java:77; CancelacionController.java:40 | UC003CancelarUnaInscripcionTest.java:74; UC003CancelarUnaInscripcionIT.java:99 | Covered |
+| A2 | El bedel abandona la cancelación | CancelacionController.java:28 (sin preselección); cancelar/formulario.jte:22 | UC003CancelarUnaInscripcionTest.java:92; UC003CancelarUnaInscripcionIT.java:123 | Covered |
+| BR-001 | Solo una vigente pasa a cancelada | Inscripcion.java:76 | InscripcionTest.java:34; UC003CancelarUnaInscripcionTest.java:74 | Covered |
+| BR-002 | No se borra: queda como constancia | Inscripcion.java:80; CancelacionService.java:45 | UC003CancelarUnaInscripcionTest.java:58; UC003CancelarUnaInscripcionIT.java:85 | Covered |
+| BR-003 | El lugar vuelve al cupo | CancelacionService.java:46; InscripcionService.java:42 (disponibilidad = contar VIGENTE) | UC003CancelarUnaInscripcionTest.java:62; UC003CancelarUnaInscripcionIT.java:90 | Covered |
+| Pre-1 | Existe al menos una vigente dada de alta por UC-002 | Inscripcion.java:56 (nace VIGENTE); cancelar/formulario.jte:14 tolera lista vacía | UC003CancelarUnaInscripcionTest.java:41 (JDBC); UC003CancelarUnaInscripcionIT.java:69 (pantallas UC-001/UC-002) | Covered |
+| Post-S-1 | La inscripción queda cancelada y se conserva | Inscripcion.java:81; CancelacionService.java:45 | UC003CancelarUnaInscripcionTest.java:59; UC003CancelarUnaInscripcionIT.java:87 | Covered |
+| Post-S-2 | El taller tiene un lugar disponible más | CancelacionService.java:47; InscripcionService.java:42 | UC003CancelarUnaInscripcionTest.java:63; UC003CancelarUnaInscripcionIT.java:91 | Covered |
+| Post-F-1 | Ninguna inscripción cambia de estado | CancelacionService.java:38 (lanza antes de guardar); Inscripcion.java:77 (lanza antes de asignar) | UC003CancelarUnaInscripcionTest.java:85; UC003CancelarUnaInscripcionCambioDeVigenciaTest.java:47 | Covered |
+| Post-F-2 | Las vigentes siguen vigentes | CancelacionService.java:38 | UC003CancelarUnaInscripcionTest.java:86; UC003CancelarUnaInscripcionIT.java:116 | Covered |
+| NFR-001 | Cada página responde en menos de 2 s | sin medición; el límite no se lee en ningún punto del caso | sin medición (grep de `nanoTime`, `currentTimeMillis`, `assertTimeout`, `Duration` en `src/test/java`: sin resultados) | Partial |
+| NFR-002 | Rechazo en español, en la misma pantalla, sin perder datos | CancelacionController.java:41 (mismo view y `inscripcionId`); cancelar/formulario.jte:22 (opción seleccionada); cancelar/formulario.jte:10 | UC003CancelarUnaInscripcionTest.java:79 afirma mensaje y misma vista, pero no la selección conservada | Partial |
+| C-001 | Java 21 en un único módulo Maven | pom.xml:30 | n/a — la restricción se cumple en el build; ninguna prueba puede afirmarla | Covered |
+| C-002 | JPA + H2 + Flyway, `ddl-auto=validate`, `open-in-view=false` | application.properties:6; pom.xml:43 | TestDeCasoDeUso.java:17 arranca el contexto contra el esquema Flyway; ningún test afirma las propiedades | Partial |
+| C-003 | Spring MVC + JTE en `layout/marco.jte` + Bootstrap 5.3.3 | CancelacionController.java:15; cancelar/formulario.jte:3; layout/marco.jte:9 | UC003CancelarUnaInscripcionTest.java:48 (nombre de vista); UC003CancelarUnaInscripcionIT.java:145 (página renderizada); la versión de Bootstrap no se afirma | Partial |
+| C-004 | Sin usuarios, roles, sesión ni Spring Security | pom.xml:32-96 (sin artefacto `spring-security`) | n/a — no hay seguridad que probar; los endpoints responden sin credenciales | Covered |
+
+### Gaps
+
+1. **NFR-001 no tiene medición.** El límite de 2 segundos por página no se mide en `CancelacionController.java:25` ni en ningún test (`nanoTime`, `assertTimeout` y `Duration` no aparecen en `src/test/java`), así que el veredicto de implementación queda en `Partial` y el de prueba en `Missing`. Se cierra con `/spring-boot-test UC-003` agregando una medición de `GET` y `POST /inscripciones/cancelar`.
+2. **NFR-002 no afirma que se conserven los datos ingresados.** `UC003CancelarUnaInscripcionTest.java:79` comprueba el mensaje y la vista, pero nadie verifica que `formulario.inscripcionId()` siga siendo el elegido ni que `cancelar/formulario.jte:22` marque la opción como `selected` tras el rechazo. Se cierra con `/spring-boot-test UC-003`.
+3. **C-002 no se afirma en ninguna prueba.** El contexto arranca con Flyway en `TestDeCasoDeUso.java:17`, pero ningún test comprueba `ddl-auto=validate` ni `open-in-view=false` de `application.properties:6`. Se cierra con `/spring-boot-test UC-003`.
+4. **C-003 no afirma la versión de Bootstrap.** Los tests verifican el nombre de vista y el HTML renderizado, pero no que `layout/marco.jte:9` sirva `bootstrap/5.3.3/css/bootstrap.min.css`. Se cierra con `/spring-boot-test UC-003`.
+
+### Drift
+
+1. `cancelar/formulario.jte:14` muestra «No hay inscripciones vigentes.» para una lista vacía que ningún paso ni flujo alternativo describe; la conducta se ejercita en `UC003CancelarUnaInscripcionIT.java:86`. O la especificación lo incorpora con `/use-case-spec UC-003`, o el código lo pierde con `/implement UC-003`.
+2. `CancelacionController.java:44` agrega una segunda vía de A1: un conflicto de versión del taller (`ObjectOptimisticLockingFailureException`) se informa como «La inscripción ya no está vigente.», aunque el trigger de A1 es la pérdida de vigencia de la inscripción y ADR-003:17 exige que el conflicto llegue como excepción de dominio. Se alinea con `/implement UC-003`, o se especifica la concurrencia con `/use-case-spec UC-003`.
+3. `CancelacionController.java:53` convierte un `inscripcionId` ausente o no numérico en el mismo mensaje de A1; ningún flujo alternativo describe una entrada inválida y ninguna prueba hace ese `POST`. O se documenta con `/use-case-spec UC-003`, o se trata con un rechazo propio con `/implement UC-003`.
+
+### Suggested status
+
+`Approved` se mantiene: `Implemented` no queda justificado mientras NFR-001 esté en `Partial` y `Tested` tampoco, porque quedan huecos de prueba. No se ejecutó la suite; ningún veredicto de la matriz depende de que pase.
+
+---
+
+Nada de esto lo corregí: el skill solo informa. Si querés cerrar los cuatro huecos de prueba, decime y lanzo `/spring-boot-test UC-003`; para la deriva, `/use-case-spec` o `/implement`.
+
+Sesión: ses_db8db68fffferUlGbsSInyVExv
