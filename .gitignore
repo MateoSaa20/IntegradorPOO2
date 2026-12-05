@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Herramientas de IA ###
+# Índice y caché generados por los skills; contienen rutas absolutas de cada máquina.
+.atl/
