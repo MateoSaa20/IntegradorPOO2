@@ -1,0 +1,207 @@
+package edu.unam.talleres.controlador;
+
+import static org.hamcrest.Matchers.containsString;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.flash;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import edu.unam.talleres.UseCase;
+import edu.unam.talleres.dto.FormularioInscripcion;
+import edu.unam.talleres.soporte.TestDeCasoDeUso;
+import org.junit.jupiter.api.Test;
+import org.springframework.test.web.servlet.ResultActions;
+
+/**
+ * UC-002 Inscribir un participante: flujo principal, A1 (datos faltantes o inválidos),
+ * A2 (cupo completo), A3 (documento ya inscripto) y A5 (el bedel abandona la inscripción),
+ * contra la pantalla real.
+ */
+class UC002InscribirUnParticipanteTest extends TestDeCasoDeUso {
+
+    private static final String TALLER_OBLIGATORIO = "El taller es obligatorio.";
+
+    private static final String TALLER_INEXISTENTE = "El taller elegido no es válido.";
+
+    private static final String NOMBRE_OBLIGATORIO = "El nombre es obligatorio.";
+
+    private static final String DOCUMENTO_OBLIGATORIO = "El documento es obligatorio.";
+
+    private static final String SIN_LUGAR = "El taller ya no tiene lugar.";
+
+    private static final String YA_INSCRIPTO = "La persona ya está inscripta en el taller.";
+
+    private long siguienteTaller = 100;
+
+    private long siguienteInscripcion = 500;
+
+    @Test
+    @UseCase(id = "UC-002", businessRules = {"BR-004"})
+    void inscribeAlParticipanteComoVigente() throws Exception {
+        long taller = tallerAbierto("Yoga", 2);
+
+        alta(String.valueOf(taller), "Ana Pérez", "12345678")
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/inscripciones/nueva"))
+                .andExpect(flash().attribute("mensaje", "Participante inscripto."));
+
+        // BR-004: la inscripción creada queda en estado vigente, con el taller elegido.
+        assertEquals(List.of(new InscripcionGuardada(taller, "Ana Pérez", "12345678", "VIGENTE")),
+                inscripcionesGuardadas());
+    }
+
+    @Test
+    @UseCase(id = "UC-002", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-001"})
+    void exigeElTallerYConservaLoIngresado() throws Exception {
+        tallerAbierto("Yoga", 2);
+
+        FormularioInscripcion formulario = formularioDevuelto(alta("", "Ana Pérez", "12345678")
+                .andExpect(status().isOk())
+                .andExpect(view().name("inscribir/formulario"))
+                .andExpect(content().string(containsString(TALLER_OBLIGATORIO))));
+
+        assertEquals("Ana Pérez", formulario.nombre());
+        assertEquals("12345678", formulario.documento());
+        assertEquals(TALLER_OBLIGATORIO, formulario.error());
+        assertSinInscripciones();
+    }
+
+    @Test
+    @UseCase(id = "UC-002", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-001"})
+    void exigeElNombreYConservaLoIngresado() throws Exception {
+        long taller = tallerAbierto("Yoga", 2);
+
+        FormularioInscripcion formulario = formularioDevuelto(alta(String.valueOf(taller), "   ", "12345678")
+                .andExpect(status().isOk())
+                .andExpect(view().name("inscribir/formulario"))
+                .andExpect(content().string(containsString(NOMBRE_OBLIGATORIO))));
+
+        assertEquals(String.valueOf(taller), formulario.tallerId());
+        assertEquals("12345678", formulario.documento());
+        assertEquals(NOMBRE_OBLIGATORIO, formulario.error());
+        assertSinInscripciones();
+    }
+
+    @Test
+    @UseCase(id = "UC-002", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-001"})
+    void exigeElDocumentoYConservaLoIngresado() throws Exception {
+        long taller = tallerAbierto("Yoga", 2);
+
+        FormularioInscripcion formulario = formularioDevuelto(alta(String.valueOf(taller), "Ana Pérez", "")
+                .andExpect(status().isOk())
+                .andExpect(view().name("inscribir/formulario"))
+                .andExpect(content().string(containsString(DOCUMENTO_OBLIGATORIO))));
+
+        assertEquals(String.valueOf(taller), formulario.tallerId());
+        assertEquals("Ana Pérez", formulario.nombre());
+        assertEquals(DOCUMENTO_OBLIGATORIO, formulario.error());
+        assertSinInscripciones();
+    }
+
+    @Test
+    @UseCase(id = "UC-002", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-001"})
+    void rechazaUnTallerInexistente() throws Exception {
+        tallerAbierto("Yoga", 2);
+
+        FormularioInscripcion formulario = formularioDevuelto(alta("999", "Ana Pérez", "12345678")
+                .andExpect(status().isOk())
+                .andExpect(view().name("inscribir/formulario"))
+                .andExpect(content().string(containsString(TALLER_INEXISTENTE))));
+
+        assertEquals("Ana Pérez", formulario.nombre());
+        assertEquals("12345678", formulario.documento());
+        assertEquals(TALLER_INEXISTENTE, formulario.error());
+        assertSinInscripciones();
+    }
+
+    @Test
+    @UseCase(id = "UC-002", scenario = "A2: Cupo completo", businessRules = {"BR-002"})
+    void rechazaLaInscripcionSiElCupoEstaCompleto() throws Exception {
+        long taller = tallerAbierto("Yoga", 1);
+        inscripcionVigente(taller, "Beto Gómez", "20111222");
+
+        FormularioInscripcion formulario = formularioDevuelto(alta(String.valueOf(taller), "Ana Pérez", "12345678")
+                .andExpect(status().isOk())
+                .andExpect(view().name("inscribir/formulario"))
+                .andExpect(content().string(containsString(SIN_LUGAR))));
+
+        assertEquals(SIN_LUGAR, formulario.error());
+        // La inscripción vigente existente no se modifica y no se crea otra.
+        assertEquals(List.of(new InscripcionGuardada(taller, "Beto Gómez", "20111222", "VIGENTE")),
+                inscripcionesGuardadas());
+    }
+
+    @Test
+    @UseCase(id = "UC-002", scenario = "A3: Documento ya inscripto", businessRules = {"BR-003"})
+    void rechazaElDocumentoQueYaTieneUnaInscripcionVigente() throws Exception {
+        long taller = tallerAbierto("Yoga", 5);
+        inscripcionVigente(taller, "Ana Pérez", "12345678");
+
+        FormularioInscripcion formulario = formularioDevuelto(alta(String.valueOf(taller), "Ana Pérez", "12345678")
+                .andExpect(status().isOk())
+                .andExpect(view().name("inscribir/formulario"))
+                .andExpect(content().string(containsString(YA_INSCRIPTO))));
+
+        assertEquals(YA_INSCRIPTO, formulario.error());
+        assertEquals(List.of(new InscripcionGuardada(taller, "Ana Pérez", "12345678", "VIGENTE")),
+                inscripcionesGuardadas());
+    }
+
+    @Test
+    @UseCase(id = "UC-002", scenario = "A5: El bedel abandona la inscripción", businessRules = {})
+    void abandonarLaInscripcionDescartaLosDatos() throws Exception {
+        long taller = tallerAbierto("Yoga", 2);
+
+        FormularioInscripcion formulario = formularioDevuelto(mockMvc.perform(get("/inscripciones/nueva"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("inscribir/formulario")));
+
+        assertEquals(String.valueOf(taller), formulario.talleres().get(0).id().toString());
+        assertEquals("", formulario.nombre());
+        assertEquals("", formulario.documento());
+        assertSinInscripciones();
+    }
+
+    private long tallerAbierto(String nombre, int cupo) {
+        long id = siguienteTaller++;
+        jdbc.update("insert into taller (id, nombre, fecha, cupo, version) values (?, ?, ?, ?, 0)",
+                id, nombre, LocalDate.now().plusDays(30), cupo);
+        return id;
+    }
+
+    private void inscripcionVigente(long taller, String nombre, String documento) {
+        jdbc.update("insert into inscripcion (id, taller_id, nombre, documento, estado) values (?, ?, ?, ?, 'VIGENTE')",
+                siguienteInscripcion++, taller, nombre, documento);
+    }
+
+    private ResultActions alta(String tallerId, String nombre, String documento) throws Exception {
+        return mockMvc.perform(post("/inscripciones")
+                .param("tallerId", tallerId)
+                .param("nombre", nombre)
+                .param("documento", documento));
+    }
+
+    private FormularioInscripcion formularioDevuelto(ResultActions acciones) throws Exception {
+        return (FormularioInscripcion) acciones.andReturn().getModelAndView().getModel().get("formulario");
+    }
+
+    private void assertSinInscripciones() {
+        assertEquals(List.of(), inscripcionesGuardadas());
+    }
+
+    private List<InscripcionGuardada> inscripcionesGuardadas() {
+        return jdbc.query("select taller_id, nombre, documento, estado from inscripcion order by id",
+                (rs, fila) -> new InscripcionGuardada(rs.getLong("taller_id"), rs.getString("nombre"),
+                        rs.getString("documento"), rs.getString("estado")));
+    }
+
+    private record InscripcionGuardada(long tallerId, String nombre, String documento, String estado) {
+    }
+}

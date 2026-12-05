@@ -1,0 +1,74 @@
+Comando: /spring-boot-test UC-002
+Modelo: opencode/deepseek-v4.1-flash-free
+Inicio: 2026-12-05 13:11:40
+Fin: 2026-12-05 13:15:33  código de salida: 0
+
+I'll load the skill first.
+
+[skill]  -> completed
+[glob] docs/use_cases/UC-002* -> completed
+[glob] src/test/**/*.java -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[glob] src/main/resources/templates/**/*.jte -> completed
+[glob] src/main/**/*{Inscripcion,inscripcion}* -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[glob] src/main/resources/**/* -> completed
+[shell] find src/main -name "*.jte" | head -20; echo ---; cat src/main/resources/application.properties -> completed
+[read]  -> completed
+[read]  -> completed
+[glob] src/main/java/edu/unam/talleres/UseCase.java -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[glob] src/test/resources/**/* -> completed
+[shell] git status --short; echo ---; git branch --show-current; echo ---; ls docs/adr 2>/dev/null || find docs -name "*.md" -path "*adr*" -> completed
+[shell] cat registro/005-spring-boot-test-UC-002.txt; echo ---; grep -il "prueba\|test" docs/adr/*.md -> completed
+[grep] prueba|test|Test -> completed
+[grep] prueba|test|Test -> completed
+[shell] ls registro; echo ---; cat registro/*.txt | head -60 -> completed
+[read]  -> completed
+[shell] mvn -q -o dependency:list 2>/dev/null | grep -i "mockito\|junit-jupiter\|spring-test" | head -> completed
+[shell] mvn -o dependency:list -DincludeScope=test 2>&1 | grep -iE "mockito|jupiter|spring-test|assertj" | head -20 -> completed
+Status is `Approved` — proceeding. Now writing the tests.
+
+[write]  -> completed
+[shell] unzip -l ~/.m2/repository/org/springframework/spring-test/7.0.9/spring-test-7.0.9.jar | grep -i "mockitobean\|TestBean.class" | head -> completed
+[write]  -> completed
+[shell] mvn -o -q test -Dtest='UC002*' 2>&1 | tail -40 -> completed
+[shell] mvn -o test -Dtest='UC002*' 2>&1 | grep -E "Tests run|ERROR|FAIL|BUILD" | head -30 -> completed
+[shell] mvn -o test 2>&1 | grep -E "Tests run:|BUILD|ERROR" | tail -20 -> completed
+[shell] cat registro/003-spring-boot-test-UC-001.txt; echo =====; head -20 registro/004-spring-boot-test-UC-001.txt -> completed
+[shell] git status --short -> completed
+Listo. UC-002 estaba `Approved`, así que no pregunté nada y seguí.
+
+**Qué escribí** (dos clases en `src/test/java/edu/unam/talleres/controlador/`):
+
+`UC002InscribirUnParticipanteTest` — 8 tests contra la pantalla real (MockMvc, H2 con Flyway, base limpia por prueba, datos armados en cada test):
+- Flujo principal: persiste la inscripción y redirige con "Participante inscripto." (BR-004: nace `VIGENTE`).
+- A1: taller vacío, nombre vacío, documento vacío y taller inexistente → misma vista con su mensaje, conserva lo ingresado y no persiste.
+- A2: cupo completo → "El taller ya no tiene lugar.", la inscripción vigente existente queda intacta.
+- A3: documento ya vigente → "La persona ya está inscripta en el taller."
+- A5: GET del formulario descarta los datos (campos vacíos, nada persistido).
+
+`UC002InscribirUnParticipanteCambioDeTallerTest` — 1 test para A4. La carrera real de bloqueo optimista no es reproducible de forma determinista en MockMvc, así que el servicio va con `@MockitoBean` y lanza `ObjectOptimisticLockingFailureException`; se verifica que el controlador responde con "El taller cambió y la inscripción no quedó hecha." y no deja inscripción. Lo dejé en clase aparte porque el reemplazo del bean aplica a toda la clase.
+
+Resultados observados: `UC002*` → 9/9 en verde. Suite completa → 34/34, `BUILD SUCCESS`.
+
+Nota: no toqué `**Status:**` ni corrí la auditoría, según el skill.
+
+Siguiente: `/coverage-check UC-002`
+
+Sesión: ses_db90644faffe6cvzUc8nE3oTuG
