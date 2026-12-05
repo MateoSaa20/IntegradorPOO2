@@ -1,0 +1,86 @@
+Comando: /coverage-check UC-001
+Modelo: opencode/deepseek-v4.1-flash-free
+Inicio: 2026-12-05 13:52:00
+Fin: 2026-12-05 13:55:55  código de salida: 0
+
+I'll load the skill first.
+
+[skill]  -> completed
+[glob] **/agents/uc-coverage.md -> completed
+[glob] docs/use_cases/*.md -> completed
+[read]  -> completed
+[glob] .opencode/agent/*.md -> completed
+[shell] ls -a .opencode 2>/dev/null; echo "---"; ls .opencode/agent .opencode/agents 2>/dev/null; echo "---"; cat opencode.json 2>/dev/null | head -60 -> completed
+[shell] ls ~/.config/opencode/ 2>/dev/null; echo "--- agent:"; ls ~/.config/opencode/agent ~/.config/opencode/agents 2>/dev/null; echo "--- json:"; cat ~/.config/opencode/opencode.json 2>/dev/null | head -80 -> completed
+[shell] grep -n "agent" -A 20 ~/.config/opencode/opencode.jsonc | head -60; echo "==="; ls ~/.config/opencode/commands -> completed
+[shell] python3 -c "
+import json,re,sys
+s=open('/home/jpmencia/.config/opencode/opencode.jsonc').read()
+# strip // comments roughly
+s=re.sub(r'^\s*//.*$','',s,flags=re.M)
+d=json.loads(s)
+print(list(d.get('agent',{}).keys()))
+" 2>/dev/null || grep -n '^\s*"[a-z-]*":\s*{' ~/.config/opencode/opencode.jsonc | head -40 -> completed
+[shell] ls -a | head -30; echo "---"; find . -maxdepth 2 -name "opencode.json*" -o -maxdepth 2 -name ".opencode" -type d | head; echo "--- claude agents:"; ls ~/.claude/agents 2>/dev/null | head -20 -> completed
+[subagent]  -> completed
+Auditando **UC-001** (Dar de alta un taller), modo **both**.
+
+⏳ Delegating cobertura UC-001 to uc-coverage...
+
+El agente `uc-coverage` del plugin no está registrado en OpenCode (solo existe como definición en `aiup-jte-jpa/agents/uc-coverage.md`), así que delego en el explorador de solo lectura con ese contrato como instrucción. Te muestro el informe tal cual cuando vuelva.
+
+[execute]  -> completed
+## UC-001 Dar de alta un taller — implementation and tests
+
+Implementation 19/20 · Tests 15/20 · Spec: docs/use_cases/UC-001-dar-de-alta-un-taller.md
+
+N = 21 unidades; `Pre-1` queda `n/a` por la propia especificación y no cuenta en el denominador. Leí el UC completo, `FR-001`, `NFR-001`, `NFR-002`, `C-001` a `C-004` en `docs/requirements.md:11,20,21,27-30`, `docs/entity_model.md`, `docs/glossary.md` y las cinco ADR. No ejecuté la suite: los veredictos de la columna Test salen de leer el cuerpo de cada método; si alguno depende de que la suite pase, la corrida queda para quien llama.
+
+| Unit | Description | Implementation | Test | Verdict |
+| --- | --- | --- | --- | --- |
+| Step 1 | El bedel solicita dar de alta un taller | marco.jte:24-28 (botón «Dar de alta un taller») · TallerController.java:32-41 | UC001DarDeAltaUnTallerIT.java:68-70 (clic desde `/`) | Covered |
+| Step 2 | El sistema muestra el formulario con nombre, fecha y cupo | TallerController.java:32-41 · formulario.jte:14-28 | UC001DarDeAltaUnTallerTest.java:53-56 · UC001DarDeAltaUnTallerIT.java:72-74 | Covered |
+| Step 3 | El bedel ingresa nombre, fecha y cupo | formulario.jte:17,21,25 · TallerController.java:44-45 | UC001DarDeAltaUnTallerIT.java:75-77 | Covered |
+| Step 4 | El bedel confirma el alta | formulario.jte:27 (submit a `/talleres`) · TallerController.java:43 | UC001DarDeAltaUnTallerIT.java:78-79 | Covered |
+| Step 5 | Alta en estado abierto y confirmación en pantalla | TallerController.java:47-49 · TallerService.java:19-22 · Taller.java:35-53 · formulario.jte:7-9 | UC001DarDeAltaUnTallerTest.java:40-48 · UC001DarDeAltaUnTallerIT.java:81-85 | Covered |
+| A1 | Mensaje en español sin perder lo ingresado | TallerController.java:50-52 · FormularioAltaTaller.java:9-11 · formulario.jte:10-12,17,21,25 | UC001DarDeAltaUnTallerTest.java:63-148 · UC001DarDeAltaUnTallerIT.java:90-106 | Covered |
+| A2 | El bedel abandona y el sistema descarta los datos | TallerController.java:35-38 (`FormularioAltaTaller.vacio()`) · FormularioAltaTaller.java:5-7 | UC001DarDeAltaUnTallerTest.java:52-59 · UC001DarDeAltaUnTallerIT.java:110-124 | Covered |
+| BR-001 | Nombre, fecha y cupo obligatorios; fecha futura dd/mm/aaaa | Taller.java:36-45 · TallerController.java:56-61 (formato) | TallerTest.java:57-94 · UC001DarDeAltaUnTallerTest.java:63-118 · UC001DarDeAltaUnTallerIT.java:90-106 | Covered |
+| BR-002 | Cupo entero 1..100 | Taller.java:46-49 · TallerController.java:64-70 · V001__create_taller_table.sql:10 | TallerTest.java:25-55 · UC001DarDeAltaUnTallerTest.java:121-148 | Covered |
+| BR-003 | Todo taller nace abierto y recibe inscripciones | Taller.java:34-35 (no existe campo de estado) · Taller.java:63-73 | UC001DarDeAltaUnTallerTest.java:45-47 · UC001DarDeAltaUnTallerIT.java:83-85 · UC002InscribirUnParticipanteIT.java:71-87,180-187 | Covered |
+| Pre-1 | Sin precondiciones | — | — | n/a |
+| Post-S-1 | Taller con nombre, fecha y cupo | TallerService.java:19-22 · Taller.java:50-52 · V001__create_taller_table.sql:3-11 | UC001DarDeAltaUnTallerTest.java:46-47 · UC001DarDeAltaUnTallerIT.java:84-85 | Covered |
+| Post-S-2 | El taller puede recibir inscripciones | Taller.java:63-73 (sin guarda de estado) | UC002InscribirUnParticipanteIT.java:180-187 (alta por la pantalla UC-001) + :71-87 (inscripción) | Covered |
+| Post-F-1 | No se crea ningún taller | Taller.java:36-49 lanza antes de TallerService.java:21 | UC001DarDeAltaUnTallerTest.java:58,73,87,101,117,132,147 · UC001DarDeAltaUnTallerIT.java:105,123 | Covered |
+| Post-F-2 | Los talleres existentes no se modifican | Taller.java:36-49 (falla antes de `save`) · TallerService.java:19-22 (única escritura: insert) | — (ninguna prueba siembra un taller previo y falla después) | Missing |
+| NFR-001 | Respuesta menor a 2 s en la máquina de bedelía | Sin instrumentación ni medición en el caso | — | Partial |
+| NFR-002 | Rechazo con mensaje en español sin perder datos | TallerController.java:50-52 · formulario.jte:10-12,17,21,25 | UC001DarDeAltaUnTallerTest.java:69-71 · UC001DarDeAltaUnTallerIT.java:99-104 | Covered |
+| C-001 | Java 21, Spring Boot, un único módulo Maven | pom.xml:5-9,30 (sin `<modules>`) | — (solo lo fija el build; ArquitecturaTest.java:18-44 no lo afirma) | Partial |
+| C-002 | JPA + H2 + Flyway, `ddl-auto=validate`, `open-in-view=false` | application.properties:2,6,7 · pom.xml:39-44 · V001__create_taller_table.sql | TestDeCasoDeUso.java:17-33 (levanta Flyway/H2; no afirma las dos propiedades) | Partial |
+| C-003 | Spring MVC + JTE con Bootstrap 5.3.3 en `layout/marco.jte` | pom.xml:78-82 · marco.jte:9 · formulario.jte:3 | UC001DarDeAltaUnTallerIT.java:69-73 (recorre el marco; no afirma la versión de Bootstrap) | Partial |
+| C-004 | Sin usuarios, roles, sesión ni Spring Security | pom.xml:32-99 (ninguna dependencia de seguridad) · sin configuración de seguridad en `src/main/java` | UC001DarDeAltaUnTallerIT.java:68-79 (todo el recorrido sin credenciales; implícita) | Covered |
+
+Búsquedas: `UC-001` en `*.{java,jte,sql,properties,xml}` devolvió 23 coincidencias (todas listadas arriba y en `TallerTest.java:13,25,57,79`); `estado|abierto|ABIERTO` en `src/` devolvió 49 coincidencias, ninguna sobre una columna `estado` de `taller`; `TC-001` no se buscó porque el encargo es un UC. Trazabilidad: el comportamiento existe, pero `TallerController.java` y `TallerService.java` no llevan marca `// UC-001` (solo `Taller.java:34,36,46`); es hueco de trazabilidad, no de comportamiento.
+
+### Gaps
+
+1. **Post-F-2 no tiene prueba.** Ningún test siembra un taller preexistente y fuerza después un rechazo para afirmar que la fila quedó intacta; todos parten de `TestDeCasoDeUso.java:27-32`, que vacía las tablas. Se cierra con `/spring-boot-test UC-001`.
+2. **NFR-001 no se mide.** No hay instrumentación ni aserción de tiempo de respuesta en el caso, así que el límite de 2 s solo puede leerse, no verificarse. Se cierra con `/spring-boot-test UC-001` (medición acotada) o se asume el límite en `/implement UC-001` si se decide instrumentar.
+3. **C-001 no se afirma.** `ArquitecturaTest.java:18-44` verifica capas y ciclos, no la versión de Java ni la unicidad del módulo; la restricción se cumple por construcción de `pom.xml:5-9,30`. Se cierra con `/spring-boot-test UC-001` si se quiere una prueba que lo afirme.
+4. **C-002 no se afirma en prueba.** `TestDeCasoDeUso.java:17-33` usa Flyway y H2, pero no comprueba `ddl-auto=validate` ni `open-in-view=false` (application.properties:6,7), de modo que cambiar esas propiedades no rompería ningún test. Se cierra con `/spring-boot-test UC-001`.
+5. **C-003 se ejerce pero no se afirma.** `UC001DarDeAltaUnTallerIT.java:69-73` navega por el marco, pero ninguna prueba distingue Bootstrap 5.3.3 ni verifica que la pantalla se dibuje dentro de `layout/marco.jte` en lugar de un `<html>` propio. Se cierra con `/playwright-test UC-001`.
+
+### Drift
+
+1. `Taller.java:40-42` define «La fecha es obligatoria.», pero ese mensaje es inalcanzable desde la pantalla: `TallerController.java:56-61` convierte la fecha vacía en `DateTimeParseException` y responde «La fecha se carga con formato dd/mm/aaaa.» (`UC001DarDeAltaUnTallerTest.java:78-88` lo fija). O `A1` lo describe como mensaje único de formato, con `/use-case-spec UC-001`, o `/implement UC-001` distingue vacío de mal formado y usa el mensaje de obligatoriedad.
+2. `Post-S-1` y `BR-003` hablan de un taller «en estado abierto» y el esquema no tiene ese campo (`V001__create_taller_table.sql:3-11`, `docs/entity_model.md:14-20`); el código lo resuelve por ausencia de estado (`Taller.java:34-35`). O la especificación lo dice así, con `/use-case-spec UC-001`, o `/implement UC-001` agrega la columna y su migración (lo que además tocaría `docs/entity_model.md`).
+
+### Suggested status
+
+`Implemented` queda justificado: no hay huecos de comportamiento (los 19 `Covered` de implementación y `NFR-001` `Partial` por falta de medición, no de código). `Tested` no: quedan `Post-F-2`, `NFR-001` y las pruebas de `C-001`/`C-002`/`C-003`, y no corrí la suite. No modifiqué la línea `**Status:**`.
+
+---
+
+**No ejecuté nada de lo que cierra huecos.** Si querés, el siguiente paso natural es `/spring-boot-test UC-001` para Post-F-2 y las tres restricciones, o `/playwright-test UC-001` para C-003. Decime cuál y lo corro.
+
+Sesión: ses_db8e15b41ffePtb1G429kcYzch
