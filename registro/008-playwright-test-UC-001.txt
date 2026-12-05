@@ -1,0 +1,65 @@
+Comando: /playwright-test UC-001
+Modelo: opencode/deepseek-v4.1-flash-free
+Inicio: 2026-12-05 13:30:18
+Fin: 2026-12-05 13:34:58  código de salida: 0
+
+I'll load the skill first.
+
+[skill]  -> completed
+[glob] docs/use_cases/UC-001*.md -> completed
+[glob] src/test/java/**/*IT.java -> completed
+[read]  -> completed
+[shell] find src -type f \( -name "*.java" -o -name "*.jte" -o -name "*.properties" -o -name "*.sql" \) | sort -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[shell] ls -a; echo ---; grep -rn -i "playwright\|verify\|Preparar el módulo" README* 2>/dev/null | head -60; echo ---; cat src/main/resources/application.properties -> completed
+[read]  -> completed
+[shell] ls docs docs/adr 2>/dev/null; echo ---; grep -rln "UseCase" src/test --include=*.java; echo ---; ls ~/.cache/ms-playwright 2>/dev/null || echo "no playwright cache" -> completed
+[shell] grep -rn -il "playwright" docs .opencode | head; echo ---; head -30 docs/adr/ADR-005.md -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[shell] cd ~/.m2/repository/org/springframework/boot 2>/dev/null && ls | head -40; find ~/.m2/repository/org/springframework/boot -name "*.jar" | xargs -I{} sh -c 'unzip -l "{}" 2>/dev/null | grep -q "LocalServerPort.class" && echo "{}"' 2>/dev/null | head -> completed
+[shell] unzip -l ~/.m2/repository/org/springframework/boot/spring-boot-test/4.1.1/spring-boot-test-4.1.1.jar | grep -i "LocalServerPort\|SpringBootTest.class" -> completed
+[shell] git status --short; git log --oneline -3; git branch --show-current -> completed
+[shell] ls registro | tail -20; echo ---; head -40 registro/008-playwright-test-UC-001.txt -> completed
+[write]  -> completed
+[shell] ./mvnw -q verify -Dit.test=UC001DarDeAltaUnTallerIT -Dsurefire.skip=true 2>&1 | tail -60 -> completed
+[edit]  -> completed
+[shell] ./mvnw -q verify -Dit.test=UC001DarDeAltaUnTallerIT -Dsurefire.skip=true 2>&1 | tail -60 -> completed
+[shell] ls target/failsafe-reports/ 2>/dev/null; echo ---; grep -h "tests=\|Tests run" target/failsafe-reports/*.txt 2>/dev/null | head -> completed
+[shell] cat target/failsafe-reports/failsafe-summary.xml; echo ---; head -5 target/failsafe-reports/*.dumpstream -> completed
+[shell] ./mvnw -q verify 2>&1 | grep -E "Tests run|ERROR|BUILD" | tail -30; echo "exit=$?" -> completed
+[shell] cat target/failsafe-reports/failsafe-summary.xml; echo ---; grep -h "Tests run" target/surefire-reports/*.txt | sed 's/, Time.*//' -> completed
+[shell] git status --short; echo ---; git diff --stat -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+Listo. `UC-001` quedó probado en el navegador real.
+
+**Qué hice**
+- Leí `docs/use_cases/UC-001-dar-de-alta-un-taller.md` (Status: `Approved`, así que no hay compuerta que frene) y la pantalla `src/main/jte/alta/formulario.jte`.
+- Creé `src/test/java/edu/unam/talleres/controlador/UC001DarDeAltaUnTallerIT.java`, con `RANDOM_PORT` y `com.microsoft.playwright`. No toqué `pom.xml` ni `**Status:**`.
+- Reutilicé `TestDeCasoDeUso` para la limpieza de la base; localizadores por rol (`LINK`/`BUTTON`/`HEADING`) y por etiqueta (`Nombre`, `Fecha`, `Cupo`). Sin `waitForTimeout`.
+
+**Los tres tests**
+1. Flujo principal: desde Inicio, clic en «Dar de alta un taller», completa los tres campos, confirma, ve «Taller dado de alta.» y la fila queda en `taller` con nombre, fecha y cupo (BR-003: nace abierto por existir, no hay otro estado).
+2. A1: fecha inválida → alerta visible en español y los tres valores ingresados se conservan; no se crea taller.
+3. A2: abandona el alta → al volver al formulario los campos están vacíos y no se creó taller.
+
+**Verificación**
+- `./mvnw verify -Dit.test=UC001DarDeAltaUnTallerIT -Dsurefire.skip=true` → 3/3 OK (la primera corrida descargó Chromium build 1148, que es el que pide Playwright 1.49).
+- `./mvnw verify` completo → 41 tests unitarios + 3 de integración, 0 fallos.
+
+**Gotcha que vale la pena que sepas**: en Playwright Java 1.49 los métodos de `LocatorAssertions` devuelven `void`, así que no se encadenan (`isVisible().containsText(...)` no compila). Y las clases `*IT` no las corre Surefire: sin `-Dit.test=...` no se ejecutan nunca. Todo quedó en `Risk: none` (solo pruebas).
+
+Siguiente: `/coverage-check UC-001`
+
+Sesión: ses_db8f5375bffeSDAktAtgdectm7
