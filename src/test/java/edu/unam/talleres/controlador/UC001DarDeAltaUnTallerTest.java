@@ -17,39 +17,20 @@ import java.util.List;
 
 import edu.unam.talleres.UseCase;
 import edu.unam.talleres.dto.FormularioAltaTaller;
-import org.junit.jupiter.api.BeforeEach;
+import edu.unam.talleres.soporte.TestDeCasoDeUso;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
 /**
  * UC-001 Dar de alta un taller: flujo principal, A1 (datos faltantes o inválidos) y A2
  * (el bedel abandona el alta), contra la pantalla real.
  */
-@SpringBootTest
-@AutoConfigureMockMvc
-class UC001DarDeAltaUnTallerTest {
+class UC001DarDeAltaUnTallerTest extends TestDeCasoDeUso {
 
     private static final DateTimeFormatter FORMATO = DateTimeFormatter.ofPattern("dd/MM/uuuu");
 
     private static final String CUPO_INVALIDO =
             "El cupo debe ser un número entero mayor que cero y menor o igual a cien.";
-
-    @Autowired
-    private MockMvc mockMvc;
-
-    @Autowired
-    private JdbcTemplate jdbc;
-
-    @BeforeEach
-    void dejaLaBaseSinTalleres() {
-        jdbc.update("delete from inscripcion");
-        jdbc.update("delete from taller");
-    }
 
     @Test
     @UseCase(id = "UC-001", businessRules = {"BR-001", "BR-002", "BR-003"})
