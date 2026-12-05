@@ -1,0 +1,189 @@
+Comando: /spring-boot-test UC-004
+Modelo: opencode/big-pickle
+Inicio: 2026-12-05 15:29:15
+Fin: 2026-12-05 15:37:30  código de salida: 0
+
+[bash] ls -la src/test/java/ 2>&1 | head -30 -> completed
+[bash] ls -la docs/use_cases/ | head -30 -> completed
+[bash] find src/main/java -type f | sort | head -40 -> completed
+[bash] sed -n '1,220p' docs/use_cases/UC-004-consultar-inscriptos.md -> completed
+[bash] sed -n '1,260p' src/main/java/edu/unam/talleres/controlador/ConsultaController.java -> completed
+[bash] sed -n '1,260p' src/main/java/edu/unam/talleres/servicio/ConsultaService.java -> completed
+[bash] sed -n '1,260p' src/main/java/edu/unam/talleres/dto/ConsultaFormulario.java -> completed
+[bash] sed -n '1,220p' src/main/java/edu/unam/talleres/dto/InscriptoOpcion.java -> completed
+[bash] sed -n '1,220p' src/main/java/edu/unam/talleres/dto/ConsultaResultado.java -> completed
+[bash] sed -n '1,260p' src/main/java/edu/unam/talleres/modelo/Inscripcion.java -> completed
+[bash] sed -n '1,260p' src/main/java/edu/unam/talleres/repositorio/InscripcionRepository.java -> completed
+[bash] sed -n '1,260p' src/main/jte/consultar/inscriptos.jte -> completed
+[bash] sed -n '1,220p' pom.xml -> completed
+[bash] ls docs/adr/ 2>&1 | tail -20 -> completed
+[bash] sed -n '1,120p' docs/adr/ADR-006.md -> completed
+[bash] sed -n '1,120p' docs/adr/ADR-005.md -> completed
+[bash] sed -n '1,120p' src/main/java/edu/unam/talleres/UseCase.java -> completed
+[bash] sed -n '1,160p' src/main/resources/application.properties -> completed
+[bash] ls src/main/resources/db/migration/ -> completed
+[bash] sed -n '1,220p' docs/use_cases/UC-003-cancelar-una-inscripcion.md -> completed
+[bash] rg -n "abandon|descarta" src/main/java/edu/unam/talleres/controlador/CancelacionController.java -> completed
+[bash] find ~/.m2/repository/org/springframework/boot -name "*webmvc-test*" -type f 2>/dev/null | head -10 -> completed
+[bash] jar tf ~/.m2/repository/org/springframework/boot/spring-boot-webmvc-test/4.1.1/spring-boot-webmvc-test-4.1.1.jar | rg "AutoConfigureMockMvc|MockMvc" | head -20 -> completed
+[bash] jar tf ~/.m2/repository/org/springframework/boot/spring-boot-test-autoconfigure/4.1.1/spring-boot-test-autoconfigure-4.1.1.jar | rg "AutoConfigureMockMvc" | head -20 -> completed
+[bash] sed -n '1,260p' src/main/java/edu/unam/talleres/controlador/CancelacionController.java -> completed
+[bash] sed -n '1,260p' src/main/jte/cancelar/formulario.jte -> completed
+[bash] jar tf ~/.m2/repository/org/springframework/spring-test/7.0.6/spring-test-7.0.6.jar | rg "MockMvc.class$" | head -10 -> completed
+[bash] jar tf ~/.m2/repository/org/springframework/boot/spring-boot-webmvc-test/4.1.1/spring-boot-webmvc-test-4.1.1.jar | rg "WebMvcTest" | head -10 -> completed
+[bash] jar tf ~/.m2/repository/org/springframework/boot/spring-boot-webmvc-test/4.1.1/spring-boot-webmvc-test-4.1.1.jar | rg "AutoConfigureMockMvc.class$" -> completed
+[bash] find ~/.m2/repository/org/springframework -name "spring-test*.jar" | head -10 -> completed
+[bash] jar tf ~/.m2/repository/org/springframework/spring-test/7.0.9/spring-test-7.0.9.jar | rg "MockMvc.class$" | head -10 -> completed
+[bash] jar tf ~/.m2/repository/org/springframework/boot/spring-boot-test/4.1.1/spring-boot-test-4.1.1.jar | rg "SpringBootTest.class$" | head -10 -> completed
+[bash] jar tf ~/.m2/repository/org/springframework/boot/spring-boot-webmvc-test/4.1.1/spring-boot-webmvc-test-4.1.1.jar | rg "AutoConfigureMockMvc.class$" -> completed
+[bash] mkdir -p src/test/java/edu/unam/talleres -> completed
+[bash] cat > src/test/java/edu/unam/talleres/UC004ConsultarInscriptosTest.java << 'JAVA'
+package edu.unam.talleres;
+
+import static org.hamcrest.Matchers.allOf;
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.hasProperty;
+import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.not;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
+
+import edu.unam.talleres.modelo.Inscripcion;
+import edu.unam.talleres.modelo.Taller;
+import edu.unam.talleres.repositorio.InscripcionRepository;
+import edu.unam.talleres.repositorio.TallerRepository;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.annotation.Transactional;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+@Transactional
+class UC004ConsultarInscriptosTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Autowired
+    private TallerRepository talleres;
+
+    @Autowired
+    private InscripcionRepository inscripciones;
+
+    @BeforeEach
+    void limpiar() {
+        inscripciones.deleteAll();
+        talleres.deleteAll();
+    }
+
+    @Test
+    @UseCase(id = "UC-004", businessRules = { "BR-001", "BR-002" })
+    void muestraSoloLosInscriptosVigentesConNombreYDocumento() throws Exception {
+        Taller ceramica = talleres.save(new Taller("Cerámica", 10));
+        Taller dibujo = talleres.save(new Taller("Dibujo", 10));
+
+        Inscripcion ana = inscripciones.save(new Inscripcion(ceramica, "Ana Pérez", "30111222"));
+        Inscripcion luis = inscripciones.save(new Inscripcion(ceramica, "Luis Gómez", "28999888"));
+        luis.cancelar();
+        inscripciones.save(luis);
+        inscripciones.save(new Inscripcion(dibujo, "Mara Soto", "27123456"));
+
+        long inscripcionesAntes = inscripciones.count();
+        long talleresAntes = talleres.count();
+
+        mockMvc.perform(get("/talleres").param("tallerId", ceramica.getId().toString()))
+                .andExpect(status().isOk())
+                .andExpect(view().name("consultar/inscriptos"))
+                .andExpect(model().attribute("formulario", hasProperty("consultado", is(true))))
+                .andExpect(model().attribute("formulario", hasProperty("tallerNombre", is("Cerámica"))))
+                .andExpect(model().attribute("formulario", hasProperty("inscriptos", hasSize(1))))
+                .andExpect(model().attribute("formulario",
+                        hasProperty("inscriptos", org.hamcrest.Matchers.contains(
+                                allOf(hasProperty("nombre", is("Ana Pérez")),
+                                        hasProperty("documento", is("30111222")))))));
+
+        assertEquals(inscripcionesAntes, inscripciones.count());
+        assertEquals(talleresAntes, talleres.count());
+        assertEquals(Inscripcion.CANCELADA, inscripciones.findById(luis.getId()).orElseThrow().getEstado());
+        assertEquals(Inscripcion.VIGENTE, inscripciones.findById(ana.getId()).orElseThrow().getEstado());
+    }
+
+    @Test
+    @UseCase(id = "UC-004", scenario = "A1: Taller sin inscriptos vigentes", businessRules = { "BR-001" })
+    void muestraMensajeCuandoElTallerNoTieneInscriptosVigentes() throws Exception {
+        Taller ceramica = talleres.save(new Taller("Cerámica", 10));
+        Inscripcion luis = inscripciones.save(new Inscripcion(ceramica, "Luis Gómez", "28999888"));
+        luis.cancelar();
+        inscripciones.save(luis);
+
+        long inscripcionesAntes = inscripciones.count();
+
+        mockMvc.perform(get("/talleres").param("tallerId", ceramica.getId().toString()))
+                .andExpect(status().isOk())
+                .andExpect(view().name("consultar/inscriptos"))
+                .andExpect(model().attribute("formulario", hasProperty("consultado", is(true))))
+                .andExpect(model().attribute("formulario", hasProperty("tallerNombre", is("Cerámica"))))
+                .andExpect(model().attribute("formulario", hasProperty("inscriptos", hasSize(0))))
+                .andExpect(result -> {
+                    String cuerpo = result.getResponse().getContentAsString();
+                    if (!cuerpo.contains("El taller no tiene inscriptos vigentes.")) {
+                        throw new AssertionError("Falta el mensaje de taller sin inscriptos vigentes");
+                    }
+                });
+
+        assertEquals(inscripcionesAntes, inscripciones.count());
+        assertEquals(Inscripcion.CANCELADA, inscripciones.findById(luis.getId()).orElseThrow().getEstado());
+    }
+
+    @Test
+    @UseCase(id = "UC-004", scenario = "A2: El bedel abandona la consulta", businessRules = {})
+    void muestraElFormularioSinConsultarNiModificarDatos() throws Exception {
+        Taller ceramica = talleres.save(new Taller("Cerámica", 10));
+        inscripciones.save(new Inscripcion(ceramica, "Ana Pérez", "30111222"));
+
+        long inscripcionesAntes = inscripciones.count();
+        long talleresAntes = talleres.count();
+
+        mockMvc.perform(get("/talleres"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("consultar/inscriptos"))
+                .andExpect(model().attribute("formulario", hasProperty("consultado", is(false))))
+                .andExpect(model().attribute("formulario", hasProperty("tallerNombre", is((String) null))))
+                .andExpect(model().attribute("formulario", hasProperty("inscriptos", hasSize(0))))
+                .andExpect(model().attribute("formulario", hasProperty("tallerId", is(""))));
+
+        assertEquals(inscripcionesAntes, inscripciones.count());
+        assertEquals(talleresAntes, talleres.count());
+    }
+}
+JAVA
+ -> completed
+[bash] ./mvnw -o -q -Dtest=UC004ConsultarInscriptosTest test 2>&1 | tail -60 -> completed
+[bash] sed -n '1,220p' src/main/java/edu/unam/talleres/modelo/Taller.java -> completed
+[bash] sed -n '1,220p' src/main/java/edu/unam/talleres/modelo/Inscripcion.java -> completed
+[edit] /home/valentino/IntegradorPOO2/src/test/java/edu/unam/talleres/UC004ConsultarInscriptosTest.java -> completed
+[edit] /home/valentino/IntegradorPOO2/src/test/java/edu/unam/talleres/UC004ConsultarInscriptosTest.java -> completed
+[edit] /home/valentino/IntegradorPOO2/src/test/java/edu/unam/talleres/UC004ConsultarInscriptosTest.java -> completed
+[edit] /home/valentino/IntegradorPOO2/src/test/java/edu/unam/talleres/UC004ConsultarInscriptosTest.java -> completed
+[edit] /home/valentino/IntegradorPOO2/src/test/java/edu/unam/talleres/UC004ConsultarInscriptosTest.java -> completed
+[bash] ./mvnw -o -q -Dtest=UC004ConsultarInscriptosTest test 2>&1 | tail -40 -> completed
+[edit] /home/valentino/IntegradorPOO2/src/test/java/edu/unam/talleres/UC004ConsultarInscriptosTest.java -> completed
+[edit] /home/valentino/IntegradorPOO2/src/test/java/edu/unam/talleres/UC004ConsultarInscriptosTest.java -> completed
+[edit] /home/valentino/IntegradorPOO2/src/test/java/edu/unam/talleres/UC004ConsultarInscriptosTest.java -> completed
+[edit] /home/valentino/IntegradorPOO2/src/test/java/edu/unam/talleres/UC004ConsultarInscriptosTest.java -> completed
+[bash] ./mvnw -o -q -Dtest=UC004ConsultarInscriptosTest test 2>&1 | tail -20 -> completed
+[bash] ./mvnw -o -Dtest=UC004ConsultarInscriptosTest test 2>&1 | tail -15 -> completed
+`UC-004` (Approved): agregué `src/test/java/edu/unam/talleres/UC004ConsultarInscriptosTest.java` (MockMvc, `@SpringBootTest`, H2/Flyway) con 3 tests para flujo principal, A1 y A2.
+Verificado con `./mvnw -o -Dtest=UC004ConsultarInscriptosTest test` (BUILD SUCCESS).
+Siguiente: /coverage-check UC-004
+
+Sesión: ses_db88842d5ffejwQTEGbINSsDq5

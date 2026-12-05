@@ -1,0 +1,41 @@
+Comando: /implement UC-004
+Modelo: opencode/big-pickle
+Inicio: 2026-12-05 15:21:20
+Fin: 2026-12-05 15:29:04  código de salida: 0
+
+[bash] ls docs/use_cases/ && ls docs/adr/ 2>/dev/null && ls .opencode/skills/implement/references/ -> completed
+[bash] git status --short && git log --oneline -5 -> completed
+[read] /home/valentino/IntegradorPOO2/docs/use_cases/UC-004-consultar-inscriptos.md -> completed
+[bash] cat registro/016-implement-UC-004.txt 2>/dev/null; ls docs/ -> completed
+[bash] cat docs/requirements.md -> completed
+[bash] cat docs/glossary.md; echo ===; cat docs/entity_model.md -> completed
+[bash] for f in docs/adr/*.md; do echo "=== $f"; cat "$f"; done -> completed
+[bash] cat docs/pantalla.md; echo ===REF; cat .opencode/skills/implement/references/formulario.jte; echo ===PANT; cat .opencode/skills/implement/references/pantalla.md -> completed
+[bash] find src -type f | sort -> completed
+[bash] cat pom.xml; echo ===; find src/main/resources -maxdepth 2 -type f | sort -> completed
+[bash] for f in src/main/java/edu/unam/talleres/servicio/ConsultaService.java src/main/java/edu/unam/talleres/controlador/ConsultaController.java src/main/java/edu/unam/talleres/dto/ConsultaFormulario.java src/main/java/edu/unam/talleres/dto/ConsultaResultado.java src/main/java/edu/unam/talleres/dto/InscriptoOpcion.java src/main/java/edu/unam/talleres/dto/TallerOpcion.java src/main/jte/consultar/inscriptos.jte src/main/jte/layout/marco.jte; do echo "=== $f"; cat "$f"; done -> completed
+[bash] for f in src/main/java/edu/unam/talleres/modelo/Taller.java src/main/java/edu/unam/talleres/modelo/Inscripcion.java src/main/java/edu/unam/talleres/repositorio/TallerRepository.java src/main/java/edu/unam/talleres/repositorio/InscripcionRepository.java src/main/resources/application.properties; do echo "=== $f"; cat "$f"; done -> completed
+[bash] cat src/test/java/edu/unam/talleres/controlador/UC004ConsultarInscriptosTest.java; echo ====IT; cat src/test/java/edu/unam/talleres/controlador/UC004ConsultarInscriptosIT.java -> completed
+[bash] cat src/test/java/edu/unam/talleres/ArquitecturaTest.java; cat src/main/java/edu/unam/talleres/UseCase.java; cat docs/use_cases.puml -> completed
+[bash] git log --oneline --all -- src/main/java/edu/unam/talleres/servicio/ConsultaService.java src/main/java/edu/unam/talleres/controlador/ConsultaController.java | head -20; echo ===; git show --stat 5563ffe -> completed
+[bash] grep -rn "consulta(" src --include=*.java -> completed
+[edit] /home/valentino/IntegradorPOO2/src/main/java/edu/unam/talleres/servicio/ConsultaService.java -> completed
+[edit] /home/valentino/IntegradorPOO2/src/main/java/edu/unam/talleres/servicio/ConsultaService.java -> completed
+[edit] /home/valentino/IntegradorPOO2/src/main/java/edu/unam/talleres/servicio/ConsultaService.java -> completed
+[edit] /home/valentino/IntegradorPOO2/src/main/java/edu/unam/talleres/controlador/ConsultaController.java -> completed
+[edit] /home/valentino/IntegradorPOO2/src/main/java/edu/unam/talleres/controlador/ConsultaController.java -> completed
+[bash] mvn -q test-compile -> completed
+[bash] ls -a | head -30; which mvnw ./mvnw 2>/dev/null; ls ~/.m2 2>/dev/null | head -> completed
+[bash] ./mvnw -q test-compile -> completed
+[bash] ./mvnw -q -Dtest=UC004ConsultarInscriptosTest test -> completed
+[bash] git diff -- src/main/java/edu/unam/talleres/servicio/ConsultaService.java src/main/java/edu/unam/talleres/controlador/ConsultaController.java -> completed
+UC-004 ya estaba implementado. Lo reconcilié con ADR-006:
+
+- `ConsultaService.consulta` ahora devuelve `Optional<ConsultaResultado>` (services/.../ConsultaService.java:35).
+- `ConsultaController` usa `isEmpty()` en lugar de comparar contra `null` (controlador/.../ConsultaController.java:32).
+
+Sin preguntas abiertas. Verificado con `./mvnw -q test-compile` y `UC004ConsultarInscriptosTest` (OK).
+
+Siguiente: /spring-boot-test UC-004
+
+Sesión: ses_db88f8256ffes7brFu0edFLeJG
