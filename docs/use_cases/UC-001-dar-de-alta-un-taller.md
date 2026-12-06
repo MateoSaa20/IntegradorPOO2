@@ -7,7 +7,7 @@
 **Primary Actor:** Bedel  
 **Goal:** Dar de alta un taller abierto para que pueda recibir inscripciones  
 **Trigger:** El bedel solicita dar de alta un taller de extensión  
-**Status:** Approved  
+**Status:** Reviewed  
 
 **Requirements:** [FR-001, NFR-001, NFR-002, C-001, C-002, C-003, C-004](../requirements.md)
 
@@ -77,4 +77,4 @@ El cupo es un número entero mayor que cero y menor o igual a cien.
 
 ### BR-004: El taller nace abierto
 
-Todo taller dado de alta queda en estado abierto y puede recibir inscripciones.
+Todo taller dado de alta queda en estado abierto y puede recibir inscripciones. El bedel puede cerrar su inscripción por UC-005.
