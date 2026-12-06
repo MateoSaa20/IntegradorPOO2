@@ -1,0 +1,65 @@
+Comando: /spec-review Revisar UC-005 y UC-002 tras el cierre de inscripciones
+Modelo: opencode/big-pickle
+Inicio: 2026-12-06 15:18:51
+Fin: 2026-12-06 15:21:08  código de salida: 0
+
+[bash] ls docs/use_cases/ docs/test_cases/ 2>/dev/null; echo "---"; ls docs/ -> completed
+[bash] ls .opencode/skills/spec-review/scripts/ .opencode/skills/spec-review/references/ -> completed
+[bash] cd .opencode/skills/spec-review && python3 scripts/spec_lint.py --docs ../../../docs --only UC-005 2>&1; echo "EXIT:$?" -> completed
+[bash] cd .opencode/skills/spec-review && python3 scripts/spec_lint.py --docs ../../../docs --only UC-002 2>&1; echo "EXIT:$?" -> completed
+[read] /home/nicolas/IntegradorPOO2/docs/use_cases/UC-005-cerrar-inscripciones.md -> completed
+[read] /home/nicolas/IntegradorPOO2/docs/use_cases/UC-002-inscribir-un-participante.md -> completed
+[read] /home/nicolas/IntegradorPOO2/docs/use_cases/UC-001-dar-de-alta-un-taller.md -> completed
+[read] /home/nicolas/IntegradorPOO2/docs/use_cases/UC-003-cancelar-una-inscripcion.md -> completed
+[read] /home/nicolas/IntegradorPOO2/docs/use_cases/UC-004-consultar-inscriptos.md -> completed
+[read] /home/nicolas/IntegradorPOO2/docs/requirements.md -> completed
+[read] /home/nicolas/IntegradorPOO2/docs/entity_model.md -> completed
+[read] /home/nicolas/IntegradorPOO2/docs/glossary.md -> completed
+[read] /home/nicolas/IntegradorPOO2/.opencode/skills/spec-review/references/review-checklist.md -> completed
+[bash] cd .opencode/skills/spec-review && python3 scripts/spec_lint.py --docs ../../../docs 2>&1; echo "EXIT:$?" -> completed
+[read] /home/nicolas/IntegradorPOO2/docs/use_cases.puml -> completed
+[bash] ls docs/adr/; echo "---pantalla---"; sed -n '1,120p' docs/pantalla.md -> completed
+[bash] cd docs/adr && for f in *.md; do echo "=== $f ==="; head -20 "$f" | grep -iE '^#|título|title|estado|status'; done -> completed
+[bash] cd docs && grep -rniE 'documento|C-005|C-006|concurrencia|zona horaria|fecha límite' adr/ | head -40 -> completed
+[read] /home/nicolas/IntegradorPOO2/docs/adr/ADR-011.md -> completed
+[read] /home/nicolas/IntegradorPOO2/docs/adr/ADR-010.md -> completed
+[bash] ls -la docs/.spec-lint-baseline.json 2>&1; echo "---"; cd .opencode/skills/spec-review && python3 scripts/spec_lint.py --docs ../../../docs --only UC-005 --only UC-002 2>&1; echo "EXIT:$?" -> completed
+Reviewing UC-005 and UC-002.
+
+## Spec Review: UC-005 + UC-002
+
+**Lint:** 0 errors, 0 warnings, 0 info, 0 suppressed by baseline — does not block the build
+**Semantic:** 1 warning, 3 infos — advisory
+
+### Lint findings (deterministic)
+
+```text
+$ python3 scripts/spec_lint.py --docs docs --only UC-005
+0 error(s), 0 warning(s), 0 info(s), 0 suppressed by baseline
+
+$ python3 scripts/spec_lint.py --docs docs --only UC-002
+0 error(s), 0 warning(s), 0 info(s), 0 suppressed by baseline
+```
+
+(Whole-project run is likewise clean: `0 error(s), 0 warning(s), 0 info(s)`. No baseline file present.)
+
+### Semantic findings (advisory)
+
+| Severity | File:Line | Element | Check | Finding |
+|----------|-----------|---------|-------|---------|
+| warning | docs/use_cases/UC-002-inscribir-un-participante.md:12 | UC-002 Requirements | NFR/constraint coverage | The `**Requirements:**` line omits **C-005** and **C-006**. The use case reads "la fecha de hoy" (C-005 / ADR-009) and handles a concurrent change in A7, and C-006 names "Inscribir" explicitly (ADR-003, ADR-008). UC-005 does list both. |
+| info | docs/use_cases/UC-002-inscribir-un-participante.md:36 | UC-002 A2 / BR-001 | Ambiguity | "algún dato es inválido" has no defined criterion: BR-001 only requires presence. Name/document limits live only in `entity_model.md` (100/9), so the invalid path is not fully testable from the spec. |
+| info | docs/use_cases/UC-002-inscribir-un-participante.md:122 | UC-002 BR-005 | Duplication | Restates the open/closed boundary already defined in UC-005 BR-002 (and partly BR-006/UC-005 BR-005). The two wordings agree today and can drift; keep it in one owner and cite it. |
+| info | docs/use_cases/UC-005-cerrar-inscripciones.md:35 | UC-005 A2 / BR-001 | Ambiguity | "el taller elegido no es válido" has no distinct meaning: already closed / expired are covered by A3 and A4 at step 4. Clarify the validity criterion or narrow A2 to a missing selection. |
+
+Part B is not deterministic: a second run may phrase or rank these differently.
+
+### Verdict
+
+**Ready for Approved:** no — 1 open semantic warning (Part A passes, exit 0).
+
+The C-005/C-006 omission on UC-002 is worth fixing before Approved; it is a metadata gap, not a defect in the flows. The three `info` items do not block and can be left as-is.
+
+The warning maps to `/use-case-spec UC-002` (add `C-005, C-006` to the `**Requirements:**` line). Want me to run it?
+
+Sesión: ses_db36b739cffeEmT62IafmGcK3o
