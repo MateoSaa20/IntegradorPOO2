@@ -12,6 +12,7 @@ Project convention: user stories in Spanish as
 | FR-002 | Inscribir un participante | Como bedel, quiero inscribir a un participante con nombre y documento en un taller abierto con lugar para que quede como inscripto vigente. | High | Open |
 | FR-003 | Cancelar una inscripción | Como bedel, quiero cancelar una inscripción vigente para que el lugar vuelva al cupo y se conserve constancia de que existió. | High | Open |
 | FR-004 | Consultar inscriptos | Como bedel, quiero consultar los inscriptos vigentes de un taller para que sepa quién sigue inscripto. | High | Open |
+| FR-005 | Cerrar inscripciones | Como bedel, quiero cerrar la inscripción de un taller antes de la fecha límite para que no se reciban más inscripciones. | High | Open |
 
 ## Non-Functional Requirements
 
