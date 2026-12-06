@@ -52,7 +52,7 @@ public class InscripcionService {
             // conflicto de versión que aparece al confirmar (ADR-003).
             transacciones.executeWithoutResult(estado -> inscribirEnTransaccion(tallerId, nombre, documento));
         } catch (ObjectOptimisticLockingFailureException ex) {
-            // UC-002 A4: el taller cambió durante la confirmación.
+            // UC-002 A7: el taller cambió durante la confirmación.
             throw new ConflictoDeConcurrenciaException("El taller cambió y la inscripción no quedó hecha.");
         }
     }

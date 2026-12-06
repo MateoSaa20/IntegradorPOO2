@@ -5,7 +5,7 @@
 **Use Case ID:** UC-005  
 **Use Case Name:** Cerrar inscripciones  
 **Primary Actor:** Bedel  
-**Goal:** Cerrar la inscripción de un taller antes de la fecha límite para que no reciba nuevas inscripciones  
+**Goal:** Cerrar la inscripción de un taller hasta la fecha límite para que no reciba nuevas inscripciones  
 **Trigger:** El bedel solicita cerrar la inscripción de un taller  
 **Status:** Approved  
 
