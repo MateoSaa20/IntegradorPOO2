@@ -1,0 +1,32 @@
+Comando: /spring-boot-test UC-005
+Modelo: opencode/big-pickle
+Inicio: 2026-12-06 15:03:35
+Fin: 2026-12-06 15:04:24  código de salida: 0
+
+[bash] ls docs/use_cases/ && ls docs/adr/ 2>/dev/null && ls src/test/java/edu/unam/talleres/ 2>/dev/null -> completed
+[bash] cat docs/use_cases/UC-005-*.md -> completed
+[bash] find src/test/java -type f | sort && echo "---MAIN---" && find src/main/java -type f | sort -> completed
+[bash] cat docs/adr/ADR-009.md docs/adr/ADR-010.md docs/adr/ADR-011.md -> completed
+[bash] cat src/test/java/edu/unam/talleres/controlador/UC005CerrarInscripcionesTest.java -> completed
+[bash] cat src/test/java/edu/unam/talleres/controlador/UC005CerrarInscripcionesCambioDeTallerTest.java src/test/java/edu/unam/talleres/soporte/TestDeCasoDeUso.java src/main/java/edu/unam/talleres/UseCase.java -> completed
+[bash] cat src/main/java/edu/unam/talleres/controlador/CierreController.java src/main/java/edu/unam/talleres/servicio/CierreService.java src/main/java/edu/unam/talleres/dto/FormularioCierre.java -> completed
+[bash] cat src/main/java/edu/unam/talleres/modelo/Taller.java && echo ---IT--- && cat src/test/java/edu/unam/talleres/controlador/UC005CerrarInscripcionesIT.java -> completed
+[bash] ./mvnw -q -Dtest='UC005CerrarInscripcionesTest,UC005CerrarInscripcionesCambioDeTallerTest' test 2>&1 | tail -40 -> completed
+[bash] ls target/surefire-reports/*.txt 2>/dev/null | xargs -r cat | grep -E "Tests run|FAIL|ERROR" -> completed
+Las pruebas de UC-005 ya existen, están alineadas con la especificación (`Status: Approved`) y pasan. No creé duplicados.
+
+Cobertura verificada en `src/test/java/edu/unam/talleres/controlador/`:
+
+- Flujo principal → `cierraElTallerElegidoYConservaLasInscripcionesVigentes` (BR-001/002/004)
+- A1 → `avisaQueNoHayTalleresParaCerrar` (BR-002/005)
+- A2 → `exigeElTaller`, `rechazaUnTallerInexistente` (BR-001)
+- A3 → `avisaQueElTallerYaEstaCerradoYNoCambiaNada` (BR-003)
+- A4 → `avisaQueLaFechaLimiteYaPasoYNoCambiaNada` (BR-002)
+- A5 → `UC005CerrarInscripcionesCambioDeTallerTest` (conflicto de concurrencia)
+- A6 → `abandonarElCierreNoCambiaElTaller`
+
+`UC005CerrarInscripcionesTest` (7) + `UC005CerrarInscripcionesCambioDeTallerTest` (1): 8 tests, 0 fallos. La regla de dominio vive en `Taller`/`CierreService`, no solo en el test, y el esquema de test lo aplica Flyway.
+
+Siguiente: /coverage-check UC-005
+
+Sesión: ses_db3796f76ffeTSMkJCVj9ZYXcY
