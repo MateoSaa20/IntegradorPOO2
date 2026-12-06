@@ -11,3 +11,6 @@
 | Fecha límite de inscripción | Último día inclusive en que un taller admite inscripciones si el bedel no cerró su inscripción antes. | Fecha de cierre, Vencimiento |
 | Cierre de inscripción | Acción del bedel que deja un taller cerrado en cualquier momento hasta la fecha límite inclusive. No se revierte en esta versión. | Clausura |
 | Taller cerrado | Taller cuya inscripción el bedel cerró hasta la fecha límite. No admite nuevas inscripciones y conserva las inscripciones vigentes. | Clausurado, Finalizado |
+| Taller abierto | Taller que no está cerrado y cuya fecha límite de inscripción es hoy o posterior; admite inscripciones. | Activo |
+| Inscripto | Participante con una inscripción vigente en un taller. | Inscrito |
+| Fecha de inicio | Día en que comienza el taller; la fecha límite de inscripción no puede ser posterior a ella. | Fecha del taller |

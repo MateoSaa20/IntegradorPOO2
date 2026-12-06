@@ -8,7 +8,7 @@ Project convention: user stories in Spanish as
 
 | ID | Title | User Story | Priority | Status |
 |----|-------|------------|----------|--------|
-| FR-001 | Dar de alta un taller | Como bedel, quiero dar de alta un taller con nombre, fecha y cupo para que los participantes puedan inscribirse. | High | Open |
+| FR-001 | Dar de alta un taller | Como bedel, quiero dar de alta un taller con nombre, fecha de inicio, fecha límite de inscripción y cupo para que los participantes puedan inscribirse. | High | Open |
 | FR-002 | Inscribir un participante | Como bedel, quiero inscribir a un participante con nombre y documento en un taller abierto con lugar para que quede como inscripto vigente. | High | Open |
 | FR-003 | Cancelar una inscripción | Como bedel, quiero cancelar una inscripción vigente para que el lugar vuelva al cupo y se conserve constancia de que existió. | High | Open |
 | FR-004 | Consultar inscriptos | Como bedel, quiero consultar los inscriptos vigentes de un taller para que sepa quién sigue inscripto. | High | Open |
@@ -29,3 +29,5 @@ Project convention: user stories in Spanish as
 | C-002 | Persistencia | La persistencia debe usar Spring Data JPA con H2 y migraciones Flyway, con `ddl-auto=validate` y `open-in-view=false`. | Technical | | High | Open |
 | C-003 | Presentación | La interfaz debe implementarse con Spring MVC y plantillas JTE con Bootstrap 5.3.3 dentro del marco `layout/marco.jte`. | Technical | | High | Open |
 | C-004 | Sin seguridad | La aplicación no debe tener cuentas, contraseñas, roles, sesión ni Spring Security. | Technical | | High | Open |
+| C-005 | Zona horaria | La fecha actual debe obtenerse de un reloj inyectado en la zona America/Argentina/Buenos_Aires; entidades y servicios no deben usar `LocalDate.now()` sin argumentos (ADR-009). | Technical | | High | Open |
+| C-006 | Concurrencia | Inscribir y cancelar deben usar control de concurrencia optimista sobre un taller versionado; un conflicto no debe persistir datos (ADR-003, ADR-008). | Technical | | High | Open |

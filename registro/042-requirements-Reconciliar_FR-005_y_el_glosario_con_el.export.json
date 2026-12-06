@@ -1,0 +1,1051 @@
+{
+  "info": {
+    "id": "ses_db37459c9ffeqieT9kp45tyxOw",
+    "slug": "silent-pixel",
+    "projectID": "5e8f8775db3db21b8743022c39c7b71e3dc20892",
+    "directory": "/home/nicolas/IntegradorPOO2",
+    "path": "",
+    "title": "Requirements catalog and glossary creation",
+    "agent": "build",
+    "model": {
+      "id": "big-pickle",
+      "providerID": "opencode",
+      "variant": "default"
+    },
+    "version": "1.19.5",
+    "summary": {
+      "additions": 0,
+      "deletions": 0,
+      "files": 0
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 33561,
+      "output": 1703,
+      "reasoning": 3954,
+      "cache": {
+        "read": 112384,
+        "write": 0
+      }
+    },
+    "permission": [
+      {
+        "permission": "question",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_enter",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_exit",
+        "pattern": "*",
+        "action": "deny"
+      }
+    ],
+    "time": {
+      "created": 1796580550199,
+      "updated": 1796580617990
+    }
+  },
+  "messages": [
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1796580551894
+        },
+        "agent": "build",
+        "model": {
+          "providerID": "opencode",
+          "modelID": "big-pickle"
+        },
+        "summary": {
+          "diffs": [
+            {
+              "file": "docs/glossary.md",
+              "patch": "Index: docs/glossary.md\n===================================================================\n--- docs/glossary.md\t\n+++ docs/glossary.md\t\n@@ -1,13 +1,16 @@\n # Glossary — Talleres\n \n | Term | Definition | Avoid |\n |------|------------|-------|\n | Bedel | Persona de bedelía que opera la aplicación. Es el único actor. | Usuario, Administrador |\n | Taller | Actividad de extensión con nombre, fecha, fecha límite de inscripción y cupo que nace abierta y recibe inscripciones hasta que el bedel cierra su inscripción. | Curso |\n | Participante | Persona que se inscribe a un taller, identificada por nombre y documento. | Alumno, Cliente |\n | Inscripción | Vínculo entre un participante y un taller. Es vigente hasta que se cancela; cancelada queda como constancia sin vigencia. | Anotación, Registro, Reserva |\n | Cupo | Cantidad máxima de inscripciones vigentes que admite un taller. Entero mayor que cero y menor o igual que cien. | Capacidad, Vacante |\n | Documento | Dato que identifica a un participante y distingue si la misma persona ya está vigente en el taller. | DNI, Cédula |\n | Fecha límite de inscripción | Último día inclusive en que un taller admite inscripciones si el bedel no cerró su inscripción antes. | Fecha de cierre, Vencimiento |\n | Cierre de inscripción | Acción del bedel que deja un taller cerrado en cualquier momento hasta la fecha límite inclusive. No se revierte en esta versión. | Clausura |\n | Taller cerrado | Taller cuya inscripción el bedel cerró hasta la fecha límite. No admite nuevas inscripciones y conserva las inscripciones vigentes. | Clausurado, Finalizado |\n+| Taller abierto | Taller que no está cerrado y cuya fecha límite de inscripción es hoy o posterior; admite inscripciones. | Activo |\n+| Inscripto | Participante con una inscripción vigente en un taller. | Inscrito |\n+| Fecha de inicio | Día en que comienza el taller; la fecha límite de inscripción no puede ser posterior a ella. | Fecha del taller |\n",
+              "additions": 3,
+              "deletions": 0,
+              "status": "modified"
+            },
+            {
+              "file": "docs/requirements.md",
+              "patch": "Index: docs/requirements.md\n===================================================================\n--- docs/requirements.md\t\n+++ docs/requirements.md\t\n@@ -1,31 +1,33 @@\n # Requirements — Talleres\n \n Source: `docs/vision.md`. Single actor (bedel), no login.\n Project convention: user stories in Spanish as\n `Como [rol], quiero [objetivo] para que [beneficio].`\n \n ## Functional Requirements\n \n | ID | Title | User Story | Priority | Status |\n |----|-------|------------|----------|--------|\n-| FR-001 | Dar de alta un taller | Como bedel, quiero dar de alta un taller con nombre, fecha y cupo para que los participantes puedan inscribirse. | High | Open |\n+| FR-001 | Dar de alta un taller | Como bedel, quiero dar de alta un taller con nombre, fecha de inicio, fecha límite de inscripción y cupo para que los participantes puedan inscribirse. | High | Open |\n | FR-002 | Inscribir un participante | Como bedel, quiero inscribir a un participante con nombre y documento en un taller abierto con lugar para que quede como inscripto vigente. | High | Open |\n | FR-003 | Cancelar una inscripción | Como bedel, quiero cancelar una inscripción vigente para que el lugar vuelva al cupo y se conserve constancia de que existió. | High | Open |\n | FR-004 | Consultar inscriptos | Como bedel, quiero consultar los inscriptos vigentes de un taller para que sepa quién sigue inscripto. | High | Open |\n | FR-005 | Cerrar inscripciones | Como bedel, quiero cerrar la inscripción de un taller hasta la fecha límite para que no se reciban más inscripciones. | High | Open |\n \n ## Non-Functional Requirements\n \n | ID | Title | Requirement | Category | Priority | Status |\n |----|-------|-------------|----------|----------|--------|\n | NFR-001 | Tiempo de respuesta | Cada página de la aplicación debe responder en menos de 2 segundos en la máquina de bedelía. | Performance | High | Open |\n | NFR-002 | Mensajes comprensibles | Todo rechazo de una regla de negocio debe mostrar un mensaje en español en la misma pantalla, sin perder los datos ingresados. | Usability | High | Open |\n \n ## Constraints\n \n | ID | Title | Constraint | Category | Source | Priority | Status |\n |----|-------|------------|----------|--------|----------|--------|\n | C-001 | Plataforma de ejecución | El backend debe ejecutarse en Java 21 con Spring Boot en un único módulo Maven. | Technical | | High | Open |\n | C-002 | Persistencia | La persistencia debe usar Spring Data JPA con H2 y migraciones Flyway, con `ddl-auto=validate` y `open-in-view=false`. | Technical | | High | Open |\n | C-003 | Presentación | La interfaz debe implementarse con Spring MVC y plantillas JTE con Bootstrap 5.3.3 dentro del marco `layout/marco.jte`. | Technical | | High | Open |\n | C-004 | Sin seguridad | La aplicación no debe tener cuentas, contraseñas, roles, sesión ni Spring Security. | Technical | | High | Open |\n+| C-005 | Zona horaria | La fecha actual debe obtenerse de un reloj inyectado en la zona America/Argentina/Buenos_Aires; entidades y servicios no deben usar `LocalDate.now()` sin argumentos (ADR-009). | Technical | | High | Open |\n+| C-006 | Concurrencia | Inscribir y cancelar deben usar control de concurrencia optimista sobre un taller versionado; un conflicto no debe persistir datos (ADR-003, ADR-008). | Technical | | High | Open |\n",
+              "additions": 3,
+              "deletions": 1,
+              "status": "modified"
+            }
+          ]
+        },
+        "id": "msg_24c8bacd60012LSOVxj9ZFoHxR",
+        "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "<!--\nCopyright 2025-2026 Simon Martinelli and the AI Unified Process contributors.\nPart of the AI Unified Process — https://unifiedprocess.ai\nLicensed under the Apache License, Version 2.0. See LICENSE and NOTICE.\n-->\n\n# Requirements\n\n## Instructions\n\nCreate or update the requirements catalog at `docs/requirements.md` based on `docs/vision.md`.\nThe document contains functional requirements, non-functional requirements, and constraints organized as Markdown\ntables. Alongside it, create or update the glossary at `docs/glossary.md` (see [Glossary](#glossary)).\n\n## DO NOT\n\n- Mix requirement types in a single table\n- Skip the user story format for functional requirements\n- Use duplicate IDs across requirement types\n- Leave the Status column empty\n\n## Requirement Types\n\n### Functional Requirements (FR)\n\nDefine what the system should do. Always use the user story format:\n\n**Format:** As a [role], I want [goal] so that [benefit].\n\n| ID     | Title        | User Story                                                                                | Priority | Status |\n|--------|--------------|-------------------------------------------------------------------------------------------|----------|--------|\n| FR-001 | Create Task  | As a project manager, I want to create tasks so that I can track work items.              | High     | Open   |\n| FR-002 | Assign Task  | As a project manager, I want to assign tasks to team members so that work is distributed. | High     | Open   |\n| FR-003 | Filter Tasks | As a team member, I want to filter tasks by status so that I can focus on relevant items. | Medium   | Open   |\n\n### Non-Functional Requirements (NFR)\n\nDefine quality attributes. Must be measurable.\n\n| ID      | Title            | Requirement                                                   | Category     | Priority | Status |\n|---------|------------------|---------------------------------------------------------------|--------------|----------|--------|\n| NFR-001 | Response Time    | All page loads must complete within 2 seconds.                | Performance  | High     | Open   |\n| NFR-002 | Availability     | System must maintain 99.9% uptime during business hours.      | Availability | High     | Open   |\n| NFR-003 | Concurrent Users | System must support 100 concurrent users without degradation. | Scalability  | Medium   | Open   |\n| NFR-004 | Data Encryption  | All data in transit must use TLS 1.3 encryption.              | Security     | High     | Open   |\n\n### Constraints (C)\n\nDefine limitations and boundaries imposed on the solution.\n\n| ID    | Title             | Constraint                                                              | Category   | Source                 | Priority | Status |\n|-------|-------------------|-------------------------------------------------------------------------|------------|------------------------|----------|--------|\n| C-001 | Runtime Platform  | Backend must run on Java 21 LTS.                                        | Technical  |                        | High     | Open   |\n| C-002 | Database Platform | System must use PostgreSQL 16.                                          | Technical  |                        | High     | Open   |\n| C-003 | Browser Support   | UI must support Chrome, Firefox, and Safari (latest 2 versions).        | Technical  |                        | High     | Open   |\n| C-004 | Budget Limit      | Total development cost must not exceed ,000.                         | Business   |                        | High     | Open   |\n| C-005 | Deadline          | System must be production-ready by Q2 2025.                             | Schedule   |                        | High     | Open   |\n| C-006 | Right to Erasure  | Personal data of a customer must be erased within 30 days of a request. | Regulatory | GDPR Art. 17(1), 12(3) | High     | Open   |\n\nThe **Source** column is optional — omit it when no constraint comes from an outside document. It names where a\nconstraint comes from — a law, regulation, standard, or internal policy, down to the article or paragraph and, where it\nmatters, the version (`GDPR Art. 17(1)`, `ISO 27001:2022 A.8.24`, `Operating Policy OP-12 v3`) — so the origin of a\nmandated rule stays traceable. When the column is present, fill it for every `Regulatory` constraint and leave it empty\nfor the others. Keep Status the last column.\n\n## Glossary\n\nThe glossary fixes one name per domain concept, so requirements, use cases, test cases, and code all use the same\nword. Use [references/glossary.md](references/glossary.md) as the structure (the path is relative to the folder\ncontaining this SKILL.md): one table with the columns `Term | Definition | Avoid`.\n\n- **Term** — the preferred name, in singular, as the business says it. One row per concept; never define a term twice.\n- **Definition** — one or two sentences that tell this concept apart from its neighbors (a Guest is not necessarily\n  the person who made the Reservation).\n- **Avoid** — comma-separated synonyms that must not be used for this concept, or empty. Only list a word here when\n  it would be ambiguous or misleading; a word listed here is flagged wherever it appears in the specifications.\n\nTake the terms from the vision and from the nouns of the user stories: roles, business objects, states, and business\nevents. Leave out generic words (system, data, user interface). When the glossary already exists, add new terms and\nkeep existing rows unless the user asks to change them.\n\n## Reference\n\nSee [references/REFERENCE.md](references/REFERENCE.md) for ID prefixes, priority levels, status values, NFR categories, and constraint\ncategories. The path is relative to the folder containing this SKILL.md, not to the project root.\n\n## Requirement Quality Checks\n\nEvery requirement must pass these checks before finalizing:\n\n| Check       | Rule                                 | Bad Example                          | Good Example                  |\n|-------------|--------------------------------------|--------------------------------------|-------------------------------|\n| Measurable  | NFRs must have a number or threshold | \"System should be fast\"              | \"Pages load within 2 seconds\" |\n| Singular    | One requirement per row              | \"System must import and export data\" | Split into FR-001 and FR-002  |\n| Unambiguous | No subjective terms                  | \"User-friendly interface\"            | \"WCAG 2.1 AA compliant\"       |\n| Testable    | Can write a pass/fail test           | \"System is reliable\"                 | \"99.9% uptime over 30 days\"   |\n| Unique IDs  | No duplicate IDs across all tables   | Two FR-001 entries                   | Each ID used exactly once     |\n\n## Error Recovery\n\n- **Incomplete source document**: List what is missing (roles, NFR categories, constraints) and ask the user to clarify\n  before proceeding\n- **Ambiguous requirement from user**: Rewrite it as a measurable requirement and ask the user to confirm the threshold\n- **Conflicting requirements**: Flag the conflict explicitly (e.g., \"FR-003 requires real-time sync but C-002 limits to\n  batch processing\") and ask the user to resolve\n- **Missing stakeholder roles**: Default to generic roles (User, Admin, System) and note them for user review\n\n> **Format survives error recovery.** Ambiguity, conflict, and provisional\n> status never justify abandoning the user-story form. Every FR row — even one\n> you are flagging as conflicting or unconfirmed — must still read\n> \"As a [role], I want [goal] so that [benefit].\" Record the issue in a note or\n> in the Status column (e.g., `Conflict`, `Needs review`); never by dropping the\n> requirement to a flat statement like \"Support real-time sync.\"\n\n## Workflow\n\n1. Read the vision document or project brief\n2. Use TodoWrite to create tasks for each requirement type\n3. Write the document header\n4. For functional requirements:\n    - Identify user roles\n    - Define user stories with clear goals and benefits\n    - Assign priorities based on business value\n5. For non-functional requirements:\n    - Define measurable quality attributes\n    - Categorize by NFR type\n    - Ensure requirements are testable\n6. For constraints:\n    - Document technical and business limitations\n    - Categorize by constraint type\n    - Name the source of each regulatory or externally imposed constraint in the Source column\n7. Validate: run every requirement against the quality checks table above\n    - No duplicate IDs across all tables\n    - All Status columns filled\n    - **Hard gate:** every FR User Story matches \"As a [role], I want [goal] so\n      that [benefit]\" — scan each row; any row missing \"As a\", \"I want\", or \"so\n      that\" is rejected and rewritten before finalizing, no exceptions\n    - All NFRs contain a measurable threshold\n8. When updating an existing catalog whose use cases exist, set the progress status of each requirement (Open,\n   In Progress, Implemented, Verified) from the `**Status:**` of the use cases that link it, as defined under\n   Status in the reference; never change a Deferred or Rejected status on your own\n9. Create or update `docs/glossary.md` with the domain terms used in the catalog, and use exactly those terms (never\n   an Avoid synonym) in every requirement\n10. Mark todos complete\n\nBase directory for this skill: /home/nicolas/IntegradorPOO2/.opencode/skills/requirements\nRelative paths in this skill (e.g., scripts/, references/) are relative to this base directory.",
+          "id": "prt_24c8bacdf0017YkmmIHxVhA4EU",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bacd60012LSOVxj9ZFoHxR"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_24c8bacd60012LSOVxj9ZFoHxR",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/nicolas/IntegradorPOO2",
+          "root": "/home/nicolas/IntegradorPOO2"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 13276,
+          "input": 11298,
+          "output": 186,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 1792
+          }
+        },
+        "modelID": "big-pickle",
+        "providerID": "opencode",
+        "time": {
+          "created": 1796580551931,
+          "completed": 1796580555923
+        },
+        "finish": "tool-calls",
+        "id": "msg_24c8bacfb001S2P9vbb1AIhEV5",
+        "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw"
+      },
+      "parts": [
+        {
+          "snapshot": "ec4c6e05be81a485c8bfb1014baba42f9347b9a0",
+          "type": "step-start",
+          "id": "prt_24c8bb7ae001L1kroskQlvhLyo",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bacfb001S2P9vbb1AIhEV5"
+        },
+        {
+          "type": "text",
+          "text": "I'll start by loading the requirements skill and examining the existing docs.",
+          "time": {
+            "start": 1796580554674,
+            "end": 1796580555803
+          },
+          "id": "prt_24c8bb7b20016Z5doQ00J5n0Ga",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bacfb001S2P9vbb1AIhEV5"
+        },
+        {
+          "type": "tool",
+          "tool": "skill",
+          "callID": "call_a616c42e8c534637868ec3c2",
+          "state": {
+            "status": "completed",
+            "input": {
+              "name": "requirements"
+            },
+            "output": "<skill_content name=\"requirements\">\n# Skill: requirements\n\n<!--\nCopyright 2025-2026 Simon Martinelli and the AI Unified Process contributors.\nPart of the AI Unified Process — https://unifiedprocess.ai\nLicensed under the Apache License, Version 2.0. See LICENSE and NOTICE.\n-->\n\n# Requirements\n\n## Instructions\n\nCreate or update the requirements catalog at `docs/requirements.md` based on `docs/vision.md`.\nThe document contains functional requirements, non-functional requirements, and constraints organized as Markdown\ntables. Alongside it, create or update the glossary at `docs/glossary.md` (see [Glossary](#glossary)).\n\n## DO NOT\n\n- Mix requirement types in a single table\n- Skip the user story format for functional requirements\n- Use duplicate IDs across requirement types\n- Leave the Status column empty\n\n## Requirement Types\n\n### Functional Requirements (FR)\n\nDefine what the system should do. Always use the user story format:\n\n**Format:** As a [role], I want [goal] so that [benefit].\n\n| ID     | Title        | User Story                                                                                | Priority | Status |\n|--------|--------------|-------------------------------------------------------------------------------------------|----------|--------|\n| FR-001 | Create Task  | As a project manager, I want to create tasks so that I can track work items.              | High     | Open   |\n| FR-002 | Assign Task  | As a project manager, I want to assign tasks to team members so that work is distributed. | High     | Open   |\n| FR-003 | Filter Tasks | As a team member, I want to filter tasks by status so that I can focus on relevant items. | Medium   | Open   |\n\n### Non-Functional Requirements (NFR)\n\nDefine quality attributes. Must be measurable.\n\n| ID      | Title            | Requirement                                                   | Category     | Priority | Status |\n|---------|------------------|---------------------------------------------------------------|--------------|----------|--------|\n| NFR-001 | Response Time    | All page loads must complete within 2 seconds.                | Performance  | High     | Open   |\n| NFR-002 | Availability     | System must maintain 99.9% uptime during business hours.      | Availability | High     | Open   |\n| NFR-003 | Concurrent Users | System must support 100 concurrent users without degradation. | Scalability  | Medium   | Open   |\n| NFR-004 | Data Encryption  | All data in transit must use TLS 1.3 encryption.              | Security     | High     | Open   |\n\n### Constraints (C)\n\nDefine limitations and boundaries imposed on the solution.\n\n| ID    | Title             | Constraint                                                              | Category   | Source                 | Priority | Status |\n|-------|-------------------|-------------------------------------------------------------------------|------------|------------------------|----------|--------|\n| C-001 | Runtime Platform  | Backend must run on Java 21 LTS.                                        | Technical  |                        | High     | Open   |\n| C-002 | Database Platform | System must use PostgreSQL 16.                                          | Technical  |                        | High     | Open   |\n| C-003 | Browser Support   | UI must support Chrome, Firefox, and Safari (latest 2 versions).        | Technical  |                        | High     | Open   |\n| C-004 | Budget Limit      | Total development cost must not exceed $50,000.                         | Business   |                        | High     | Open   |\n| C-005 | Deadline          | System must be production-ready by Q2 2025.                             | Schedule   |                        | High     | Open   |\n| C-006 | Right to Erasure  | Personal data of a customer must be erased within 30 days of a request. | Regulatory | GDPR Art. 17(1), 12(3) | High     | Open   |\n\nThe **Source** column is optional — omit it when no constraint comes from an outside document. It names where a\nconstraint comes from — a law, regulation, standard, or internal policy, down to the article or paragraph and, where it\nmatters, the version (`GDPR Art. 17(1)`, `ISO 27001:2022 A.8.24`, `Operating Policy OP-12 v3`) — so the origin of a\nmandated rule stays traceable. When the column is present, fill it for every `Regulatory` constraint and leave it empty\nfor the others. Keep Status the last column.\n\n## Glossary\n\nThe glossary fixes one name per domain concept, so requirements, use cases, test cases, and code all use the same\nword. Use [references/glossary.md](references/glossary.md) as the structure (the path is relative to the folder\ncontaining this SKILL.md): one table with the columns `Term | Definition | Avoid`.\n\n- **Term** — the preferred name, in singular, as the business says it. One row per concept; never define a term twice.\n- **Definition** — one or two sentences that tell this concept apart from its neighbors (a Guest is not necessarily\n  the person who made the Reservation).\n- **Avoid** — comma-separated synonyms that must not be used for this concept, or empty. Only list a word here when\n  it would be ambiguous or misleading; a word listed here is flagged wherever it appears in the specifications.\n\nTake the terms from the vision and from the nouns of the user stories: roles, business objects, states, and business\nevents. Leave out generic words (system, data, user interface). When the glossary already exists, add new terms and\nkeep existing rows unless the user asks to change them.\n\n## Reference\n\nSee [references/REFERENCE.md](references/REFERENCE.md) for ID prefixes, priority levels, status values, NFR categories, and constraint\ncategories. The path is relative to the folder containing this SKILL.md, not to the project root.\n\n## Requirement Quality Checks\n\nEvery requirement must pass these checks before finalizing:\n\n| Check       | Rule                                 | Bad Example                          | Good Example                  |\n|-------------|--------------------------------------|--------------------------------------|-------------------------------|\n| Measurable  | NFRs must have a number or threshold | \"System should be fast\"              | \"Pages load within 2 seconds\" |\n| Singular    | One requirement per row              | \"System must import and export data\" | Split into FR-001 and FR-002  |\n| Unambiguous | No subjective terms                  | \"User-friendly interface\"            | \"WCAG 2.1 AA compliant\"       |\n| Testable    | Can write a pass/fail test           | \"System is reliable\"                 | \"99.9% uptime over 30 days\"   |\n| Unique IDs  | No duplicate IDs across all tables   | Two FR-001 entries                   | Each ID used exactly once     |\n\n## Error Recovery\n\n- **Incomplete source document**: List what is missing (roles, NFR categories, constraints) and ask the user to clarify\n  before proceeding\n- **Ambiguous requirement from user**: Rewrite it as a measurable requirement and ask the user to confirm the threshold\n- **Conflicting requirements**: Flag the conflict explicitly (e.g., \"FR-003 requires real-time sync but C-002 limits to\n  batch processing\") and ask the user to resolve\n- **Missing stakeholder roles**: Default to generic roles (User, Admin, System) and note them for user review\n\n> **Format survives error recovery.** Ambiguity, conflict, and provisional\n> status never justify abandoning the user-story form. Every FR row — even one\n> you are flagging as conflicting or unconfirmed — must still read\n> \"As a [role], I want [goal] so that [benefit].\" Record the issue in a note or\n> in the Status column (e.g., `Conflict`, `Needs review`); never by dropping the\n> requirement to a flat statement like \"Support real-time sync.\"\n\n## Workflow\n\n1. Read the vision document or project brief\n2. Use TodoWrite to create tasks for each requirement type\n3. Write the document header\n4. For functional requirements:\n    - Identify user roles\n    - Define user stories with clear goals and benefits\n    - Assign priorities based on business value\n5. For non-functional requirements:\n    - Define measurable quality attributes\n    - Categorize by NFR type\n    - Ensure requirements are testable\n6. For constraints:\n    - Document technical and business limitations\n    - Categorize by constraint type\n    - Name the source of each regulatory or externally imposed constraint in the Source column\n7. Validate: run every requirement against the quality checks table above\n    - No duplicate IDs across all tables\n    - All Status columns filled\n    - **Hard gate:** every FR User Story matches \"As a [role], I want [goal] so\n      that [benefit]\" — scan each row; any row missing \"As a\", \"I want\", or \"so\n      that\" is rejected and rewritten before finalizing, no exceptions\n    - All NFRs contain a measurable threshold\n8. When updating an existing catalog whose use cases exist, set the progress status of each requirement (Open,\n   In Progress, Implemented, Verified) from the `**Status:**` of the use cases that link it, as defined under\n   Status in the reference; never change a Deferred or Rejected status on your own\n9. Create or update `docs/glossary.md` with the domain terms used in the catalog, and use exactly those terms (never\n   an Avoid synonym) in every requirement\n10. Mark todos complete\n\nBase directory for this skill: /home/nicolas/IntegradorPOO2/.opencode/skills/requirements\nRelative paths in this skill (e.g., scripts/, reference/) are relative to this base directory.\nNote: file list is sampled.\n\n<skill_files>\n<file>/home/nicolas/IntegradorPOO2/.opencode/skills/requirements/references/glossary.md</file>\n<file>/home/nicolas/IntegradorPOO2/.opencode/skills/requirements/references/REFERENCE.md</file>\n</skill_files>\n</skill_content>",
+            "metadata": {
+              "name": "requirements",
+              "dir": "/home/nicolas/IntegradorPOO2/.opencode/skills/requirements",
+              "truncated": false
+            },
+            "title": "Loaded skill: requirements",
+            "time": {
+              "start": 1796580554926,
+              "end": 1796580554961
+            }
+          },
+          "id": "prt_24c8bb83b001EannU5LBeZbZX4",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bacfb001S2P9vbb1AIhEV5"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_c1934802f9e447f9bc4bbcd6",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "/home/nicolas/IntegradorPOO2/docs/vision.md"
+            },
+            "output": "<path>/home/nicolas/IntegradorPOO2/docs/vision.md</path>\n<type>file</type>\n<content>\n1: # El problema\n2: \n3: En la facultad, la inscripción a los talleres de extensión se anota en papel o en planillas sueltas. Se supera el cupo, la misma persona queda anotada dos veces y nadie sabe con certeza quién sigue inscripto. El resultado es tiempo perdido en la bedelía y talleres que arrancan con la lista mal armada.\n4: \n5: # La visión\n6: \n7: Se propone una aplicación web simple que registre cada taller y cada inscripción, y que impida superar el cupo o anotar dos veces a la misma persona. Dar de alta un taller, inscribir, cancelar y consultar la lista debe poder hacerse desde la bedelía, sin planillas.\n8: \n9: # Quiénes participan\n10: \n11: La aplicación la usa la bedelía, abierta en esa máquina. Hay un solo actor, el bedel. No hay usuarios, contraseñas, roles ni inicio de sesión.\n12: \n13: - **Bedel**: da de alta un taller, inscribe a un participante, cancela una inscripción vigente, cierra la inscripción de un taller y consulta los inscriptos de un taller.\n14: \n15: # Los talleres\n16: \n17: Cada taller tiene nombre, fecha, fecha límite de inscripción y cupo. El cupo es un entero mayor que cero. Al darlo de alta, el taller nace abierto y puede recibir inscripciones mientras no se cierre su inscripción y no venza la fecha límite.\n18: \n19: # La inscripción\n20: \n21: El bedel inscribe a un participante, con nombre y documento, en un taller abierto que todavía tiene lugar.\n22: \n23: Reglas:\n24: \n25: - No se inscribe si las inscripciones vigentes ya cubren el cupo.\n26: - La misma persona no queda dos veces vigente en el mismo taller. La persona se reconoce por el documento.\n27: \n28: # El cierre de inscripciones\n29: \n30: El bedel puede cerrar la inscripción de un taller hasta la fecha límite de inscripción, por ejemplo cuando ya reunió los participantes que buscaba. Un taller cerrado no recibe nuevas inscripciones. Las inscripciones ya vigentes se conservan: se siguen consultando y se pueden cancelar. El cierre es una decisión del bedel y no se revierte en esta versión.\n31: \n32: # La cancelación\n33: \n34: El bedel cancela una inscripción vigente. El lugar vuelve al cupo. La inscripción no se borra: queda registro de que existió y deja de estar vigente. Solo se puede cancelar una inscripción vigente.\n35: \n36: # La consulta\n37: \n38: El bedel consulta los inscriptos de un taller para saber quién sigue vigente.\n\n(End of file - total 38 lines)\n</content>",
+            "metadata": {
+              "preview": "# El problema\n\nEn la facultad, la inscripción a los talleres de extensión se anota en papel o en planillas sueltas. Se supera el cupo, la misma persona queda anotada dos veces y nadie sabe con certeza quién sigue inscripto. El resultado es tiempo perdido en la bedelía y talleres que arrancan con la lista mal armada.\n\n# La visión\n\nSe propone una aplicación web simple que registre cada taller y cada inscripción, y que impida superar el cupo o anotar dos veces a la misma persona. Dar de alta un taller, inscribir, cancelar y consultar la lista debe poder hacerse desde la bedelía, sin planillas.\n\n# Quiénes participan\n\nLa aplicación la usa la bedelía, abierta en esa máquina. Hay un solo actor, el bedel. No hay usuarios, contraseñas, roles ni inicio de sesión.\n\n- **Bedel**: da de alta un taller, inscribe a un participante, cancela una inscripción vigente, cierra la inscripción de un taller y consulta los inscriptos de un taller.\n\n# Los talleres\n\nCada taller tiene nombre, fecha, fecha límite de inscripción y cupo. El cupo es un entero mayor que cero. Al darlo de alta, el taller nace abierto y puede recibir inscripciones mientras no se cierre su inscripción y no venza la fecha límite.\n\n# La inscripción\n",
+              "truncated": false,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "/home/nicolas/IntegradorPOO2/docs/vision.md",
+                "text": "# El problema\n\nEn la facultad, la inscripción a los talleres de extensión se anota en papel o en planillas sueltas. Se supera el cupo, la misma persona queda anotada dos veces y nadie sabe con certeza quién sigue inscripto. El resultado es tiempo perdido en la bedelía y talleres que arrancan con la lista mal armada.\n\n# La visión\n\nSe propone una aplicación web simple que registre cada taller y cada inscripción, y que impida superar el cupo o anotar dos veces a la misma persona. Dar de alta un taller, inscribir, cancelar y consultar la lista debe poder hacerse desde la bedelía, sin planillas.\n\n# Quiénes participan\n\nLa aplicación la usa la bedelía, abierta en esa máquina. Hay un solo actor, el bedel. No hay usuarios, contraseñas, roles ni inicio de sesión.\n\n- **Bedel**: da de alta un taller, inscribe a un participante, cancela una inscripción vigente, cierra la inscripción de un taller y consulta los inscriptos de un taller.\n\n# Los talleres\n\nCada taller tiene nombre, fecha, fecha límite de inscripción y cupo. El cupo es un entero mayor que cero. Al darlo de alta, el taller nace abierto y puede recibir inscripciones mientras no se cierre su inscripción y no venza la fecha límite.\n\n# La inscripción\n\nEl bedel inscribe a un participante, con nombre y documento, en un taller abierto que todavía tiene lugar.\n\nReglas:\n\n- No se inscribe si las inscripciones vigentes ya cubren el cupo.\n- La misma persona no queda dos veces vigente en el mismo taller. La persona se reconoce por el documento.\n\n# El cierre de inscripciones\n\nEl bedel puede cerrar la inscripción de un taller hasta la fecha límite de inscripción, por ejemplo cuando ya reunió los participantes que buscaba. Un taller cerrado no recibe nuevas inscripciones. Las inscripciones ya vigentes se conservan: se siguen consultando y se pueden cancelar. El cierre es una decisión del bedel y no se revierte en esta versión.\n\n# La cancelación\n\nEl bedel cancela una inscripción vigente. El lugar vuelve al cupo. La inscripción no se borra: queda registro de que existió y deja de estar vigente. Solo se puede cancelar una inscripción vigente.\n\n# La consulta\n\nEl bedel consulta los inscriptos de un taller para saber quién sigue vigente.",
+                "lineStart": 1,
+                "lineEnd": 38,
+                "totalLines": 38,
+                "truncated": false
+              }
+            },
+            "title": "docs/vision.md",
+            "time": {
+              "start": 1796580555215,
+              "end": 1796580555234
+            }
+          },
+          "id": "prt_24c8bb8f3001M5k7EXnYK6rfsN",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bacfb001S2P9vbb1AIhEV5"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_72144632576f4799abde4645",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "ls -la /home/nicolas/IntegradorPOO2/docs/ && ls -la /home/nicolas/IntegradorPOO2/docs/use_cases/ 2>/dev/null && ls -la /home/nicolas/IntegradorPOO2/docs/test_cases/ 2>/dev/null"
+            },
+            "output": "total 24\ndrwxr-xr-x. 1 nicolas nicolas  174 dic  6 13:41 .\ndrwxr-xr-x. 1 nicolas nicolas  328 dic  6 15:08 ..\ndrwxr-xr-x. 1 nicolas nicolas  220 dic  6 14:50 adr\n-rw-r--r--. 1 nicolas nicolas 2067 dic  6 14:50 entity_model.md\n-rw-r--r--. 1 nicolas nicolas 1461 dic  6 15:08 glossary.md\n-rw-r--r--. 1 nicolas nicolas  107 dic  6 13:41 pantalla.md\n-rw-r--r--. 1 nicolas nicolas 2482 dic  6 15:01 requirements.md\ndrwxr-xr-x. 1 nicolas nicolas  320 dic  6 14:48 use_cases\n-rw-r--r--. 1 nicolas nicolas  464 dic  6 14:47 use_cases.puml\n-rw-r--r--. 1 nicolas nicolas 2236 dic  6 14:50 vision.md\ntotal 24\ndrwxr-xr-x. 1 nicolas nicolas  320 dic  6 14:48 .\ndrwxr-xr-x. 1 nicolas nicolas  174 dic  6 13:41 ..\n-rw-r--r--. 1 nicolas nicolas 2844 dic  6 14:50 UC-001-dar-de-alta-un-taller.md\n-rw-r--r--. 1 nicolas nicolas 4428 dic  6 14:50 UC-002-inscribir-un-participante.md\n-rw-r--r--. 1 nicolas nicolas 1884 dic  6 13:41 UC-003-cancelar-una-inscripcion.md\n-rw-r--r--. 1 nicolas nicolas 1578 dic  6 13:41 UC-004-consultar-inscriptos.md\n-rw-r--r--. 1 nicolas nicolas 3796 dic  6 15:01 UC-005-cerrar-inscripciones.md\n",
+            "metadata": {
+              "output": "total 24\ndrwxr-xr-x. 1 nicolas nicolas  174 dic  6 13:41 .\ndrwxr-xr-x. 1 nicolas nicolas  328 dic  6 15:08 ..\ndrwxr-xr-x. 1 nicolas nicolas  220 dic  6 14:50 adr\n-rw-r--r--. 1 nicolas nicolas 2067 dic  6 14:50 entity_model.md\n-rw-r--r--. 1 nicolas nicolas 1461 dic  6 15:08 glossary.md\n-rw-r--r--. 1 nicolas nicolas  107 dic  6 13:41 pantalla.md\n-rw-r--r--. 1 nicolas nicolas 2482 dic  6 15:01 requirements.md\ndrwxr-xr-x. 1 nicolas nicolas  320 dic  6 14:48 use_cases\n-rw-r--r--. 1 nicolas nicolas  464 dic  6 14:47 use_cases.puml\n-rw-r--r--. 1 nicolas nicolas 2236 dic  6 14:50 vision.md\ntotal 24\ndrwxr-xr-x. 1 nicolas nicolas  320 dic  6 14:48 .\ndrwxr-xr-x. 1 nicolas nicolas  174 dic  6 13:41 ..\n-rw-r--r--. 1 nicolas nicolas 2844 dic  6 14:50 UC-001-dar-de-alta-un-taller.md\n-rw-r--r--. 1 nicolas nicolas 4428 dic  6 14:50 UC-002-inscribir-un-participante.md\n-rw-r--r--. 1 nicolas nicolas 1884 dic  6 13:41 UC-003-cancelar-una-inscripcion.md\n-rw-r--r--. 1 nicolas nicolas 1578 dic  6 13:41 UC-004-consultar-inscriptos.md\n-rw-r--r--. 1 nicolas nicolas 3796 dic  6 15:01 UC-005-cerrar-inscripciones.md\n",
+              "exit": 2,
+              "truncated": false
+            },
+            "title": "ls -la /home/nicolas/IntegradorPOO2/docs/ && ls -la /home/nicolas/IntegradorPOO2/docs/use_cases/ 2>/dev/null && ls -la /home/nicolas/IntegradorPOO2/docs/test_cases/ 2>/dev/null",
+            "time": {
+              "start": 1796580555771,
+              "end": 1796580555866
+            }
+          },
+          "id": "prt_24c8bb9f5001gJyPPO9eYLAo7j",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bacfb001S2P9vbb1AIhEV5"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "ec4c6e05be81a485c8bfb1014baba42f9347b9a0",
+          "type": "step-finish",
+          "tokens": {
+            "total": 13276,
+            "input": 11298,
+            "output": 186,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 1792
+            }
+          },
+          "cost": 0,
+          "id": "prt_24c8bbc75001XF3nkXDXdGTX7N",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bacfb001S2P9vbb1AIhEV5"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_24c8bacd60012LSOVxj9ZFoHxR",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/nicolas/IntegradorPOO2",
+          "root": "/home/nicolas/IntegradorPOO2"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 16913,
+          "input": 3621,
+          "output": 215,
+          "reasoning": 21,
+          "cache": {
+            "write": 0,
+            "read": 13056
+          }
+        },
+        "modelID": "big-pickle",
+        "providerID": "opencode",
+        "time": {
+          "created": 1796580555929,
+          "completed": 1796580559038
+        },
+        "finish": "tool-calls",
+        "id": "msg_24c8bbc99001MtCvu107GsANNd",
+        "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw"
+      },
+      "parts": [
+        {
+          "snapshot": "ec4c6e05be81a485c8bfb1014baba42f9347b9a0",
+          "type": "step-start",
+          "id": "prt_24c8bc322001vvMvr5cTUbu1kf",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bbc99001MtCvu107GsANNd"
+        },
+        {
+          "type": "reasoning",
+          "text": "Let me read the existing requirements.md, glossary.md, the use cases, references, and ADRs.",
+          "time": {
+            "start": 1796580557606,
+            "end": 1796580557699
+          },
+          "id": "prt_24c8bc326001WTyWxcUuwr8gch",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bbc99001MtCvu107GsANNd"
+        },
+        {
+          "type": "text",
+          "text": "Let me read the existing requirements, glossary, use cases, and skill references.",
+          "time": {
+            "start": 1796580557703,
+            "end": 1796580558988
+          },
+          "id": "prt_24c8bc387001m3qlkxhx5emOk0",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bbc99001MtCvu107GsANNd"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_9a6c923772044a4586be7fae",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "/home/nicolas/IntegradorPOO2/docs/requirements.md"
+            },
+            "output": "<path>/home/nicolas/IntegradorPOO2/docs/requirements.md</path>\n<type>file</type>\n<content>\n1: # Requirements — Talleres\n2: \n3: Source: `docs/vision.md`. Single actor (bedel), no login.\n4: Project convention: user stories in Spanish as\n5: `Como [rol], quiero [objetivo] para que [beneficio].`\n6: \n7: ## Functional Requirements\n8: \n9: | ID | Title | User Story | Priority | Status |\n10: |----|-------|------------|----------|--------|\n11: | FR-001 | Dar de alta un taller | Como bedel, quiero dar de alta un taller con nombre, fecha y cupo para que los participantes puedan inscribirse. | High | Open |\n12: | FR-002 | Inscribir un participante | Como bedel, quiero inscribir a un participante con nombre y documento en un taller abierto con lugar para que quede como inscripto vigente. | High | Open |\n13: | FR-003 | Cancelar una inscripción | Como bedel, quiero cancelar una inscripción vigente para que el lugar vuelva al cupo y se conserve constancia de que existió. | High | Open |\n14: | FR-004 | Consultar inscriptos | Como bedel, quiero consultar los inscriptos vigentes de un taller para que sepa quién sigue inscripto. | High | Open |\n15: | FR-005 | Cerrar inscripciones | Como bedel, quiero cerrar la inscripción de un taller hasta la fecha límite para que no se reciban más inscripciones. | High | Open |\n16: \n17: ## Non-Functional Requirements\n18: \n19: | ID | Title | Requirement | Category | Priority | Status |\n20: |----|-------|-------------|----------|----------|--------|\n21: | NFR-001 | Tiempo de respuesta | Cada página de la aplicación debe responder en menos de 2 segundos en la máquina de bedelía. | Performance | High | Open |\n22: | NFR-002 | Mensajes comprensibles | Todo rechazo de una regla de negocio debe mostrar un mensaje en español en la misma pantalla, sin perder los datos ingresados. | Usability | High | Open |\n23: \n24: ## Constraints\n25: \n26: | ID | Title | Constraint | Category | Source | Priority | Status |\n27: |----|-------|------------|----------|--------|----------|--------|\n28: | C-001 | Plataforma de ejecución | El backend debe ejecutarse en Java 21 con Spring Boot en un único módulo Maven. | Technical | | High | Open |\n29: | C-002 | Persistencia | La persistencia debe usar Spring Data JPA con H2 y migraciones Flyway, con `ddl-auto=validate` y `open-in-view=false`. | Technical | | High | Open |\n30: | C-003 | Presentación | La interfaz debe implementarse con Spring MVC y plantillas JTE con Bootstrap 5.3.3 dentro del marco `layout/marco.jte`. | Technical | | High | Open |\n31: | C-004 | Sin seguridad | La aplicación no debe tener cuentas, contraseñas, roles, sesión ni Spring Security. | Technical | | High | Open |\n\n(End of file - total 31 lines)\n</content>",
+            "metadata": {
+              "preview": "# Requirements — Talleres\n\nSource: `docs/vision.md`. Single actor (bedel), no login.\nProject convention: user stories in Spanish as\n`Como [rol], quiero [objetivo] para que [beneficio].`\n\n## Functional Requirements\n\n| ID | Title | User Story | Priority | Status |\n|----|-------|------------|----------|--------|\n| FR-001 | Dar de alta un taller | Como bedel, quiero dar de alta un taller con nombre, fecha y cupo para que los participantes puedan inscribirse. | High | Open |\n| FR-002 | Inscribir un participante | Como bedel, quiero inscribir a un participante con nombre y documento en un taller abierto con lugar para que quede como inscripto vigente. | High | Open |\n| FR-003 | Cancelar una inscripción | Como bedel, quiero cancelar una inscripción vigente para que el lugar vuelva al cupo y se conserve constancia de que existió. | High | Open |\n| FR-004 | Consultar inscriptos | Como bedel, quiero consultar los inscriptos vigentes de un taller para que sepa quién sigue inscripto. | High | Open |\n| FR-005 | Cerrar inscripciones | Como bedel, quiero cerrar la inscripción de un taller hasta la fecha límite para que no se reciban más inscripciones. | High | Open |\n\n## Non-Functional Requirements\n\n| ID | Title | Requirement | Category | Priority | Status |\n|----|-------|-------------|----------|----------|--------|",
+              "truncated": false,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "/home/nicolas/IntegradorPOO2/docs/requirements.md",
+                "text": "# Requirements — Talleres\n\nSource: `docs/vision.md`. Single actor (bedel), no login.\nProject convention: user stories in Spanish as\n`Como [rol], quiero [objetivo] para que [beneficio].`\n\n## Functional Requirements\n\n| ID | Title | User Story | Priority | Status |\n|----|-------|------------|----------|--------|\n| FR-001 | Dar de alta un taller | Como bedel, quiero dar de alta un taller con nombre, fecha y cupo para que los participantes puedan inscribirse. | High | Open |\n| FR-002 | Inscribir un participante | Como bedel, quiero inscribir a un participante con nombre y documento en un taller abierto con lugar para que quede como inscripto vigente. | High | Open |\n| FR-003 | Cancelar una inscripción | Como bedel, quiero cancelar una inscripción vigente para que el lugar vuelva al cupo y se conserve constancia de que existió. | High | Open |\n| FR-004 | Consultar inscriptos | Como bedel, quiero consultar los inscriptos vigentes de un taller para que sepa quién sigue inscripto. | High | Open |\n| FR-005 | Cerrar inscripciones | Como bedel, quiero cerrar la inscripción de un taller hasta la fecha límite para que no se reciban más inscripciones. | High | Open |\n\n## Non-Functional Requirements\n\n| ID | Title | Requirement | Category | Priority | Status |\n|----|-------|-------------|----------|----------|--------|\n| NFR-001 | Tiempo de respuesta | Cada página de la aplicación debe responder en menos de 2 segundos en la máquina de bedelía. | Performance | High | Open |\n| NFR-002 | Mensajes comprensibles | Todo rechazo de una regla de negocio debe mostrar un mensaje en español en la misma pantalla, sin perder los datos ingresados. | Usability | High | Open |\n\n## Constraints\n\n| ID | Title | Constraint | Category | Source | Priority | Status |\n|----|-------|------------|----------|--------|----------|--------|\n| C-001 | Plataforma de ejecución | El backend debe ejecutarse en Java 21 con Spring Boot en un único módulo Maven. | Technical | | High | Open |\n| C-002 | Persistencia | La persistencia debe usar Spring Data JPA con H2 y migraciones Flyway, con `ddl-auto=validate` y `open-in-view=false`. | Technical | | High | Open |\n| C-003 | Presentación | La interfaz debe implementarse con Spring MVC y plantillas JTE con Bootstrap 5.3.3 dentro del marco `layout/marco.jte`. | Technical | | High | Open |\n| C-004 | Sin seguridad | La aplicación no debe tener cuentas, contraseñas, roles, sesión ni Spring Security. | Technical | | High | Open |",
+                "lineStart": 1,
+                "lineEnd": 31,
+                "totalLines": 31,
+                "truncated": false
+              }
+            },
+            "title": "docs/requirements.md",
+            "time": {
+              "start": 1796580558064,
+              "end": 1796580558075
+            }
+          },
+          "id": "prt_24c8bc42e001xml9LDZjt9J7jd",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bbc99001MtCvu107GsANNd"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_54aa849d1bbe43dea691c393",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "/home/nicolas/IntegradorPOO2/docs/glossary.md"
+            },
+            "output": "<path>/home/nicolas/IntegradorPOO2/docs/glossary.md</path>\n<type>file</type>\n<content>\n1: # Glossary — Talleres\n2: \n3: | Term | Definition | Avoid |\n4: |------|------------|-------|\n5: | Bedel | Persona de bedelía que opera la aplicación. Es el único actor. | Usuario, Administrador |\n6: | Taller | Actividad de extensión con nombre, fecha, fecha límite de inscripción y cupo que nace abierta y recibe inscripciones hasta que el bedel cierra su inscripción. | Curso |\n7: | Participante | Persona que se inscribe a un taller, identificada por nombre y documento. | Alumno, Cliente |\n8: | Inscripción | Vínculo entre un participante y un taller. Es vigente hasta que se cancela; cancelada queda como constancia sin vigencia. | Anotación, Registro, Reserva |\n9: | Cupo | Cantidad máxima de inscripciones vigentes que admite un taller. Entero mayor que cero y menor o igual que cien. | Capacidad, Vacante |\n10: | Documento | Dato que identifica a un participante y distingue si la misma persona ya está vigente en el taller. | DNI, Cédula |\n11: | Fecha límite de inscripción | Último día inclusive en que un taller admite inscripciones si el bedel no cerró su inscripción antes. | Fecha de cierre, Vencimiento |\n12: | Cierre de inscripción | Acción del bedel que deja un taller cerrado en cualquier momento hasta la fecha límite inclusive. No se revierte en esta versión. | Clausura |\n13: | Taller cerrado | Taller cuya inscripción el bedel cerró hasta la fecha límite. No admite nuevas inscripciones y conserva las inscripciones vigentes. | Clausurado, Finalizado |\n\n(End of file - total 13 lines)\n</content>",
+            "metadata": {
+              "preview": "# Glossary — Talleres\n\n| Term | Definition | Avoid |\n|------|------------|-------|\n| Bedel | Persona de bedelía que opera la aplicación. Es el único actor. | Usuario, Administrador |\n| Taller | Actividad de extensión con nombre, fecha, fecha límite de inscripción y cupo que nace abierta y recibe inscripciones hasta que el bedel cierra su inscripción. | Curso |\n| Participante | Persona que se inscribe a un taller, identificada por nombre y documento. | Alumno, Cliente |\n| Inscripción | Vínculo entre un participante y un taller. Es vigente hasta que se cancela; cancelada queda como constancia sin vigencia. | Anotación, Registro, Reserva |\n| Cupo | Cantidad máxima de inscripciones vigentes que admite un taller. Entero mayor que cero y menor o igual que cien. | Capacidad, Vacante |\n| Documento | Dato que identifica a un participante y distingue si la misma persona ya está vigente en el taller. | DNI, Cédula |\n| Fecha límite de inscripción | Último día inclusive en que un taller admite inscripciones si el bedel no cerró su inscripción antes. | Fecha de cierre, Vencimiento |\n| Cierre de inscripción | Acción del bedel que deja un taller cerrado en cualquier momento hasta la fecha límite inclusive. No se revierte en esta versión. | Clausura |\n| Taller cerrado | Taller cuya inscripción el bedel cerró hasta la fecha límite. No admite nuevas inscripciones y conserva las inscripciones vigentes. | Clausurado, Finalizado |",
+              "truncated": false,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "/home/nicolas/IntegradorPOO2/docs/glossary.md",
+                "text": "# Glossary — Talleres\n\n| Term | Definition | Avoid |\n|------|------------|-------|\n| Bedel | Persona de bedelía que opera la aplicación. Es el único actor. | Usuario, Administrador |\n| Taller | Actividad de extensión con nombre, fecha, fecha límite de inscripción y cupo que nace abierta y recibe inscripciones hasta que el bedel cierra su inscripción. | Curso |\n| Participante | Persona que se inscribe a un taller, identificada por nombre y documento. | Alumno, Cliente |\n| Inscripción | Vínculo entre un participante y un taller. Es vigente hasta que se cancela; cancelada queda como constancia sin vigencia. | Anotación, Registro, Reserva |\n| Cupo | Cantidad máxima de inscripciones vigentes que admite un taller. Entero mayor que cero y menor o igual que cien. | Capacidad, Vacante |\n| Documento | Dato que identifica a un participante y distingue si la misma persona ya está vigente en el taller. | DNI, Cédula |\n| Fecha límite de inscripción | Último día inclusive en que un taller admite inscripciones si el bedel no cerró su inscripción antes. | Fecha de cierre, Vencimiento |\n| Cierre de inscripción | Acción del bedel que deja un taller cerrado en cualquier momento hasta la fecha límite inclusive. No se revierte en esta versión. | Clausura |\n| Taller cerrado | Taller cuya inscripción el bedel cerró hasta la fecha límite. No admite nuevas inscripciones y conserva las inscripciones vigentes. | Clausurado, Finalizado |",
+                "lineStart": 1,
+                "lineEnd": 13,
+                "totalLines": 13,
+                "truncated": false
+              }
+            },
+            "title": "docs/glossary.md",
+            "time": {
+              "start": 1796580558298,
+              "end": 1796580558311
+            }
+          },
+          "id": "prt_24c8bc50d001OTque7MqXtWyxK",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bbc99001MtCvu107GsANNd"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_afbfdba57f564cdbacdd2095",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "/home/nicolas/IntegradorPOO2/.opencode/skills/requirements/references/REFERENCE.md"
+            },
+            "output": "<path>/home/nicolas/IntegradorPOO2/.opencode/skills/requirements/references/REFERENCE.md</path>\n<type>file</type>\n<content>\n1: <!--\n2: Copyright 2025-2026 Simon Martinelli and the AI Unified Process contributors.\n3: Part of the AI Unified Process — https://unifiedprocess.ai\n4: Licensed under the Apache License, Version 2.0. See LICENSE and NOTICE.\n5: -->\n6: \n7: # Requirements Reference\n8: \n9: ## ID Prefixes\n10: \n11: | Prefix | Type                       | Example |\n12: |--------|----------------------------|---------|\n13: | FR     | Functional Requirement     | FR-001  |\n14: | NFR    | Non-Functional Requirement | NFR-001 |\n15: | C      | Constraint                 | C-001   |\n16: \n17: ## Priority\n18: \n19: | Priority | Description                                         |\n20: |----------|-----------------------------------------------------|\n21: | High     | Must have. Core functionality or critical quality.  |\n22: | Medium   | Should have. Important but system works without it. |\n23: | Low      | Nice to have. Can be deferred to future releases.   |\n24: \n25: ## Status\n26: \n27: | Status      | Description                                    |\n28: |-------------|------------------------------------------------|\n29: | Open        | Requirement defined but not yet implemented.   |\n30: | In Progress | Currently being implemented.                   |\n31: | Implemented | Implementation complete, pending verification. |\n32: | Verified    | Tested and confirmed working.                  |\n33: | Deferred    | Postponed to a future release.                 |\n34: | Rejected    | Removed from scope.                            |\n35: \n36: Deferred and Rejected are scope decisions and are set by hand. Open, In Progress, Implemented, and Verified are\n37: progress, and progress follows the use cases that list the requirement in their `**Requirements:**` line:\n38: \n39: | Requirement status | When                                                                      |\n40: |--------------------|---------------------------------------------------------------------------|\n41: | Open               | No linking use case is Implemented yet (all Draft, Reviewed, or Approved) |\n42: | In Progress        | Some linking use cases are Implemented or beyond, others are not          |\n43: | Implemented        | Every linking use case is Implemented, Tested, or Done                    |\n44: | Verified           | Every linking use case is Tested or Done                                  |\n45: \n46: Obsolete use cases do not count. A requirement no use case links keeps its status by hand. `/spec-review` reports a\n47: progress status that its use cases contradict as `REQ_STATUS_DRIFT`, and its `--trace` matrix shows the status the\n48: use cases make it.\n49: \n50: ## NFR Categories\n51: \n52: | Category        | Description                                   |\n53: |-----------------|-----------------------------------------------|\n54: | Performance     | Speed, throughput, response time              |\n55: | Scalability     | Ability to handle growth                      |\n56: | Availability    | Uptime, fault tolerance                       |\n57: | Security        | Authentication, authorization, encryption     |\n58: | Usability       | User experience, accessibility                |\n59: | Maintainability | Code quality, documentation, modularity       |\n60: | Portability     | Platform independence, deployment flexibility |\n61: \n62: ## Constraint Categories\n63: \n64: | Category    | Description                                   |\n65: |-------------|-----------------------------------------------|\n66: | Technical   | Technology stack, platforms, integrations     |\n67: | Business    | Budget, resources, organizational policies    |\n68: | Schedule    | Deadlines, milestones, time constraints       |\n69: | Regulatory  | Legal, compliance, industry standards         |\n70: | Operational | Deployment, maintenance, support requirements |\n\n(End of file - total 70 lines)\n</content>",
+            "metadata": {
+              "preview": "<!--\nCopyright 2025-2026 Simon Martinelli and the AI Unified Process contributors.\nPart of the AI Unified Process — https://unifiedprocess.ai\nLicensed under the Apache License, Version 2.0. See LICENSE and NOTICE.\n-->\n\n# Requirements Reference\n\n## ID Prefixes\n\n| Prefix | Type                       | Example |\n|--------|----------------------------|---------|\n| FR     | Functional Requirement     | FR-001  |\n| NFR    | Non-Functional Requirement | NFR-001 |\n| C      | Constraint                 | C-001   |\n\n## Priority\n\n| Priority | Description                                         |\n|----------|-----------------------------------------------------|",
+              "truncated": false,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "/home/nicolas/IntegradorPOO2/.opencode/skills/requirements/references/REFERENCE.md",
+                "text": "<!--\nCopyright 2025-2026 Simon Martinelli and the AI Unified Process contributors.\nPart of the AI Unified Process — https://unifiedprocess.ai\nLicensed under the Apache License, Version 2.0. See LICENSE and NOTICE.\n-->\n\n# Requirements Reference\n\n## ID Prefixes\n\n| Prefix | Type                       | Example |\n|--------|----------------------------|---------|\n| FR     | Functional Requirement     | FR-001  |\n| NFR    | Non-Functional Requirement | NFR-001 |\n| C      | Constraint                 | C-001   |\n\n## Priority\n\n| Priority | Description                                         |\n|----------|-----------------------------------------------------|\n| High     | Must have. Core functionality or critical quality.  |\n| Medium   | Should have. Important but system works without it. |\n| Low      | Nice to have. Can be deferred to future releases.   |\n\n## Status\n\n| Status      | Description                                    |\n|-------------|------------------------------------------------|\n| Open        | Requirement defined but not yet implemented.   |\n| In Progress | Currently being implemented.                   |\n| Implemented | Implementation complete, pending verification. |\n| Verified    | Tested and confirmed working.                  |\n| Deferred    | Postponed to a future release.                 |\n| Rejected    | Removed from scope.                            |\n\nDeferred and Rejected are scope decisions and are set by hand. Open, In Progress, Implemented, and Verified are\nprogress, and progress follows the use cases that list the requirement in their `**Requirements:**` line:\n\n| Requirement status | When                                                                      |\n|--------------------|---------------------------------------------------------------------------|\n| Open               | No linking use case is Implemented yet (all Draft, Reviewed, or Approved) |\n| In Progress        | Some linking use cases are Implemented or beyond, others are not          |\n| Implemented        | Every linking use case is Implemented, Tested, or Done                    |\n| Verified           | Every linking use case is Tested or Done                                  |\n\nObsolete use cases do not count. A requirement no use case links keeps its status by hand. `/spec-review` reports a\nprogress status that its use cases contradict as `REQ_STATUS_DRIFT`, and its `--trace` matrix shows the status the\nuse cases make it.\n\n## NFR Categories\n\n| Category        | Description                                   |\n|-----------------|-----------------------------------------------|\n| Performance     | Speed, throughput, response time              |\n| Scalability     | Ability to handle growth                      |\n| Availability    | Uptime, fault tolerance                       |\n| Security        | Authentication, authorization, encryption     |\n| Usability       | User experience, accessibility                |\n| Maintainability | Code quality, documentation, modularity       |\n| Portability     | Platform independence, deployment flexibility |\n\n## Constraint Categories\n\n| Category    | Description                                   |\n|-------------|-----------------------------------------------|\n| Technical   | Technology stack, platforms, integrations     |\n| Business    | Budget, resources, organizational policies    |\n| Schedule    | Deadlines, milestones, time constraints       |\n| Regulatory  | Legal, compliance, industry standards         |\n| Operational | Deployment, maintenance, support requirements |",
+                "lineStart": 1,
+                "lineEnd": 70,
+                "totalLines": 70,
+                "truncated": false
+              }
+            },
+            "title": ".opencode/skills/requirements/references/REFERENCE.md",
+            "time": {
+              "start": 1796580558640,
+              "end": 1796580558651
+            }
+          },
+          "id": "prt_24c8bc5fc001BGIWY06bmuCycI",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bbc99001MtCvu107GsANNd"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_07eeb5e34aff4ea8a8d8f175",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "/home/nicolas/IntegradorPOO2/.opencode/skills/requirements/references/glossary.md"
+            },
+            "output": "<path>/home/nicolas/IntegradorPOO2/.opencode/skills/requirements/references/glossary.md</path>\n<type>file</type>\n<content>\n1: # Glossary\n2: \n3: | Term        | Definition                                                                    | Avoid             |\n4: |-------------|-------------------------------------------------------------------------------|-------------------|\n5: | Guest       | A person who stays at the hotel, whether or not they made the reservation.   | Customer, Client  |\n6: | Reservation | A guest's claim on a room type for a date range, before check-in.             | Booking           |\n7: | Clerk       | An employee at the front desk who records reservations and check-ins.         |                   |\n\n(End of file - total 7 lines)\n</content>",
+            "metadata": {
+              "preview": "# Glossary\n\n| Term        | Definition                                                                    | Avoid             |\n|-------------|-------------------------------------------------------------------------------|-------------------|\n| Guest       | A person who stays at the hotel, whether or not they made the reservation.   | Customer, Client  |\n| Reservation | A guest's claim on a room type for a date range, before check-in.             | Booking           |\n| Clerk       | An employee at the front desk who records reservations and check-ins.         |                   |",
+              "truncated": false,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "/home/nicolas/IntegradorPOO2/.opencode/skills/requirements/references/glossary.md",
+                "text": "# Glossary\n\n| Term        | Definition                                                                    | Avoid             |\n|-------------|-------------------------------------------------------------------------------|-------------------|\n| Guest       | A person who stays at the hotel, whether or not they made the reservation.   | Customer, Client  |\n| Reservation | A guest's claim on a room type for a date range, before check-in.             | Booking           |\n| Clerk       | An employee at the front desk who records reservations and check-ins.         |                   |",
+                "lineStart": 1,
+                "lineEnd": 7,
+                "totalLines": 7,
+                "truncated": false
+              }
+            },
+            "title": ".opencode/skills/requirements/references/glossary.md",
+            "time": {
+              "start": 1796580558945,
+              "end": 1796580558972
+            }
+          },
+          "id": "prt_24c8bc757001zhsdqlAg6IWQta",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bbc99001MtCvu107GsANNd"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "ec4c6e05be81a485c8bfb1014baba42f9347b9a0",
+          "type": "step-finish",
+          "tokens": {
+            "total": 16913,
+            "input": 3621,
+            "output": 215,
+            "reasoning": 21,
+            "cache": {
+              "write": 0,
+              "read": 13056
+            }
+          },
+          "cost": 0,
+          "id": "prt_24c8bc8a30017zDvr8Dj8LiEN0",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bbc99001MtCvu107GsANNd"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_24c8bacd60012LSOVxj9ZFoHxR",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/nicolas/IntegradorPOO2",
+          "root": "/home/nicolas/IntegradorPOO2"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 19354,
+          "input": 2526,
+          "output": 168,
+          "reasoning": 20,
+          "cache": {
+            "write": 0,
+            "read": 16640
+          }
+        },
+        "modelID": "big-pickle",
+        "providerID": "opencode",
+        "time": {
+          "created": 1796580559047,
+          "completed": 1796580562123
+        },
+        "finish": "tool-calls",
+        "id": "msg_24c8bc8c7001fVoTEo8VYTbJ7T",
+        "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw"
+      },
+      "parts": [
+        {
+          "snapshot": "ec4c6e05be81a485c8bfb1014baba42f9347b9a0",
+          "type": "step-start",
+          "id": "prt_24c8bcf3d001z0XTwnSFSANDtJ",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bc8c7001fVoTEo8VYTbJ7T"
+        },
+        {
+          "type": "reasoning",
+          "text": "Now let me read the use cases to determine status and requirements linkage, plus ADRs for constraints.",
+          "time": {
+            "start": 1796580560705,
+            "end": 1796580560936
+          },
+          "id": "prt_24c8bcf41001xrydGNdllN1Rft",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bc8c7001fVoTEo8VYTbJ7T"
+        },
+        {
+          "type": "text",
+          "text": "Now the use cases to determine status linkage and the ADRs for constraints.",
+          "time": {
+            "start": 1796580560940,
+            "end": 1796580562068
+          },
+          "id": "prt_24c8bd02c001z6gDigP1htyZgP",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bc8c7001fVoTEo8VYTbJ7T"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_a88b9d92e02e4eb7860c5987",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "for f in /home/nicolas/IntegradorPOO2/docs/use_cases/*.md; do echo \"===== $f =====\"; cat \"$f\"; done"
+            },
+            "output": "===== /home/nicolas/IntegradorPOO2/docs/use_cases/UC-001-dar-de-alta-un-taller.md =====\n# Use Case: Dar de alta un taller\n\n## Overview\n\n**Use Case ID:** UC-001  \n**Use Case Name:** Dar de alta un taller  \n**Primary Actor:** Bedel  \n**Goal:** Dar de alta un taller abierto para que pueda recibir inscripciones  \n**Trigger:** El bedel solicita dar de alta un taller de extensión  \n**Status:** Approved  \n\n**Requirements:** [FR-001, NFR-001, NFR-002, C-001, C-002, C-003, C-004](../requirements.md)\n\n## Preconditions\n\n_Ninguna — el bedel puede dar de alta un taller en cualquier momento._\n\n## Main Success Scenario\n\n1. El bedel solicita dar de alta un taller.\n2. El sistema muestra el formulario de alta con nombre, fecha de inicio, fecha límite de inscripción y cupo.\n3. El bedel ingresa el nombre, la fecha de inicio, la fecha límite de inscripción y el cupo del taller.\n4. El bedel confirma el alta.\n5. El sistema valida los datos y la coherencia de las fechas, da de alta el taller en estado abierto y muestra la confirmación.\n\n## Alternative Flows\n\n### A1: Datos faltantes o inválidos\n\n**Trigger:** Faltan datos o algún dato es inválido (step 5)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica qué dato falta o es inválido, sin perder los datos ingresados.\n2. Use case continues at step 3.\n\n### A2: Fechas incoherentes\n\n**Trigger:** No se cumple que la fecha de alta < la fecha límite de inscripción <= la fecha de inicio (step 5)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que la fecha límite de inscripción debe ser posterior a la fecha de alta y no posterior a la fecha de inicio, sin perder los datos ingresados.\n2. Use case continues at step 3.\n\n### A3: El bedel abandona el alta\n\n**Trigger:** El bedel decide no dar de alta el taller (step 3)  \n**Flow:**\n\n1. El sistema descarta los datos ingresados.\n2. Use case ends.\n\n## Postconditions\n\n### Success Postconditions\n\n- El taller queda dado de alta en estado abierto con su nombre, fecha de inicio, fecha límite de inscripción y cupo.\n- El taller puede recibir inscripciones.\n\n### Failure Postconditions\n\n- No se crea ningún taller.\n- Los talleres ya existentes no se modifican.\n\n## Business Rules\n\n### BR-001: Datos obligatorios y fechas coherentes\n\nEl nombre, la fecha de inicio, la fecha límite de inscripción y el cupo son obligatorios para dar de alta un taller. Debe cumplirse que la fecha de alta < la fecha límite de inscripción <= la fecha de inicio, donde la fecha de alta es el día en que se da de alta el taller.\n\n### BR-002: Formato de las fechas\n\nLa fecha de inicio y la fecha límite de inscripción se cargan con formato dd/mm/aaaa.\n\n### BR-003: Cupo\n\nEl cupo es un número entero mayor que cero y menor o igual a cien.\n\n### BR-004: El taller nace abierto\n\nTodo taller dado de alta queda en estado abierto y puede recibir inscripciones. El bedel puede cerrar su inscripción por UC-005.\n===== /home/nicolas/IntegradorPOO2/docs/use_cases/UC-002-inscribir-un-participante.md =====\n# Use Case: Inscribir un participante\n\n## Overview\n\n**Use Case ID:** UC-002  \n**Use Case Name:** Inscribir un participante  \n**Primary Actor:** Bedel  \n**Goal:** Inscribir a un participante en un taller para que quede como inscripto vigente  \n**Trigger:** Un participante pide inscribirse en un taller de extensión  \n**Status:** Approved  \n\n**Requirements:** [FR-002, NFR-001, NFR-002, C-001, C-002, C-003, C-004](../requirements.md)\n\n## Preconditions\n\n- Existe al menos un taller dado de alta por UC-001.\n\n## Main Success Scenario\n\n1. El bedel solicita inscribir un participante.\n2. El sistema muestra solo los talleres con inscripción abierta, es decir, aquellos que no están cerrados y cuya fecha límite de inscripción es hoy o posterior.\n3. El bedel elige el taller e ingresa el nombre y el documento del participante.\n4. El bedel confirma la inscripción.\n5. El sistema verifica que el taller siga con inscripción abierta, deja la inscripción en estado vigente y muestra la confirmación.\n\n## Alternative Flows\n\n### A1: No hay talleres con inscripción abierta\n\n**Trigger:** Ningún taller tiene la inscripción abierta a la fecha de hoy (step 2)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que no hay talleres con inscripción abierta.\n2. Use case ends.\n\n### A2: Datos faltantes o inválidos\n\n**Trigger:** Faltan datos o algún dato es inválido (step 3)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica qué dato falta o es inválido, sin perder los datos ingresados.\n2. Use case continues at step 3.\n\n### A3: Cupo completo\n\n**Trigger:** Las inscripciones vigentes ya cubren el cupo del taller (step 5)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que el taller ya no tiene lugar.\n2. Use case ends.\n\n### A4: Documento ya inscripto\n\n**Trigger:** El documento ya tiene una inscripción vigente en el taller (step 5)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que la persona ya está inscripta en el taller.\n2. Use case ends.\n\n### A5: El taller ya fue cerrado por el bedel\n\n**Trigger:** El taller elegido ya tiene la inscripción cerrada al confirmar (step 5)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que la inscripción del taller ya está cerrada.\n2. Use case ends.\n\n### A6: La fecha límite de inscripción ya pasó\n\n**Trigger:** La fecha actual ya es posterior a la fecha límite de inscripción del taller (step 5)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que la fecha límite de inscripción del taller ya pasó.\n2. Use case ends.\n\n### A7: El taller cambió durante la confirmación\n\n**Trigger:** El taller cambió entre la elección y la confirmación y la inscripción no puede decidirse sobre datos actualizados (step 5)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que el taller cambió y la inscripción no quedó hecha.\n2. Use case ends.\n\n### A8: El bedel abandona la inscripción\n\n**Trigger:** El bedel decide no inscribir al participante (step 3)  \n**Flow:**\n\n1. El sistema descarta los datos ingresados.\n2. Use case ends.\n\n## Postconditions\n\n### Success Postconditions\n\n- El participante queda como inscripto vigente en el taller elegido.\n- El taller tiene un lugar disponible menos.\n\n### Failure Postconditions\n\n- No se crea ninguna inscripción.\n- Las inscripciones vigentes existentes no se modifican.\n\n## Business Rules\n\n### BR-001: Datos obligatorios\n\nEl taller, el nombre y el documento son obligatorios para inscribir un participante.\n\n### BR-002: Cupo\n\nNo se inscribe si las inscripciones vigentes ya cubren el cupo del taller.\n\n### BR-003: Sin duplicados\n\nLa misma persona no queda dos veces vigente en el mismo taller. La persona se reconoce por el documento.\n\n### BR-004: La inscripción nace vigente\n\nToda inscripción creada queda en estado vigente.\n\n### BR-005: Inscripción abierta hasta la fecha límite inclusive\n\nUn taller admite inscripciones mientras no esté cerrado y la fecha actual sea anterior o igual a su fecha límite de inscripción. Si el taller está cerrado o la fecha actual es posterior, el taller no admite inscripciones. El cierre de la inscripción se rige por UC-005.\n\n### BR-006: Talleres ofrecidos para inscribir\n\nLa pantalla de inscripción muestra solo los talleres con inscripción abierta a la fecha de hoy. Un taller cerrado o con la fecha límite vencida no se ofrece para elegir.\n===== /home/nicolas/IntegradorPOO2/docs/use_cases/UC-003-cancelar-una-inscripcion.md =====\n# Use Case: Cancelar una inscripción\n\n## Overview\n\n**Use Case ID:** UC-003  \n**Use Case Name:** Cancelar una inscripción  \n**Primary Actor:** Bedel  \n**Goal:** Cancelar una inscripción vigente para que el lugar vuelva al cupo  \n**Trigger:** Un participante pide que se cancele su inscripción  \n**Status:** Approved  \n\n**Requirements:** [FR-003, NFR-001, NFR-002, C-001, C-002, C-003, C-004](../requirements.md)\n\n## Preconditions\n\n- Existe al menos una inscripción vigente dada de alta por UC-002.\n\n## Main Success Scenario\n\n1. El bedel solicita cancelar una inscripción.\n2. El sistema muestra las inscripciones vigentes con su taller, nombre y documento.\n3. El bedel elige la inscripción y confirma la cancelación.\n4. El sistema deja la inscripción en estado cancelada y muestra la confirmación.\n\n## Alternative Flows\n\n### A1: La inscripción ya no está vigente\n\n**Trigger:** La inscripción elegida ya no está vigente al confirmar (step 4)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que la inscripción ya no está vigente.\n2. Use case ends.\n\n### A2: El bedel abandona la cancelación\n\n**Trigger:** El bedel decide no cancelar ninguna inscripción (step 3)  \n**Flow:**\n\n1. El sistema descarta la cancelación.\n2. Use case ends.\n\n## Postconditions\n\n### Success Postconditions\n\n- La inscripción queda en estado cancelada y se conserva como constancia.\n- El taller tiene un lugar disponible más.\n\n### Failure Postconditions\n\n- Ninguna inscripción cambia de estado.\n- Las inscripciones vigentes siguen vigentes.\n\n## Business Rules\n\n### BR-001: Solo vigentes\n\nSolo una inscripción en estado vigente puede pasar a cancelada.\n\n### BR-002: No se borra\n\nLa inscripción cancelada se conserva como constancia sin vigencia.\n\n### BR-003: El lugar vuelve al cupo\n\nAl cancelar, el lugar de la inscripción vuelve a estar disponible en el cupo del taller.\n===== /home/nicolas/IntegradorPOO2/docs/use_cases/UC-004-consultar-inscriptos.md =====\n# Use Case: Consultar inscriptos\n\n## Overview\n\n**Use Case ID:** UC-004  \n**Use Case Name:** Consultar inscriptos  \n**Primary Actor:** Bedel  \n**Goal:** Consultar los inscriptos vigentes de un taller para saber quién sigue inscripto  \n**Trigger:** El bedel necesita saber quién sigue inscripto en un taller  \n**Status:** Approved  \n\n**Requirements:** [FR-004, NFR-001, NFR-002, C-001, C-002, C-003, C-004](../requirements.md)\n\n## Preconditions\n\n- Existe al menos un taller dado de alta por UC-001.\n\n## Main Success Scenario\n\n1. El bedel solicita consultar los inscriptos.\n2. El sistema muestra los talleres.\n3. El bedel elige el taller.\n4. El sistema muestra los inscriptos vigentes del taller con su nombre y documento.\n\n## Alternative Flows\n\n### A1: Taller sin inscriptos vigentes\n\n**Trigger:** El taller no tiene inscripciones vigentes (step 4)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que el taller no tiene inscriptos vigentes.\n2. Use case ends.\n\n### A2: El bedel abandona la consulta\n\n**Trigger:** El bedel decide no consultar ningún taller (step 3)  \n**Flow:**\n\n1. El sistema descarta la consulta.\n2. Use case ends.\n\n## Postconditions\n\n### Success Postconditions\n\n- El bedel conoce los inscriptos vigentes del taller elegido.\n\n### Failure Postconditions\n\n- No se crea, modifica ni elimina ningún dato.\n\n## Business Rules\n\n### BR-001: Solo vigentes\n\nLa consulta muestra únicamente las inscripciones en estado vigente. Las canceladas no aparecen.\n\n### BR-002: Datos mostrados\n\nDe cada inscripto vigente se muestran el nombre y el documento.\n===== /home/nicolas/IntegradorPOO2/docs/use_cases/UC-005-cerrar-inscripciones.md =====\n# Use Case: Cerrar inscripciones\n\n## Overview\n\n**Use Case ID:** UC-005  \n**Use Case Name:** Cerrar inscripciones  \n**Primary Actor:** Bedel  \n**Goal:** Cerrar la inscripción de un taller hasta la fecha límite para que no reciba nuevas inscripciones  \n**Trigger:** El bedel solicita cerrar la inscripción de un taller  \n**Status:** Approved  \n\n**Requirements:** [FR-005, NFR-001, NFR-002, C-001, C-002, C-003, C-004](../requirements.md)\n\n## Preconditions\n\n- Existe al menos un taller dado de alta por UC-001.\n\n## Main Success Scenario\n\n1. El bedel solicita cerrar la inscripción de un taller.\n2. El sistema muestra solo los talleres con inscripción abierta a la fecha de hoy, es decir, los que no están cerrados y cuya fecha límite de inscripción es hoy o posterior.\n3. El bedel elige el taller y confirma el cierre.\n4. El sistema verifica que el taller siga con inscripción abierta, registra el cierre y muestra la confirmación.\n\n## Alternative Flows\n\n### A1: No hay talleres para cerrar\n\n**Trigger:** Ningún taller tiene la inscripción abierta a la fecha de hoy (step 2)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que no hay talleres para cerrar.\n2. Use case ends.\n\n### A2: Datos faltantes o inválidos\n\n**Trigger:** Falta el taller o el taller elegido no es válido (step 3)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que el taller es obligatorio o que el taller elegido no es válido, sin perder los datos ingresados.\n2. Use case continues at step 3.\n\n### A3: El taller ya está cerrado\n\n**Trigger:** El taller elegido ya tiene la inscripción cerrada al confirmar (step 4)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que la inscripción del taller ya está cerrada.\n2. Use case ends.\n\n### A4: La fecha límite de inscripción ya pasó\n\n**Trigger:** La fecha actual ya es posterior a la fecha límite de inscripción del taller (step 4)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que la fecha límite de inscripción del taller ya pasó.\n2. Use case ends.\n\n### A5: El taller cambió durante la confirmación\n\n**Trigger:** El taller cambió entre la elección y la confirmación y el cierre no puede decidirse sobre datos actualizados (step 4)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que el taller cambió y el cierre no quedó hecho.\n2. Use case ends.\n\n### A6: El bedel abandona el cierre\n\n**Trigger:** El bedel decide no cerrar la inscripción de ningún taller (step 3)  \n**Flow:**\n\n1. El sistema descarta el cierre.\n2. Use case ends.\n\n## Postconditions\n\n### Success Postconditions\n\n- El taller queda con la inscripción cerrada.\n- El taller no admite nuevas inscripciones.\n- Las inscripciones vigentes del taller se conservan.\n\n### Failure Postconditions\n\n- Ningún taller cambia de estado.\n- Las inscripciones vigentes existentes no se modifican.\n\n## Business Rules\n\n### BR-001: Datos obligatorios\n\nEl taller es obligatorio para cerrar su inscripción.\n\n### BR-002: Cierre hasta la fecha límite inclusive\n\nUn taller puede cerrarse mientras su inscripción esté abierta, es decir, mientras no esté cerrado y la fecha actual sea anterior o igual a su fecha límite de inscripción. Si la fecha actual es posterior, el taller no se cierra.\n\n### BR-003: No se cierra dos veces\n\nUn taller con la inscripción cerrada no se vuelve a cerrar.\n\n### BR-004: El cierre no modifica las inscripciones vigentes\n\nLas inscripciones vigentes del taller siguen vigentes después del cierre y se siguen consultando y cancelando por UC-003 y UC-004.\n\n### BR-005: Talleres ofrecidos para cerrar\n\nLa pantalla de cierre muestra solo los talleres con inscripción abierta a la fecha de hoy. Un taller cerrado o con la fecha límite vencida no se ofrece para elegir.\n",
+            "metadata": {
+              "output": "===== /home/nicolas/IntegradorPOO2/docs/use_cases/UC-001-dar-de-alta-un-taller.md =====\n# Use Case: Dar de alta un taller\n\n## Overview\n\n**Use Case ID:** UC-001  \n**Use Case Name:** Dar de alta un taller  \n**Primary Actor:** Bedel  \n**Goal:** Dar de alta un taller abierto para que pueda recibir inscripciones  \n**Trigger:** El bedel solicita dar de alta un taller de extensión  \n**Status:** Approved  \n\n**Requirements:** [FR-001, NFR-001, NFR-002, C-001, C-002, C-003, C-004](../requirements.md)\n\n## Preconditions\n\n_Ninguna — el bedel puede dar de alta un taller en cualquier momento._\n\n## Main Success Scenario\n\n1. El bedel solicita dar de alta un taller.\n2. El sistema muestra el formulario de alta con nombre, fecha de inicio, fecha límite de inscripción y cupo.\n3. El bedel ingresa el nombre, la fecha de inicio, la fecha límite de inscripción y el cupo del taller.\n4. El bedel confirma el alta.\n5. El sistema valida los datos y la coherencia de las fechas, da de alta el taller en estado abierto y muestra la confirmación.\n\n## Alternative Flows\n\n### A1: Datos faltantes o inválidos\n\n**Trigger:** Faltan datos o algún dato es inválido (step 5)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica qué dato falta o es inválido, sin perder los datos ingresados.\n2. Use case continues at step 3.\n\n### A2: Fechas incoherentes\n\n**Trigger:** No se cumple que la fecha de alta < la fecha límite de inscripción <= la fecha de inicio (step 5)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que la fecha límite de inscripción debe ser posterior a la fecha de alta y no posterior a la fecha de inicio, sin perder los datos ingresados.\n2. Use case continues at step 3.\n\n### A3: El bedel abandona el alta\n\n**Trigger:** El bedel decide no dar de alta el taller (step 3)  \n**Flow:**\n\n1. El sistema descarta los datos ingresados.\n2. Use case ends.\n\n## Postconditions\n\n### Success Postconditions\n\n- El taller queda dado de alta en estado abierto con su nombre, fecha de inicio, fecha límite de inscripción y cupo.\n- El taller puede recibir inscripciones.\n\n### Failure Postconditions\n\n- No se crea ningún taller.\n- Los talleres ya existentes no se modifican.\n\n## Business Rules\n\n### BR-001: Datos obligatorios y fechas coherentes\n\nEl nombre, la fecha de inicio, la fecha límite de inscripción y el cupo son obligatorios para dar de alta un taller. Debe cumplirse que la fecha de alta < la fecha límite de inscripción <= la fecha de inicio, donde la fecha de alta es el día en que se da de alta el taller.\n\n### BR-002: Formato de las fechas\n\nLa fecha de inicio y la fecha límite de inscripción se cargan con formato dd/mm/aaaa.\n\n### BR-003: Cupo\n\nEl cupo es un número entero mayor que cero y menor o igual a cien.\n\n### BR-004: El taller nace abierto\n\nTodo taller dado de alta queda en estado abierto y puede recibir inscripciones. El bedel puede cerrar su inscripción por UC-005.\n===== /home/nicolas/IntegradorPOO2/docs/use_cases/UC-002-inscribir-un-participante.md =====\n# Use Case: Inscribir un participante\n\n## Overview\n\n**Use Case ID:** UC-002  \n**Use Case Name:** Inscribir un participante  \n**Primary Actor:** Bedel  \n**Goal:** Inscribir a un participante en un taller para que quede como inscripto vigente  \n**Trigger:** Un participante pide inscribirse en un taller de extensión  \n**Status:** Approved  \n\n**Requirements:** [FR-002, NFR-001, NFR-002, C-001, C-002, C-003, C-004](../requirements.md)\n\n## Preconditions\n\n- Existe al menos un taller dado de alta por UC-001.\n\n## Main Success Scenario\n\n1. El bedel solicita inscribir un participante.\n2. El sistema muestra solo los talleres con inscripción abierta, es decir, aquellos que no están cerrados y cuya fecha límite de inscripción es hoy o posterior.\n3. El bedel elige el taller e ingresa el nombre y el documento del participante.\n4. El bedel confirma la inscripción.\n5. El sistema verifica que el taller siga con inscripción abierta, deja la inscripción en estado vigente y muestra la confirmación.\n\n## Alternative Flows\n\n### A1: No hay talleres con inscripción abierta\n\n**Trigger:** Ningún taller tiene la inscripción abierta a la fecha de hoy (step 2)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que no hay talleres con inscripción abierta.\n2. Use case ends.\n\n### A2: Datos faltantes o inválidos\n\n**Trigger:** Faltan datos o algún dato es inválido (step 3)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica qué dato falta o es inválido, sin perder los datos ingresados.\n2. Use case continues at step 3.\n\n### A3: Cupo completo\n\n**Trigger:** Las inscripciones vigentes ya cubren el cupo del taller (step 5)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que el taller ya no tiene lugar.\n2. Use case ends.\n\n### A4: Documento ya inscripto\n\n**Trigger:** El documento ya tiene una inscripción vigente en el taller (step 5)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que la persona ya está inscripta en el taller.\n2. Use case ends.\n\n### A5: El taller ya fue cerrado por el bedel\n\n**Trigger:** El taller elegido ya tiene la inscripción cerrada al confirmar (step 5)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que la inscripción del taller ya está cerrada.\n2. Use case ends.\n\n### A6: La fecha límite de inscripción ya pasó\n\n**Trigger:** La fecha actual ya es posterior a la fecha límite de inscripción del taller (step 5)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que la fecha límite de inscripción del taller ya pasó.\n2. Use case ends.\n\n### A7: El taller cambió durante la confirmación\n\n**Trigger:** El taller cambió entre la elección y la confirmación y la inscripción no puede decidirse sobre datos actualizados (step 5)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que el taller cambió y la inscripción no quedó hecha.\n2. Use case ends.\n\n### A8: El bedel abandona la inscripción\n\n**Trigger:** El bedel decide no inscribir al participante (step 3)  \n**Flow:**\n\n1. El sistema descarta los datos ingresados.\n2. Use case ends.\n\n## Postconditions\n\n### Success Postconditions\n\n- El participante queda como inscripto vigente en el taller elegido.\n- El taller tiene un lugar disponible menos.\n\n### Failure Postconditions\n\n- No se crea ninguna inscripción.\n- Las inscripciones vigentes existentes no se modifican.\n\n## Business Rules\n\n### BR-001: Datos obligatorios\n\nEl taller, el nombre y el documento son obligatorios para inscribir un participante.\n\n### BR-002: Cupo\n\nNo se inscribe si las inscripciones vigentes ya cubren el cupo del taller.\n\n### BR-003: Sin duplicados\n\nLa misma persona no queda dos veces vigente en el mismo taller. La persona se reconoce por el documento.\n\n### BR-004: La inscripción nace vigente\n\nToda inscripción creada queda en estado vigente.\n\n### BR-005: Inscripción abierta hasta la fecha límite inclusive\n\nUn taller admite inscripciones mientras no esté cerrado y la fecha actual sea anterior o igual a su fecha límite de inscripción. Si el taller está cerrado o la fecha actual es posterior, el taller no admite inscripciones. El cierre de la inscripción se rige por UC-005.\n\n### BR-006: Talleres ofrecidos para inscribir\n\nLa pantalla de inscripción muestra solo los talleres con inscripción abierta a la fecha de hoy. Un taller cerrado o con la fecha límite vencida no se ofrece para elegir.\n===== /home/nicolas/IntegradorPOO2/docs/use_cases/UC-003-cancelar-una-inscripcion.md =====\n# Use Case: Cancelar una inscripción\n\n## Overview\n\n**Use Case ID:** UC-003  \n**Use Case Name:** Cancelar una inscripción  \n**Primary Actor:** Bedel  \n**Goal:** Cancelar una inscripción vigente para que el lugar vuelva al cupo  \n**Trigger:** Un participante pide que se cancele su inscripción  \n**Status:** Approved  \n\n**Requirements:** [FR-003, NFR-001, NFR-002, C-001, C-002, C-003, C-004](../requirements.md)\n\n## Preconditions\n\n- Existe al menos una inscripción vigente dada de alta por UC-002.\n\n## Main Success Scenario\n\n1. El bedel solicita cancelar una inscripción.\n2. El sistema muestra las inscripciones vigentes con su taller, nombre y documento.\n3. El bedel elige la inscripción y confirma la cancelación.\n4. El sistema deja la inscripción en estado cancelada y muestra la confirmación.\n\n## Alternative Flows\n\n### A1: La inscripción ya no está vigente\n\n**Trigger:** La inscripción elegida ya no está vigente al confirmar (step 4)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que la inscripción ya no está vigente.\n2. Use case ends.\n\n### A2: El bedel abandona la cancelación\n\n**Trigger:** El bedel decide no cancelar ninguna inscripción (step 3)  \n**Flow:**\n\n1. El sistema descarta la cancelación.\n2. Use case ends.\n\n## Postconditions\n\n### Success Postconditions\n\n- La inscripción queda en estado cancelada y se conserva como constancia.\n- El taller tiene un lugar disponible más.\n\n### Failure Postconditions\n\n- Ninguna inscripción cambia de estado.\n- Las inscripciones vigentes siguen vigentes.\n\n## Business Rules\n\n### BR-001: Solo vigentes\n\nSolo una inscripción en estado vigente puede pasar a cancelada.\n\n### BR-002: No se borra\n\nLa inscripción cancelada se conserva como constancia sin vigencia.\n\n### BR-003: El lugar vuelve al cupo\n\nAl cancelar, el lugar de la inscripción vuelve a estar disponible en el cupo del taller.\n===== /home/nicolas/IntegradorPOO2/docs/use_cases/UC-004-consultar-inscriptos.md =====\n# Use Case: Consultar inscriptos\n\n## Overview\n\n**Use Case ID:** UC-004  \n**Use Case Name:** Consultar inscriptos  \n**Primary Actor:** Bedel  \n**Goal:** Consultar los inscriptos vigentes de un taller para saber quién sigue inscripto  \n**Trigger:** El bedel necesita saber quién sigue inscripto en un taller  \n**Status:** Approved  \n\n**Requirements:** [FR-004, NFR-001, NFR-002, C-001, C-002, C-003, C-004](../requirements.md)\n\n## Preconditions\n\n- Existe al menos un taller dado de alta por UC-001.\n\n## Main Success Scenario\n\n1. El bedel solicita consultar los inscriptos.\n2. El sistema muestra los talleres.\n3. El bedel elige el taller.\n4. El sistema muestra los inscriptos vigentes del taller con su nombre y documento.\n\n## Alternative Flows\n\n### A1: Taller sin inscriptos vigentes\n\n**Trigger:** El taller no tiene inscripciones vigentes (step 4)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que el taller no tiene inscriptos vigentes.\n2. Use case ends.\n\n### A2: El bedel abandona la consulta\n\n**Trigger:** El bedel decide no consultar ningún taller (step 3)  \n**Flow:**\n\n1. El sistema descarta la consulta.\n2. Use case ends.\n\n## Postconditions\n\n### Success Postconditions\n\n- El bedel conoce los inscriptos vigentes del taller elegido.\n\n### Failure Postconditions\n\n- No se crea, modifica ni elimina ningún dato.\n\n## Business Rules\n\n### BR-001: Solo vigentes\n\nLa consulta muestra únicamente las inscripciones en estado vigente. Las canceladas no aparecen.\n\n### BR-002: Datos mostrados\n\nDe cada inscripto vigente se muestran el nombre y el documento.\n===== /home/nicolas/IntegradorPOO2/docs/use_cases/UC-005-cerrar-inscripciones.md =====\n# Use Case: Cerrar inscripciones\n\n## Overview\n\n**Use Case ID:** UC-005  \n**Use Case Name:** Cerrar inscripciones  \n**Primary Actor:** Bedel  \n**Goal:** Cerrar la inscripción de un taller hasta la fecha límite para que no reciba nuevas inscripciones  \n**Trigger:** El bedel solicita cerrar la inscripción de un taller  \n**Status:** Approved  \n\n**Requirements:** [FR-005, NFR-001, NFR-002, C-001, C-002, C-003, C-004](../requirements.md)\n\n## Preconditions\n\n- Existe al menos un taller dado de alta por UC-001.\n\n## Main Success Scenario\n\n1. El bedel solicita cerrar la inscripción de un taller.\n2. El sistema muestra solo los talleres con inscripción abierta a la fecha de hoy, es decir, los que no están cerrados y cuya fecha límite de inscripción es hoy o posterior.\n3. El bedel elige el taller y confirma el cierre.\n4. El sistema verifica que el taller siga con inscripción abierta, registra el cierre y muestra la confirmación.\n\n## Alternative Flows\n\n### A1: No hay talleres para cerrar\n\n**Trigger:** Ningún taller tiene la inscripción abierta a la fecha de hoy (step 2)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que no hay talleres para cerrar.\n2. Use case ends.\n\n### A2: Datos faltantes o inválidos\n\n**Trigger:** Falta el taller o el taller elegido no es válido (step 3)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que el taller es obligatorio o que el taller elegido no es válido, sin perder los datos ingresados.\n2. Use case continues at step 3.\n\n### A3: El taller ya está cerrado\n\n**Trigger:** El taller elegido ya tiene la inscripción cerrada al confirmar (step 4)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que la inscripción del taller ya está cerrada.\n2. Use case ends.\n\n### A4: La fecha límite de inscripción ya pasó\n\n**Trigger:** La fecha actual ya es posterior a la fecha límite de inscripción del taller (step 4)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que la fecha límite de inscripción del taller ya pasó.\n2. Use case ends.\n\n### A5: El taller cambió durante la confirmación\n\n**Trigger:** El taller cambió entre la elección y la confirmación y el cierre no puede decidirse sobre datos actualizados (step 4)  \n**Flow:**\n\n1. El sistema muestra un mensaje en español que indica que el taller cambió y el cierre no quedó hecho.\n2. Use case ends.\n\n### A6: El bedel abandona el cierre\n\n**Trigger:** El bedel decide no cerrar la inscripción de ningún taller (step 3)  \n**Flow:**\n\n1. El sistema descarta el cierre.\n2. Use case ends.\n\n## Postconditions\n\n### Success Postconditions\n\n- El taller queda con la inscripción cerrada.\n- El taller no admite nuevas inscripciones.\n- Las inscripciones vigentes del taller se conservan.\n\n### Failure Postconditions\n\n- Ningún taller cambia de estado.\n- Las inscripciones vigentes existentes no se modifican.\n\n## Business Rules\n\n### BR-001: Datos obligatorios\n\nEl taller es obligatorio para cerrar su inscripción.\n\n### BR-002: Cierre hasta la fecha límite inclusive\n\nUn taller puede cerrarse mientras su inscripción esté abierta, es decir, mientras no esté cerrado y la fecha actual sea anterior o igual a su fecha límite de inscripción. Si la fecha actual es posterior, el taller no se cierra.\n\n### BR-003: No se cierra dos veces\n\nUn taller con la inscripción cerrada no se vuelve a cerrar.\n\n### BR-004: El cierre no modifica las inscripciones vigentes\n\nLas inscripciones vigentes del taller siguen vigentes después del cierre y se siguen consultando y cancelando por UC-003 y UC-004.\n\n### BR-005: Talleres ofrecidos para cerrar\n\nLa pantalla de cierre muestra solo los talleres con inscripción abierta a la fecha de hoy. Un taller cerrado o con la fecha límite vencida no se ofrece para elegir.\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "for f in /home/nicolas/IntegradorPOO2/docs/use_cases/*.md; do echo \"===== $f =====\"; cat \"$f\"; done",
+            "time": {
+              "start": 1796580561513,
+              "end": 1796580561546
+            }
+          },
+          "id": "prt_24c8bd0e0001F6MbDGulJzAKfF",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bc8c7001fVoTEo8VYTbJ7T"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_b9006ac3ed944dfda70b74b6",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "ls /home/nicolas/IntegradorPOO2/docs/adr/ && for f in /home/nicolas/IntegradorPOO2/docs/adr/*.md; do echo \"===== $f =====\"; cat \"$f\"; done"
+            },
+            "output": "ADR-001.md\nADR-002.md\nADR-003.md\nADR-004.md\nADR-005.md\nADR-006.md\nADR-007.md\nADR-008.md\nADR-009.md\nADR-010.md\nADR-011.md\n===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-001.md =====\n# ADR-001: La transacción se declara en el servicio de aplicación\n\n**Estado:** Aceptada\n**Fecha:** 2026-10-07\n\n## Contexto\n\nLos casos de uso que escriben más de una entidad deben ser atómicos: inscribir crea la inscripción y deja constancia en el taller; cancelar cierra la vigencia y devuelve el lugar al cupo.\n\nCon JPA, las entidades modificadas dentro de una transacción se persisten automáticamente al confirmarla.\n\nDeclarar la transacción en el controlador o en la plantilla la mantendría abierta durante el renderizado y el tiempo del usuario.\n\n## Decisión\n\n- Cada caso de uso es un método de una clase de servicio, anotado con `@Transactional` (`readOnly = true` si solo consulta).\n- Nunca se usa `@Transactional` en controladores ni en plantillas JTE.\n- Los repositorios no declaran transacciones propias; participan de la del servicio.\n- Se desactiva `spring.jpa.open-in-view`.\n- Las plantillas reciben datos ya cargados (records o DTOs), nunca entidades con asociaciones lazy. Una plantilla no dispara consultas.\n\n## Consecuencias\n\n- El límite transaccional es visible: está en el servicio, donde está el caso de uso.\n- Un error de lazy loading en una vista indica que el servicio no preparó los datos; se corrige en el servicio, no activando open-in-view.\n- Las lecturas de varias pantallas son transacciones separadas, a propósito.\n- La atomicidad no resuelve la concurrencia entre usuarios; eso se decide aparte (ver ADR de control de concurrencia).\n===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-002.md =====\n# ADR-002: El dominio es rico; las reglas de negocio viven en las entidades\n\n**Estado:** Aceptada\n**Fecha:** 2026-10-07\n\n## Contexto\n\nLas reglas del sistema pueden ubicarse en las entidades o en los servicios. Si viven en los servicios y las entidades son solo datos con getters y setters, cualquier código puede dejar un objeto en un estado inválido, y la misma regla tiende a repetirse o a olvidarse en distintos servicios.\n\n## Decisión\n\n- Las entidades contienen el comportamiento del dominio y protegen sus propias invariantes. Los cambios de estado se hacen mediante métodos con nombre de negocio (inscribir, cancelar), nunca asignando campos.\n- Las entidades no exponen setters públicos para los campos que forman parte de una regla. El constructor sin argumentos que exige JPA es protegido. Si no son necesarios los getters públicos también se omiten. \n- Una operación no permitida lanza una excepción de dominio con un mensaje comprensible. El dominio no depende de Spring, de JTE ni de clases de la capa web.\n- Los servicios de aplicación solo orquestan: cargan las entidades, invocan sus métodos, guardan y definen la transacción. No contienen reglas de negocio.\n- Cuando una regla necesita información externa a la entidad (por ejemplo, si el documento ya tiene una inscripción vigente en ese taller), el servicio la obtiene y se la pasa al método del dominio, que decide.\n- Los controladores validan solo formato y obligatoriedad de los datos de entrada. Capturan las excepciones de dominio y las muestran como mensajes en la vista, sin tomar decisiones de negocio.\n- Las restricciones de integridad se declaran también en la base de datos, como última defensa.\n\n## Consecuencias\n\n- Una regla tiene un único lugar donde vive y se prueba, y se puede probar con tests unitarios sin base de datos ni contexto de Spring.\n- Un agente que necesite cambiar un estado debe usar el método del dominio; si el método no existe, lo agrega en la entidad, no en el servicio.\n- Los servicios quedan finos y homogéneos.\n- Las entidades JPA son más grandes y conviene cuidar que no crezcan sin límite; si una regla involucra a varias entidades sin un dueño natural, se evalúa un servicio de dominio.\n===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-003.md =====\n# ADR-003: El control de concurrencia es optimista\n\n**Estado:** Aceptada\n**Fecha:** 2026-10-07\n\n## Contexto\n\nADR-001 deja la atomicidad en la transacción del servicio y advierte que eso no resuelve la concurrencia entre usuarios. La visión exige que las inscripciones vigentes no superen el cupo del taller y que la misma persona no quede dos veces vigente. Dos operaciones que leen el mismo estado pueden cumplir esas reglas por separado y violarlas al confirmar.\n\n## Decisión\n\nEsta es la decisión que ADR-001 deja pendiente.\n\n- El taller lleva versión para bloqueo optimista.\n- Inscribir y cancelar ocurren en el método de dominio, dentro de la transacción del servicio (ADR-001 y ADR-002), y actualizan el taller en esa misma transacción.\n- El cupo se evalúa en esa transacción, sobre el taller versionado.\n- Si la versión cambió, la operación falla con una excepción de dominio y la transacción no confirma nada.\n- No se usa bloqueo pesimista ni aislamiento serializable.\n\n## Consecuencias\n\n- Dos inscripciones simultáneas que juntas superarían el cupo no confirman las dos.\n- El fallo de versión se trata como cualquier operación no permitida del dominio: mensaje comprensible y ningún dato persistido.\n===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-004.md =====\n# ADR-004: Toda pantalla usa el marco compartido\n\n**Estado:** Reemplazada por ADR-010\n**Fecha:** 2026-10-07\n**Reemplazada por:** ADR-010 (barra lateral con \"Cerrar inscripciones\")\n\n## Contexto\n\nEl bedel pasa de una acción a otra. Hace falta una pantalla principal y botones laterales que estén en todas las pantallas. El aspecto (título, logo y estilo) ya está en `docs/pantalla.md` y no describe el marco.\n\n## Decisión\n\n- Toda pantalla se dibuja dentro de `src/main/jte/layout/marco.jte`.\n- El encabezado muestra el título y el logo de `docs/pantalla.md`. El estilo es el de ese mismo archivo.\n- La barra lateral tiene estos destinos, y ningún caso de uso ocupa `/`:\n\n| Botón | Ruta | `activo` |\n|-------|------|----------|\n| Inicio | `/` | `inicio` |\n| Dar de alta un taller | `/talleres/nuevo` | `alta` |\n| Inscribir un participante | `/inscripciones/nueva` | `inscribir` |\n| Cancelar una inscripción | `/inscripciones/cancelar` | `cancelar` |\n| Consultar inscriptos | `/talleres` | `consultar` |\n\n- Una plantilla de caso de uso no escribe su propio `<html>`. Llama al marco y pone ahí el cuerpo de la pantalla:\n\n```\n@template.layout.marco(\n        contenido = @`\n        ...cuerpo del caso...\n        `,\n        activo = \"alta\"\n)\n```\n\n- `activo` es el de la fila que corresponde a esa pantalla.\n- La pantalla principal en `/` ya está hecha. No es un caso de uso y no se reimplementa.\n\n## Consecuencias\n\n- El bedel cambia de pantalla con la barra lateral.\n- Un caso de uso nuevo no inventa otra ruta para estas acciones ni otro marco.\n- `docs/pantalla.md` sigue siendo solo título, logo y estilo.\n===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-005.md =====\n# ADR-005: Reorganización del código en paquetes por capa\n\n**Estado:** Aceptada  \n**Fecha:** 2026-12-02  \n\n## Contexto\nActualmente el proyecto organiza sus clases en un paquete por caso de uso (`alta`, `inscribir`, `cancelar`, `consultar`, `inicio`). Esta estructura genera dependencias cíclicas entre paquetes (por ejemplo, `alta.Taller` e `inscribir.Inscripcion` se referencian mutuamente) y favorece la duplicación de código entre casos de uso.\n\n## Decisión\nReorganizar el código fuente bajo el paquete base `edu.unam.talleres` en paquetes por capa técnica:\n- `edu.unam.talleres.controlador`: controladores Spring MVC que atienden peticiones web y renderizan vistas JTE.\n- `edu.unam.talleres.servicio`: servicios de aplicación que coordinan casos de uso y límites transaccionales.\n- `edu.unam.talleres.modelo`: entidades JPA, reglas de dominio y excepciones del dominio.\n- `edu.unam.talleres.repositorio`: interfaces de Spring Data JPA para persistencia.\n- `edu.unam.talleres.dto`: objetos de transferencia de datos y formularios entre vistas/controladores y servicios.\n\nLas dependencias entre capas deben ser acíclicas y respetar la dirección:\n- `controlador` → `servicio`, `dto` (y excepciones de `modelo` si corresponde).\n- `servicio` → `repositorio`, `modelo`, `dto`.\n- `repositorio` → `modelo`.\n- `modelo` no depende de `servicio`, `repositorio`, `controlador` ni `dto`.\n- `dto` no depende de capas superiores (`controlador`, `servicio`, `repositorio`).\n\nEsta reorganización es puramente estructural y **no modifica** el comportamiento funcional, las rutas HTTP, las plantillas JTE ni el esquema de base de datos.\n\n## Consecuencias\n- **Positivas:** Se eliminan los ciclos entre paquetes de casos de uso y se facilita el mantenimiento y las pruebas de arquitectura con ArchUnit.\n- **Negativas:** Se deben actualizar los imports de todas las clases existentes y ajustar las convenciones de paquetes en `AGENTS.md` y `.opencode/skills/implement/SKILL.md`.===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-006.md =====\n# ADR-006: La consulta de inscriptos devuelve Optional\n\n**Estado:** Aceptada\n**Fecha:** 2026-12-05\n\n## Contexto\n\nUC-004 consulta un taller por su identificador. Hoy `ConsultaService.consulta` devuelve `null` cuando el taller no existe y el controlador compara el resultado contra `null`. Esa representación obliga a documentar el contrato con un valor nulo y traslada al controlador una decisión que el servicio ya conoce.\n\n## Decisión\n\n- `ConsultaService.consulta` devuelve `Optional<ConsultaResultado>`.\n- `Optional.empty()` significa que el taller no existe; no se usa `null` para representar esa ausencia.\n- El controlador sigue redirigiendo a `/talleres` cuando el `Optional` está vacío. La ruta, la plantilla y el comportamiento visible no cambian.\n- `Optional` se usa solo como valor de retorno de servicios. No se usa en entidades, campos persistentes ni parámetros de métodos del dominio.\n\n## Consecuencias\n\n- El contrato del servicio expresa la ausencia del taller sin `null`.\n- Las pruebas de UC-004 conservan el mismo comportamiento observable; solo se ajusta el tipo de retorno donde el servicio se use directamente.\n- Se mantiene ADR-001: el servicio entrega datos ya cargados y el controlador no dispara consultas.\n===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-007.md =====\n# ADR-007: El estado de la inscripción es un enum\n\n**Estado:** Aceptada\n**Fecha:** 2026-12-05\n\n## Contexto\n\n`Inscripcion` representa la vigencia con las constantes de texto `VIGENTE` y `CANCELADA`, y el repositorio recibe ese estado como `String`. Un literal mal escrito compila y recién falla en tiempo de ejecución, y el conjunto de estados válidos no está expresado en el tipo. La base ya declara `estado VARCHAR(20)` con `CHECK (estado IN ('VIGENTE', 'CANCELADA'))`.\n\n## Decisión\n\n- Se define el `enum EstadoInscripcion` en `edu.unam.talleres.modelo` con los valores `VIGENTE` y `CANCELADA`.\n- El campo `Inscripcion.estado` pasa a ser de tipo `EstadoInscripcion`, anotado con `@Enumerated(EnumType.STRING)`, con la misma columna `@Column(length = 20, nullable = false)`.\n- Se eliminan las constantes de texto `Inscripcion.VIGENTE` e `Inscripcion.CANCELADA`; quienes las usaban pasan a `EstadoInscripcion.VIGENTE` y `EstadoInscripcion.CANCELADA`.\n- Los repositorios y servicios reciben `EstadoInscripcion` en lugar de `String`.\n- La columna `estado` sigue siendo `VARCHAR(20)` y el `CHECK` de la migración V002 no cambia. **No se agrega ninguna migración nueva.**\n- El constructor de `Inscripcion` y `cancelar()` comparan y asignan valores del enum.\n\n## Consecuencias\n\n- Un estado inválido se rechaza en tiempo de compilación.\n- El esquema y los datos existentes (`VIGENTE`, `CANCELADA`) siguen siendo válidos porque `EnumType.STRING` persiste el nombre del valor.\n- Las pruebas que insertan filas por SQL conservan los literales de texto; las que usan la entidad o el repositorio pasan a usar `EstadoInscripcion`.\n===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-008.md =====\n# ADR-008: El conflicto de concurrencia se traduce a una excepción del dominio\n\n**Estado:** Aceptada\n**Fecha:** 2026-12-05\n\n## Contexto\n\nADR-003 define el control de concurrencia optimista: el taller lleva versión y, si la versión cambió, la operación no confirma. Con JPA, el conflicto aparece al confirmar la transacción, después de que termina el método del servicio.\n\nHoy los controladores de UC-002 y UC-003 capturan `ObjectOptimisticLockingFailureException`, una excepción de Spring, y arman el mensaje en la capa web. Eso acopla el controlador a la tecnología de persistencia y deja la traducción del conflicto fuera del dominio.\n\n## Decisión\n\n- Se agrega `ConflictoDeConcurrenciaException` en `edu.unam.talleres.modelo`, que extiende `InscripcionException` y lleva el mensaje del caso de uso.\n- Los métodos de escritura de UC-002 (`InscripcionService.inscribir`) y UC-003 (`CancelacionService.cancelar`) gestionan su transacción con un `TransactionTemplate` construido a partir del `PlatformTransactionManager`. Así la confirmación ocurre dentro del método del servicio y el conflicto se puede capturar y traducir.\n- Si la versión cambió, el servicio captura `ObjectOptimisticLockingFailureException` al confirmar y lanza `ConflictoDeConcurrenciaException` con el mensaje que corresponde al caso:\n  - UC-002: `El taller cambió y la inscripción no quedó hecha.`\n  - UC-003: `La inscripción ya no está vigente.`\n- Los controladores de UC-002 y UC-003 dejan de capturar `ObjectOptimisticLockingFailureException` y solo capturan `InscripcionException`, que ya cubre la nueva excepción.\n- Las lecturas conservan `@Transactional(readOnly = true)`. Los dos métodos de escritura que traducen concurrencia usan `TransactionTemplate` en lugar de `@Transactional`: es una excepción deliberada y acotada a la forma de ADR-001, necesaria porque la excepción aparece al confirmar la transacción.\n- No se usa bloqueo pesimista ni aislamiento serializable (ADR-003).\n\n## Consecuencias\n\n- El controlador desconoce la excepción de Spring y no toma decisiones de persistencia.\n- El mensaje del conflicto vive en el servicio, junto al caso de uso.\n- Un fallo de versión no deja datos persistidos porque la transacción hace rollback.\n- La prueba de concurrencia real puede verificar que la operación perdedora recibe la excepción del dominio y no una excepción de Spring.\n===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-009.md =====\n# ADR-009: Inyección de Clock para obtener la fecha actual\n\n**Estado:** Aceptada  \n**Fecha:** 2026-12-05  \n\n## Contexto\nLas entidades y servicios necesitan conocer la fecha actual para validar la fecha de inicio y la fecha límite de inscripción de los talleres. Llamar directamente a `LocalDate.now()` dentro del dominio acopla las reglas al reloj del sistema e impide probar casos borde de fechas de forma determinista.\n\n## Decisión\n- Definir un bean de Spring `Clock` configurado con la zona horaria `America/Argentina/Buenos_Aires` (`Clock.system(ZoneId.of(\"America/Argentina/Buenos_Aires\"))`).\n- Prohibir el uso de `LocalDate.now()` sin argumentos en las entidades y servicios del dominio.\n- Inyectar `Clock` en los servicios correspondientes y pasar la fecha actual (`LocalDate.now(clock)`) como parámetro a los métodos de las entidades del dominio (`Taller`).\n\n## Consecuencias\n- **Positivas:** Las pruebas unitarias y de integración pueden inyectar un `Clock.fixed(...)` para verificar fechas límite exactas, días anteriores y posteriores sin depender de la fecha real de ejecución.\n- **Negativas:** Cambian las firmas de construcción y validación de `Taller`, por lo que se deben actualizar las pruebas existentes que instancian talleres.===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-010.md =====\n# ADR-010: La barra lateral incorpora \"Cerrar inscripciones\"\n\n**Estado:** Aceptada  \n**Fecha:** 2026-12-06  \n**Reemplaza a:** ADR-004  \n\n## Contexto\n\nUC-005 agrega el cierre de la inscripción de un taller. El bedel necesita llegar a esa pantalla desde la barra lateral definida en ADR-004, que hoy lista las acciones de UC-001 a UC-004. La ruta y el valor de `activo` deben quedar fijados para que la plantilla y las pruebas no inventen otros.\n\n## Decisión\n\n- Se mantiene el marco compartido de ADR-004.\n- La barra lateral agrega el botón \"Cerrar inscripciones\" después de \"Cancelar una inscripción\".\n- La tabla de destinos queda:\n\n| Botón | Ruta | `activo` |\n|-------|------|----------|\n| Inicio | `/` | `inicio` |\n| Dar de alta un taller | `/talleres/nuevo` | `alta` |\n| Inscribir un participante | `/inscripciones/nueva` | `inscribir` |\n| Cancelar una inscripción | `/inscripciones/cancelar` | `cancelar` |\n| Cerrar inscripciones | `/inscripciones/cerrar` | `cerrar` |\n| Consultar inscriptos | `/talleres` | `consultar` |\n\n- La pantalla de UC-005 usa `activo = \"cerrar\"`.\n- La ruta `/inscripciones/cerrar` pertenece al ciclo de la inscripción, junto a inscribir y cancelar.\n- ADR-010 conserva el resto de las decisiones de ADR-004: toda pantalla se dibuja dentro de `layout/marco.jte`, un caso de uso no inventa otro marco y `docs/pantalla.md` sigue siendo solo título, logo y estilo.\n\n## Consecuencias\n\n- ADR-004 queda reemplazada por esta decisión en lo que respecta a la tabla de la barra lateral.\n- El bedel llega al cierre desde cualquier pantalla.\n- Las rutas de las acciones existentes no cambian.\n===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-011.md =====\n# ADR-011: El cierre de inscripción del taller es un booleano\n\n**Estado:** Aceptada  \n**Fecha:** 2026-12-06  \n\n## Contexto\n\nUC-005 agrega un cierre explícito del bedel, distinto del vencimiento de la fecha límite de inscripción. El taller hoy solo distingue si la fecha límite pasó; con UC-005 necesita recordar además si el bedel cerró su inscripción. ADR-007 usa un enum para `Inscripcion.estado` porque tiene varios valores y transiciones. El cierre del taller, en cambio, tiene dos valores y no se revierte en esta versión.\n\n## Decisión\n\n- El taller lleva el atributo booleano `inscripcionCerrada`, persistido en la columna `inscripcion_cerrada BOOLEAN NOT NULL DEFAULT FALSE`.\n- `Taller.estaAbierta(hoy)` devuelve verdadero solo si el taller no está cerrado y `hoy` no es posterior a `fechaLimite`.\n- `Taller.cerrar(hoy)` rechaza el cierre si el taller ya está cerrado o si `hoy` es posterior a `fechaLimite`; en caso contrario, marca `inscripcionCerrada`.\n- La migración V004 agrega la columna con valor por defecto `FALSE` para los talleres existentes.\n- El cierre es una operación de escritura del taller y sigue ADR-003 y ADR-008: `CierreService` usa `TransactionTemplate` y traduce `ObjectOptimisticLockingFailureException` a `ConflictoDeConcurrenciaException` con el mensaje del caso. No se usa bloqueo pesimista.\n- No se crea un enum ni una máquina de estados para dos valores sin transiciones adicionales.\n\n## Consecuencias\n\n- El esquema y la entidad expresan el cierre con un valor simple y verificable.\n- Las consultas y plantillas distinguen \"cerrado por el bedel\" de \"fecha límite vencida\" con dos mensajes.\n- Si en el futuro se agrega la reapertura o más estados, la decisión se revisa con una nueva ADR que evalúe un enum o una máquina de estados; no se cambia esta en silencio.\n",
+            "metadata": {
+              "output": "ADR-001.md\nADR-002.md\nADR-003.md\nADR-004.md\nADR-005.md\nADR-006.md\nADR-007.md\nADR-008.md\nADR-009.md\nADR-010.md\nADR-011.md\n===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-001.md =====\n# ADR-001: La transacción se declara en el servicio de aplicación\n\n**Estado:** Aceptada\n**Fecha:** 2026-10-07\n\n## Contexto\n\nLos casos de uso que escriben más de una entidad deben ser atómicos: inscribir crea la inscripción y deja constancia en el taller; cancelar cierra la vigencia y devuelve el lugar al cupo.\n\nCon JPA, las entidades modificadas dentro de una transacción se persisten automáticamente al confirmarla.\n\nDeclarar la transacción en el controlador o en la plantilla la mantendría abierta durante el renderizado y el tiempo del usuario.\n\n## Decisión\n\n- Cada caso de uso es un método de una clase de servicio, anotado con `@Transactional` (`readOnly = true` si solo consulta).\n- Nunca se usa `@Transactional` en controladores ni en plantillas JTE.\n- Los repositorios no declaran transacciones propias; participan de la del servicio.\n- Se desactiva `spring.jpa.open-in-view`.\n- Las plantillas reciben datos ya cargados (records o DTOs), nunca entidades con asociaciones lazy. Una plantilla no dispara consultas.\n\n## Consecuencias\n\n- El límite transaccional es visible: está en el servicio, donde está el caso de uso.\n- Un error de lazy loading en una vista indica que el servicio no preparó los datos; se corrige en el servicio, no activando open-in-view.\n- Las lecturas de varias pantallas son transacciones separadas, a propósito.\n- La atomicidad no resuelve la concurrencia entre usuarios; eso se decide aparte (ver ADR de control de concurrencia).\n===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-002.md =====\n# ADR-002: El dominio es rico; las reglas de negocio viven en las entidades\n\n**Estado:** Aceptada\n**Fecha:** 2026-10-07\n\n## Contexto\n\nLas reglas del sistema pueden ubicarse en las entidades o en los servicios. Si viven en los servicios y las entidades son solo datos con getters y setters, cualquier código puede dejar un objeto en un estado inválido, y la misma regla tiende a repetirse o a olvidarse en distintos servicios.\n\n## Decisión\n\n- Las entidades contienen el comportamiento del dominio y protegen sus propias invariantes. Los cambios de estado se hacen mediante métodos con nombre de negocio (inscribir, cancelar), nunca asignando campos.\n- Las entidades no exponen setters públicos para los campos que forman parte de una regla. El constructor sin argumentos que exige JPA es protegido. Si no son necesarios los getters públicos también se omiten. \n- Una operación no permitida lanza una excepción de dominio con un mensaje comprensible. El dominio no depende de Spring, de JTE ni de clases de la capa web.\n- Los servicios de aplicación solo orquestan: cargan las entidades, invocan sus métodos, guardan y definen la transacción. No contienen reglas de negocio.\n- Cuando una regla necesita información externa a la entidad (por ejemplo, si el documento ya tiene una inscripción vigente en ese taller), el servicio la obtiene y se la pasa al método del dominio, que decide.\n- Los controladores validan solo formato y obligatoriedad de los datos de entrada. Capturan las excepciones de dominio y las muestran como mensajes en la vista, sin tomar decisiones de negocio.\n- Las restricciones de integridad se declaran también en la base de datos, como última defensa.\n\n## Consecuencias\n\n- Una regla tiene un único lugar donde vive y se prueba, y se puede probar con tests unitarios sin base de datos ni contexto de Spring.\n- Un agente que necesite cambiar un estado debe usar el método del dominio; si el método no existe, lo agrega en la entidad, no en el servicio.\n- Los servicios quedan finos y homogéneos.\n- Las entidades JPA son más grandes y conviene cuidar que no crezcan sin límite; si una regla involucra a varias entidades sin un dueño natural, se evalúa un servicio de dominio.\n===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-003.md =====\n# ADR-003: El control de concurrencia es optimista\n\n**Estado:** Aceptada\n**Fecha:** 2026-10-07\n\n## Contexto\n\nADR-001 deja la atomicidad en la transacción del servicio y advierte que eso no resuelve la concurrencia entre usuarios. La visión exige que las inscripciones vigentes no superen el cupo del taller y que la misma persona no quede dos veces vigente. Dos operaciones que leen el mismo estado pueden cumplir esas reglas por separado y violarlas al confirmar.\n\n## Decisión\n\nEsta es la decisión que ADR-001 deja pendiente.\n\n- El taller lleva versión para bloqueo optimista.\n- Inscribir y cancelar ocurren en el método de dominio, dentro de la transacción del servicio (ADR-001 y ADR-002), y actualizan el taller en esa misma transacción.\n- El cupo se evalúa en esa transacción, sobre el taller versionado.\n- Si la versión cambió, la operación falla con una excepción de dominio y la transacción no confirma nada.\n- No se usa bloqueo pesimista ni aislamiento serializable.\n\n## Consecuencias\n\n- Dos inscripciones simultáneas que juntas superarían el cupo no confirman las dos.\n- El fallo de versión se trata como cualquier operación no permitida del dominio: mensaje comprensible y ningún dato persistido.\n===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-004.md =====\n# ADR-004: Toda pantalla usa el marco compartido\n\n**Estado:** Reemplazada por ADR-010\n**Fecha:** 2026-10-07\n**Reemplazada por:** ADR-010 (barra lateral con \"Cerrar inscripciones\")\n\n## Contexto\n\nEl bedel pasa de una acción a otra. Hace falta una pantalla principal y botones laterales que estén en todas las pantallas. El aspecto (título, logo y estilo) ya está en `docs/pantalla.md` y no describe el marco.\n\n## Decisión\n\n- Toda pantalla se dibuja dentro de `src/main/jte/layout/marco.jte`.\n- El encabezado muestra el título y el logo de `docs/pantalla.md`. El estilo es el de ese mismo archivo.\n- La barra lateral tiene estos destinos, y ningún caso de uso ocupa `/`:\n\n| Botón | Ruta | `activo` |\n|-------|------|----------|\n| Inicio | `/` | `inicio` |\n| Dar de alta un taller | `/talleres/nuevo` | `alta` |\n| Inscribir un participante | `/inscripciones/nueva` | `inscribir` |\n| Cancelar una inscripción | `/inscripciones/cancelar` | `cancelar` |\n| Consultar inscriptos | `/talleres` | `consultar` |\n\n- Una plantilla de caso de uso no escribe su propio `<html>`. Llama al marco y pone ahí el cuerpo de la pantalla:\n\n```\n@template.layout.marco(\n        contenido = @`\n        ...cuerpo del caso...\n        `,\n        activo = \"alta\"\n)\n```\n\n- `activo` es el de la fila que corresponde a esa pantalla.\n- La pantalla principal en `/` ya está hecha. No es un caso de uso y no se reimplementa.\n\n## Consecuencias\n\n- El bedel cambia de pantalla con la barra lateral.\n- Un caso de uso nuevo no inventa otra ruta para estas acciones ni otro marco.\n- `docs/pantalla.md` sigue siendo solo título, logo y estilo.\n===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-005.md =====\n# ADR-005: Reorganización del código en paquetes por capa\n\n**Estado:** Aceptada  \n**Fecha:** 2026-12-02  \n\n## Contexto\nActualmente el proyecto organiza sus clases en un paquete por caso de uso (`alta`, `inscribir`, `cancelar`, `consultar`, `inicio`). Esta estructura genera dependencias cíclicas entre paquetes (por ejemplo, `alta.Taller` e `inscribir.Inscripcion` se referencian mutuamente) y favorece la duplicación de código entre casos de uso.\n\n## Decisión\nReorganizar el código fuente bajo el paquete base `edu.unam.talleres` en paquetes por capa técnica:\n- `edu.unam.talleres.controlador`: controladores Spring MVC que atienden peticiones web y renderizan vistas JTE.\n- `edu.unam.talleres.servicio`: servicios de aplicación que coordinan casos de uso y límites transaccionales.\n- `edu.unam.talleres.modelo`: entidades JPA, reglas de dominio y excepciones del dominio.\n- `edu.unam.talleres.repositorio`: interfaces de Spring Data JPA para persistencia.\n- `edu.unam.talleres.dto`: objetos de transferencia de datos y formularios entre vistas/controladores y servicios.\n\nLas dependencias entre capas deben ser acíclicas y respetar la dirección:\n- `controlador` → `servicio`, `dto` (y excepciones de `modelo` si corresponde).\n- `servicio` → `repositorio`, `modelo`, `dto`.\n- `repositorio` → `modelo`.\n- `modelo` no depende de `servicio`, `repositorio`, `controlador` ni `dto`.\n- `dto` no depende de capas superiores (`controlador`, `servicio`, `repositorio`).\n\nEsta reorganización es puramente estructural y **no modifica** el comportamiento funcional, las rutas HTTP, las plantillas JTE ni el esquema de base de datos.\n\n## Consecuencias\n- **Positivas:** Se eliminan los ciclos entre paquetes de casos de uso y se facilita el mantenimiento y las pruebas de arquitectura con ArchUnit.\n- **Negativas:** Se deben actualizar los imports de todas las clases existentes y ajustar las convenciones de paquetes en `AGENTS.md` y `.opencode/skills/implement/SKILL.md`.===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-006.md =====\n# ADR-006: La consulta de inscriptos devuelve Optional\n\n**Estado:** Aceptada\n**Fecha:** 2026-12-05\n\n## Contexto\n\nUC-004 consulta un taller por su identificador. Hoy `ConsultaService.consulta` devuelve `null` cuando el taller no existe y el controlador compara el resultado contra `null`. Esa representación obliga a documentar el contrato con un valor nulo y traslada al controlador una decisión que el servicio ya conoce.\n\n## Decisión\n\n- `ConsultaService.consulta` devuelve `Optional<ConsultaResultado>`.\n- `Optional.empty()` significa que el taller no existe; no se usa `null` para representar esa ausencia.\n- El controlador sigue redirigiendo a `/talleres` cuando el `Optional` está vacío. La ruta, la plantilla y el comportamiento visible no cambian.\n- `Optional` se usa solo como valor de retorno de servicios. No se usa en entidades, campos persistentes ni parámetros de métodos del dominio.\n\n## Consecuencias\n\n- El contrato del servicio expresa la ausencia del taller sin `null`.\n- Las pruebas de UC-004 conservan el mismo comportamiento observable; solo se ajusta el tipo de retorno donde el servicio se use directamente.\n- Se mantiene ADR-001: el servicio entrega datos ya cargados y el controlador no dispara consultas.\n===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-007.md =====\n# ADR-007: El estado de la inscripción es un enum\n\n**Estado:** Aceptada\n**Fecha:** 2026-12-05\n\n## Contexto\n\n`Inscripcion` representa la vigencia con las constantes de texto `VIGENTE` y `CANCELADA`, y el repositorio recibe ese estado como `String`. Un literal mal escrito compila y recién falla en tiempo de ejecución, y el conjunto de estados válidos no está expresado en el tipo. La base ya declara `estado VARCHAR(20)` con `CHECK (estado IN ('VIGENTE', 'CANCELADA'))`.\n\n## Decisión\n\n- Se define el `enum EstadoInscripcion` en `edu.unam.talleres.modelo` con los valores `VIGENTE` y `CANCELADA`.\n- El campo `Inscripcion.estado` pasa a ser de tipo `EstadoInscripcion`, anotado con `@Enumerated(EnumType.STRING)`, con la misma columna `@Column(length = 20, nullable = false)`.\n- Se eliminan las constantes de texto `Inscripcion.VIGENTE` e `Inscripcion.CANCELADA`; quienes las usaban pasan a `EstadoInscripcion.VIGENTE` y `EstadoInscripcion.CANCELADA`.\n- Los repositorios y servicios reciben `EstadoInscripcion` en lugar de `String`.\n- La columna `estado` sigue siendo `VARCHAR(20)` y el `CHECK` de la migración V002 no cambia. **No se agrega ninguna migración nueva.**\n- El constructor de `Inscripcion` y `cancelar()` comparan y asignan valores del enum.\n\n## Consecuencias\n\n- Un estado inválido se rechaza en tiempo de compilación.\n- El esquema y los datos existentes (`VIGENTE`, `CANCELADA`) siguen siendo válidos porque `EnumType.STRING` persiste el nombre del valor.\n- Las pruebas que insertan filas por SQL conservan los literales de texto; las que usan la entidad o el repositorio pasan a usar `EstadoInscripcion`.\n===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-008.md =====\n# ADR-008: El conflicto de concurrencia se traduce a una excepción del dominio\n\n**Estado:** Aceptada\n**Fecha:** 2026-12-05\n\n## Contexto\n\nADR-003 define el control de concurrencia optimista: el taller lleva versión y, si la versión cambió, la operación no confirma. Con JPA, el conflicto aparece al confirmar la transacción, después de que termina el método del servicio.\n\nHoy los controladores de UC-002 y UC-003 capturan `ObjectOptimisticLockingFailureException`, una excepción de Spring, y arman el mensaje en la capa web. Eso acopla el controlador a la tecnología de persistencia y deja la traducción del conflicto fuera del dominio.\n\n## Decisión\n\n- Se agrega `ConflictoDeConcurrenciaException` en `edu.unam.talleres.modelo`, que extiende `InscripcionException` y lleva el mensaje del caso de uso.\n- Los métodos de escritura de UC-002 (`InscripcionService.inscribir`) y UC-003 (`CancelacionService.cancelar`) gestionan su transacción con un `TransactionTemplate` construido a partir del `PlatformTransactionManager`. Así la confirmación ocurre dentro del método del servicio y el conflicto se puede capturar y traducir.\n- Si la versión cambió, el servicio captura `ObjectOptimisticLockingFailureException` al confirmar y lanza `ConflictoDeConcurrenciaException` con el mensaje que corresponde al caso:\n  - UC-002: `El taller cambió y la inscripción no quedó hecha.`\n  - UC-003: `La inscripción ya no está vigente.`\n- Los controladores de UC-002 y UC-003 dejan de capturar `ObjectOptimisticLockingFailureException` y solo capturan `InscripcionException`, que ya cubre la nueva excepción.\n- Las lecturas conservan `@Transactional(readOnly = true)`. Los dos métodos de escritura que traducen concurrencia usan `TransactionTemplate` en lugar de `@Transactional`: es una excepción deliberada y acotada a la forma de ADR-001, necesaria porque la excepción aparece al confirmar la transacción.\n- No se usa bloqueo pesimista ni aislamiento serializable (ADR-003).\n\n## Consecuencias\n\n- El controlador desconoce la excepción de Spring y no toma decisiones de persistencia.\n- El mensaje del conflicto vive en el servicio, junto al caso de uso.\n- Un fallo de versión no deja datos persistidos porque la transacción hace rollback.\n- La prueba de concurrencia real puede verificar que la operación perdedora recibe la excepción del dominio y no una excepción de Spring.\n===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-009.md =====\n# ADR-009: Inyección de Clock para obtener la fecha actual\n\n**Estado:** Aceptada  \n**Fecha:** 2026-12-05  \n\n## Contexto\nLas entidades y servicios necesitan conocer la fecha actual para validar la fecha de inicio y la fecha límite de inscripción de los talleres. Llamar directamente a `LocalDate.now()` dentro del dominio acopla las reglas al reloj del sistema e impide probar casos borde de fechas de forma determinista.\n\n## Decisión\n- Definir un bean de Spring `Clock` configurado con la zona horaria `America/Argentina/Buenos_Aires` (`Clock.system(ZoneId.of(\"America/Argentina/Buenos_Aires\"))`).\n- Prohibir el uso de `LocalDate.now()` sin argumentos en las entidades y servicios del dominio.\n- Inyectar `Clock` en los servicios correspondientes y pasar la fecha actual (`LocalDate.now(clock)`) como parámetro a los métodos de las entidades del dominio (`Taller`).\n\n## Consecuencias\n- **Positivas:** Las pruebas unitarias y de integración pueden inyectar un `Clock.fixed(...)` para verificar fechas límite exactas, días anteriores y posteriores sin depender de la fecha real de ejecución.\n- **Negativas:** Cambian las firmas de construcción y validación de `Taller`, por lo que se deben actualizar las pruebas existentes que instancian talleres.===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-010.md =====\n# ADR-010: La barra lateral incorpora \"Cerrar inscripciones\"\n\n**Estado:** Aceptada  \n**Fecha:** 2026-12-06  \n**Reemplaza a:** ADR-004  \n\n## Contexto\n\nUC-005 agrega el cierre de la inscripción de un taller. El bedel necesita llegar a esa pantalla desde la barra lateral definida en ADR-004, que hoy lista las acciones de UC-001 a UC-004. La ruta y el valor de `activo` deben quedar fijados para que la plantilla y las pruebas no inventen otros.\n\n## Decisión\n\n- Se mantiene el marco compartido de ADR-004.\n- La barra lateral agrega el botón \"Cerrar inscripciones\" después de \"Cancelar una inscripción\".\n- La tabla de destinos queda:\n\n| Botón | Ruta | `activo` |\n|-------|------|----------|\n| Inicio | `/` | `inicio` |\n| Dar de alta un taller | `/talleres/nuevo` | `alta` |\n| Inscribir un participante | `/inscripciones/nueva` | `inscribir` |\n| Cancelar una inscripción | `/inscripciones/cancelar` | `cancelar` |\n| Cerrar inscripciones | `/inscripciones/cerrar` | `cerrar` |\n| Consultar inscriptos | `/talleres` | `consultar` |\n\n- La pantalla de UC-005 usa `activo = \"cerrar\"`.\n- La ruta `/inscripciones/cerrar` pertenece al ciclo de la inscripción, junto a inscribir y cancelar.\n- ADR-010 conserva el resto de las decisiones de ADR-004: toda pantalla se dibuja dentro de `layout/marco.jte`, un caso de uso no inventa otro marco y `docs/pantalla.md` sigue siendo solo título, logo y estilo.\n\n## Consecuencias\n\n- ADR-004 queda reemplazada por esta decisión en lo que respecta a la tabla de la barra lateral.\n- El bedel llega al cierre desde cualquier pantalla.\n- Las rutas de las acciones existentes no cambian.\n===== /home/nicolas/IntegradorPOO2/docs/adr/ADR-011.md =====\n# ADR-011: El cierre de inscripción del taller es un booleano\n\n**Estado:** Aceptada  \n**Fecha:** 2026-12-06  \n\n## Contexto\n\nUC-005 agrega un cierre explícito del bedel, distinto del vencimiento de la fecha límite de inscripción. El taller hoy solo distingue si la fecha límite pasó; con UC-005 necesita recordar además si el bedel cerró su inscripción. ADR-007 usa un enum para `Inscripcion.estado` porque tiene varios valores y transiciones. El cierre del taller, en cambio, tiene dos valores y no se revierte en esta versión.\n\n## Decisión\n\n- El taller lleva el atributo booleano `inscripcionCerrada`, persistido en la columna `inscripcion_cerrada BOOLEAN NOT NULL DEFAULT FALSE`.\n- `Taller.estaAbierta(hoy)` devuelve verdadero solo si el taller no está cerrado y `hoy` no es posterior a `fechaLimite`.\n- `Taller.cerrar(hoy)` rechaza el cierre si el taller ya está cerrado o si `hoy` es posterior a `fechaLimite`; en caso contrario, marca `inscripcionCerrada`.\n- La migración V004 agrega la columna con valor por defecto `FALSE` para los talleres existentes.\n- El cierre es una operación de escritura del taller y sigue ADR-003 y ADR-008: `CierreService` usa `TransactionTemplate` y traduce `ObjectOptimisticLockingFailureException` a `ConflictoDeConcurrenciaException` con el mensaje del caso. No se usa bloqueo pesimista.\n- No se crea un enum ni una máquina de estados para dos valores sin transiciones adicionales.\n\n## Consecuencias\n\n- El esquema y la entidad expresan el cierre con un valor simple y verificable.\n- Las consultas y plantillas distinguen \"cerrado por el bedel\" de \"fecha límite vencida\" con dos mensajes.\n- Si en el futuro se agrega la reapertura o más estados, la decisión se revisa con una nueva ADR que evalúe un enum o una máquina de estados; no se cambia esta en silencio.\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "ls /home/nicolas/IntegradorPOO2/docs/adr/ && for f in /home/nicolas/IntegradorPOO2/docs/adr/*.md; do echo \"===== $f =====\"; cat \"$f\"; done",
+            "time": {
+              "start": 1796580562008,
+              "end": 1796580562059
+            }
+          },
+          "id": "prt_24c8bd27f001SSb4X4PY3U1bOz",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bc8c7001fVoTEo8VYTbJ7T"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "ec4c6e05be81a485c8bfb1014baba42f9347b9a0",
+          "type": "step-finish",
+          "tokens": {
+            "total": 19354,
+            "input": 2526,
+            "output": 168,
+            "reasoning": 20,
+            "cache": {
+              "write": 0,
+              "read": 16640
+            }
+          },
+          "cost": 0,
+          "id": "prt_24c8bd4b2001q9QcGrBOKsv9Q2",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bc8c7001fVoTEo8VYTbJ7T"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_24c8bacd60012LSOVxj9ZFoHxR",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/nicolas/IntegradorPOO2",
+          "root": "/home/nicolas/IntegradorPOO2"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 33200,
+          "input": 9684,
+          "output": 751,
+          "reasoning": 3693,
+          "cache": {
+            "write": 0,
+            "read": 19072
+          }
+        },
+        "modelID": "big-pickle",
+        "providerID": "opencode",
+        "time": {
+          "created": 1796580562131,
+          "completed": 1796580608746
+        },
+        "finish": "tool-calls",
+        "id": "msg_24c8bd4d3001Bd5mCZr4nTDIbD",
+        "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw"
+      },
+      "parts": [
+        {
+          "snapshot": "ec4c6e05be81a485c8bfb1014baba42f9347b9a0",
+          "type": "step-start",
+          "id": "prt_24c8bda8c001bGFz0aUoyDHYaT",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bd4d3001Bd5mCZr4nTDIbD"
+        },
+        {
+          "type": "reasoning",
+          "text": "Now I have all the info. The task is to create/update the requirements catalog and glossary based on vision. The existing files are already there. Let me evaluate what needs updating.\n\nAll use cases have status \"Approved\" — per reference, \"Open: No linking use case is Implemented yet (all Draft, Reviewed, or Approved)\". Approved is not Implemented, so all FRs stay Open. But wait — the project may have implementation. The skill step 8 says set progress status from `**Status:**` of use cases that link it. All use cases are \"Approved\", so all FRs remain Open. NFRs and constraints aren't linked by use cases but are listed in requirements lines. Hmm, but status for NFR/C is not governed by use case status per the reference (only requirement status generally). Actually the table applies to \"Requirement status\" — all requirement types. But use cases only link FRs, NFRs, and Cs in their Requirements lines. All are Approved. So all remain Open.\n\nNow I should review the requirements against vision and glossary for issues:\n\n1. FR-002 User Story: \"Como bedel, quiero inscribir a un participante con nombre y documento en un taller abierto con lugar para que quede como inscripto vigente.\" Good format.\n\n2. FR-001 says \"con nombre, fecha y cupo\" but vision/taller has nombre, fecha, fecha límite de inscripción y cupo. Should be consistent. The use case has fecha de inicio, fecha límite de inscripción, cupo. The FR-001 goal mentions \"nombre, fecha y cupo\" — missing fecha límite. Could update to be precise.\n\n3. FR-004 \"consultar los inscriptos vigentes\" — glossary term is \"inscriptos\"? Glossary has \"Inscripción\" but not \"Inscripto\". Hmm. Vision uses \"inscriptos\". Might be fine.\n\n4. NFRs: NFR-001 response time measurable (2 seconds) good. NFR-002 usability — \"mensaje en español ... sin perder datos\" is somewhat testable. OK.\n\n5. Constraints C-001..C-004. There's also C-004 \"Sin seguridad\" — vision says no security. Good. But maybe there are other constraints from ADRs: Java 21, Spring Boot single Maven module, JPA/H2/Flyway ddl-auto validate, JTE Bootstrap, shared frame, Clock timezone, optimistic concurrency. The constraints should capture architecture constraints from ADRs. But C-003 mentions layout/marco.jte — consistent with ADR-004/010.\n\nThe glossary already exists and looks good. Let me check glossary terms vs requirements usage. Glossary avoids \"Curso\", \"Alumno\", \"Cliente\", \"Anotación\", \"Registro\", \"Reserva\", \"Capacidad\", \"Vacante\", \"DNI\", \"Cédula\", \"Fecha de cierre\", \"Vencimiento\", \"Clausura\", \"Clausurado\", \"Finalizado\", \"Usuario\", \"Administrador\". Requirements use \"participantes\", \"taller\", \"inscripción\", \"cupo\", \"bedel\", \"documento\" — all good. FR-001 uses \"fecha\" generically but that's fine (not avoid term \"Fecha de cierre\").\n\nWait, glossary says Cupo \"Entero mayor que cero y menor o igual que cien.\" Vision says \"El cupo es un entero mayor que cero.\" The 100 limit comes from BR-003 in UC-001. So glossary consistent with UC.\n\nNow what should I actually do? The instruction is to create or update. The existing files are already reasonably complete. I should reconcile with vision and use cases and improve. Let me identify real discrepancies:\n\n- FR-001 goal: \"con nombre, fecha y cupo\" → should include fecha límite de inscripción. Vision taller has nombre, fecha, fecha límite de inscripción y cupo. Let me update.\n- FR-005 \"cerrar la inscripción de un taller hasta la fecha límite\" good.\n- Missing FR? Vision actions: dar de alta, inscribir, cancelar, cerrar inscripción, consultar inscriptos. All 5 covered.\n\nPotential missing requirement: \"impidir superar cupo o anotar dos veces\" is part of FR-002 (business rules inside). Fine.\n\nNFRs: Maybe add availability? Not in vision. Keep.\n\nConstraints: Perhaps add C-005 about timezone Clock? That's an architecture decision, could be a technical constraint. But the skill says constraints are limitations imposed. ADRs are binding. Adding constraint for Clock America/Argentina/Buenos_Aires would be good and traceable to ADR-009. Also optimistic concurrency (ADR-003/008) is a technical constraint. But maybe overkill. The existing catalog didn't have them, and instruction says update based on vision. However, AGENTS says ADRs are binding. I think adding constraints from ADRs is valuable and defensible. But I should be careful not to over-engineer. The skill says \"For constraints: Document technical and business limitations... Name the source of each regulatory or externally imposed constraint in the Source column.\"\n\nLet me consider adding:\n- C-005: Zona horaria — dates evaluated in America/Argentina/Buenos_Aires via injected Clock (ADR-009). Technical.\n- C-006: Control de concurrencia optimista (ADR-003, ADR-008). Technical.\n\nHmm, but \"Source\" column is for external documents; ADRs are internal. Leave Source empty for technical.\n\nActually, maybe I shouldn't add too much. The core ask: create or update requirements catalog based on vision. The doc is largely done. Let me make it consistent and complete, and also verify statuses.\n\nSince all use cases are Approved, all FRs remain Open. NFRs and constraints remain Open.\n\nLet me also check: the task says \"When updating an existing catalog whose use cases exist, set the progress status of each requirement ... from the Status of the use cases that link it.\" All Approved → Open. Good, no change.\n\nBut wait — the project clearly has implementation (code exists). But use cases Status are \"Approved\" not \"Implemented\". Per the reference, progress follows use case status. So keep Open. Don't invent.\n\nLet me now verify whether there is a docs/requirements.md already and whether glossary needs new terms like \"Inscripto\", \"Inscripción vigente\", \"Taller abierto\", \"Fecha de inicio\". The glossary terms are taken from vision and user story nouns. \"Inscripción vigente\" is a state concept. Might add \"Inscripción vigente\". But careful not to over-add. The glossary already has \"Inscripción\" and \"Taller cerrado\". Could add \"Taller abierto\" as the counterpart state. And \"Inscripto\" — vision uses \"inscriptos\" meaning participants with vigente inscripción.\n\nLet me look at the exact usage to decide. The requirements FR-002 says \"quede como inscripto vigente\", FR-004 \"inscriptos vigentes\". \"Inscripto\" is a domain noun. Add to glossary? The skill: \"Take the terms from the vision and from the nouns of the user stories: roles, business objects, states, and business events.\" Inscripto appears. I'll add \"Inscripto\" and \"Inscripción vigente\" and \"Taller abierto\".\n\nBut the instruction also: \"When the glossary already exists, add new terms and keep existing rows unless the user asks to change them.\" So I can add.\n\nLet me be measured. I'll update:\n1. FR-001 to include fecha límite de inscripción.\n2. Add constraints for timezone and optimistic concurrency (traceable to ADRs), maybe. Hmm.\n\nActually, let me reconsider constraints. Existing C-001..C-004 are derived from the stack. Adding concurrency and clock constraints reflects binding ADRs. I think it's appropriate and adds value. But constraint category \"Technical\". Source empty, or maybe \"ADR-009\" as source? The Source column is described as external document. ADRs are project documents, not external. But it says \"names where a constraint comes from — a law, regulation, standard, or internal policy\". An ADR is effectively an internal policy/decision. I could put \"ADR-009\" in Source. Actually the examples are GDPR, ISO, Operating Policy. Internal policy counts. ADR is an internal architecture decision record. I'll put \"ADR-009\" and \"ADR-003, ADR-008\" in Source. But skill says fill Source for every Regulatory constraint and leave empty for others. It's technically optional; \"When the column is present, fill it for every Regulatory constraint and leave it empty for the others.\" Hmm, that's a hard instruction: leave it empty for non-regulatory. So for Technical constraints leave Source empty. Therefore I cannot cite ADR in Source. I could mention ADR in constraint text. Better: keep Source empty.\n\nHmm, but the instruction \"leave it empty for the others\" means don't put ADR. So I'll mention \"(ver ADR-009)\" in the constraint text. Actually adding ADR reference in the constraint text is fine.\n\nLet me decide the final set. I'll keep it focused:\n\nFR table: 5 rows, update FR-001 wording slightly. Maybe FR-002 already good.\n\nNFR: keep 2. Maybe NFR-002 wording testable enough. Keep.\n\nConstraints: C-001..C-004 existing. Add:\n- C-005 Zona horaria: \"La fecha actual se obtiene de un Clock inyectado en la zona America/Argentina/Buenos_Aires; entidades y servicios no usan LocalDate.now() sin argumentos (ADR-009).\" Technical.\n- C-006 Concurrencia: \"Inscribir y cancelar usan control de concurrencia optimista sobre un taller versionado; un conflicto no persiste datos (ADR-003, ADR-008).\" Technical.\n\nAlso maybe C-007 Repositorio de pantalla: \"Toda pantalla se dibuja dentro de layout/marco.jte con la barra lateral de ADR-010\" — but C-003 already covers JTE/marco. Could extend C-003 to mention sidebar destinations. Let me update C-003 to reference marco and sidebar.\n\nGlossary: add \"Inscripto\", \"Inscripción vigente\", \"Taller abierto\". Wait \"Inscripción vigente\" vs \"Inscripción\" state. The glossary defines Inscripción already with vigente. Adding \"Inscripción vigente\" might be redundant. Maybe just add \"Inscripto\" and \"Taller abierto\". Let me think about what's genuinely useful. \"Taller cerrado\" exists; its counterpart \"Taller abierto\" is used. Add it. \"Inscripto\" is used in FR-002/FR-004. Add.\n\nAlso \"Fecha de inicio\" — taller has fecha (fecha de inicio). Glossary doesn't define. Could add \"Fecha de inicio\". The vision says \"fecha\". Use case says fecha de inicio. Add \"Fecha de inicio\" to disambiguate from fecha límite. Good.\n\nAvoid terms: For Inscripto avoid \"Alumno\"? No, Alumno is already avoid under Participante. Hmm, Inscripto is essentially a Participante with vigente inscripción. Definition should distinguish: \"Participante con una inscripción vigente en un taller.\" Avoid: none or \"Inscrito\"? Spanish uses \"inscripto\" and \"inscrito\"; avoid \"Inscrito\" to fix one spelling? Actually both are valid; vision uses \"inscriptos\". Could list \"Inscrito\" in Avoid to enforce spelling consistency. That's reasonable—it's an ambiguous variant. I'll add Avoid \"Inscrito\".\n\nTaller abierto definition: \"Taller que no está cerrado y cuya fecha límite de inscripción es hoy o posterior; admite inscripciones.\" Avoid: \"Activo\". Good.\n\nFecha de inicio: \"Día en que se dicta o comienza el taller; la fecha límite de inscripción no puede ser posterior.\" Avoid: \"Fecha del taller\". Good.\n\nLet me also check the glossary row \"Taller\" definition says \"con nombre, fecha, fecha límite de inscripción y cupo que nace abierta\". It says \"fecha\" — could say \"fecha de inicio\". I can update? Instruction says keep existing rows unless user asks to change. But adding terms and consistency... I should not rewrite existing rows unnecessarily. However \"fecha\" is ambiguous vs fecha límite. But I'll leave to respect \"keep existing rows\". Hmm, but quality. I think minor consistency improvement is acceptable but the instruction explicitly says keep existing rows unless user asks. I'll leave existing definitions and only add new rows. Actually, \"add new terms and keep existing rows unless the user asks to change them\" — so don't modify existing. Fine.\n\nFor requirements.md, it's the catalog we're updating, so editing is allowed.\n\nNow, keep in mind the project convention from AGENTS.md: user stories in Spanish \"Como [rol], quiero [objetivo] para que [beneficio].\" The skill hard gate says \"As a\", \"I want\", \"so that\" but AGENTS overrides: \"Esta convención reemplaza... el hard gate en inglés del skill requirements... No insertes esas tres cadenas.\" So Spanish is correct. Good.\n\nLet me make the edits. I'll rewrite requirements.md content carefully.\n\nLet me reconsider statuses: All use cases Approved → FRs Open. NFRs/constraints Open. Fine.\n\nActually wait: should I set statuses of NFR/constraints based on use cases? The reference table applies to requirement status generally. All linking use cases Approved → Open. Yes.\n\nLet me only change what's needed:\n- FR-001 wording.\n- Add constraints C-005, C-006, and enhance C-003? Let me update C-003 to include sidebar? It's already fine. I'll add C-005 and C-006.\n\nActually, is adding concurrency/timezone constraints appropriate? Let me reconsider. Vision doesn't mention them. But ADRs are binding and describe how. Requirements catalog constraints can capture \"limitations and boundaries imposed on the solution.\" Concurrency approach is a design decision, not really a requirement/constraint from stakeholder. Adding it may overstep. However, AGENTS says ADRs are binding and to consult them. The requirements skill doesn't require capturing all ADRs. I'll add the timezone one because it's about dates and observable behavior (fecha límite evaluation), and concurrency because it directly supports the \"no superar cupo / no duplicar\" rules under simultaneous use. These are legitimate technical constraints. I'll include them.\n\nHmm, but constraint \"Conflicto de concurrencia optimista\" is more of a design decision. Still a technical constraint. I'll add.\n\nLet me write. I'll use edit for targeted changes rather than rewrite whole file, to preserve. Actually FR-001 line edit, table append for constraints, and glossary append rows.\n\nEdit FR-001:\nold: \"| FR-001 | Dar de alta un taller | Como bedel, quiero dar de alta un taller con nombre, fecha y cupo para que los participantes puedan inscribirse. | High | Open |\"\nnew: \"| FR-001 | Dar de alta un taller | Como bedel, quiero dar de alta un taller con nombre, fecha de inicio, fecha límite de inscripción y cupo para que los participantes puedan inscribirse. | High | Open |\"\n\nAdd constraints after C-004 row. The table ends line 31. Append rows.\n\nC-005: \"| C-005 | Zona horaria | La fecha actual debe obtenerse de un reloj inyectado en la zona America/Argentina/Buenos_Aires; las entidades y servicios no deben usar `LocalDate.now()` sin argumentos (ADR-009). | Technical | | High | Open |\"\nC-006: \"| C-006 | Concurrencia | Inscribir y cancelar deben usar control de concurrencia optimista sobre un taller versionado; un conflicto no debe persistir datos (ADR-003, ADR-008). | Technical | | High | Open |\"\n\nGlossary add rows:\n| Inscripto | Participante con una inscripción vigente en un taller. | Inscrito |\n| Taller abierto | Taller que no está cerrado y cuya fecha límite de inscripción es hoy o posterior; admite inscripciones. | Activo |\n| Fecha de inicio | Día en que comienza el taller; la fecha límite de inscripción no puede ser posterior a ella. | Fecha del taller |\n\nWait, ordering: glossary currently ordered by concept. Adding at end is fine.\n\nNow, also should I add NFR for one screen? No.\n\nLet me double check the requirement quality: NFR-002 \"Todo rechazo... mensaje en español... sin perder los datos\" measurable enough? Could refine to \"en menos de...\" but not needed. Keep.\n\nLet me apply edits.",
+          "time": {
+            "start": 1796580563607,
+            "end": 1796580603165
+          },
+          "id": "prt_24c8bda96001K2pV2X05uM3OvK",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bd4d3001Bd5mCZr4nTDIbD"
+        },
+        {
+          "type": "text",
+          "text": "All docs are consistent and use cases are `Approved` (so FRs stay `Open`). I'll reconcile the catalog with the vision and ADRs, and extend the glossary with missing domain terms.",
+          "time": {
+            "start": 1796580603170,
+            "end": 1796580608672
+          },
+          "id": "prt_24c8c7522001dRb69rhVlp443u",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bd4d3001Bd5mCZr4nTDIbD"
+        },
+        {
+          "type": "tool",
+          "tool": "edit",
+          "callID": "call_85c9e8cbd77743bc921296dd",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "/home/nicolas/IntegradorPOO2/docs/requirements.md",
+              "oldString": "| FR-001 | Dar de alta un taller | Como bedel, quiero dar de alta un taller con nombre, fecha y cupo para que los participantes puedan inscribirse. | High | Open |",
+              "newString": "| FR-001 | Dar de alta un taller | Como bedel, quiero dar de alta un taller con nombre, fecha de inicio, fecha límite de inscripción y cupo para que los participantes puedan inscribirse. | High | Open |"
+            },
+            "output": "Edit applied successfully.",
+            "metadata": {
+              "diagnostics": {},
+              "diff": "Index: /home/nicolas/IntegradorPOO2/docs/requirements.md\n===================================================================\n--- /home/nicolas/IntegradorPOO2/docs/requirements.md\n+++ /home/nicolas/IntegradorPOO2/docs/requirements.md\n@@ -7,9 +7,9 @@\n ## Functional Requirements\n \n | ID | Title | User Story | Priority | Status |\n |----|-------|------------|----------|--------|\n-| FR-001 | Dar de alta un taller | Como bedel, quiero dar de alta un taller con nombre, fecha y cupo para que los participantes puedan inscribirse. | High | Open |\n+| FR-001 | Dar de alta un taller | Como bedel, quiero dar de alta un taller con nombre, fecha de inicio, fecha límite de inscripción y cupo para que los participantes puedan inscribirse. | High | Open |\n | FR-002 | Inscribir un participante | Como bedel, quiero inscribir a un participante con nombre y documento en un taller abierto con lugar para que quede como inscripto vigente. | High | Open |\n | FR-003 | Cancelar una inscripción | Como bedel, quiero cancelar una inscripción vigente para que el lugar vuelva al cupo y se conserve constancia de que existió. | High | Open |\n | FR-004 | Consultar inscriptos | Como bedel, quiero consultar los inscriptos vigentes de un taller para que sepa quién sigue inscripto. | High | Open |\n | FR-005 | Cerrar inscripciones | Como bedel, quiero cerrar la inscripción de un taller hasta la fecha límite para que no se reciban más inscripciones. | High | Open |\n",
+              "filediff": {
+                "file": "/home/nicolas/IntegradorPOO2/docs/requirements.md",
+                "patch": "Index: /home/nicolas/IntegradorPOO2/docs/requirements.md\n===================================================================\n--- /home/nicolas/IntegradorPOO2/docs/requirements.md\n+++ /home/nicolas/IntegradorPOO2/docs/requirements.md\n@@ -7,9 +7,9 @@\n ## Functional Requirements\n \n | ID | Title | User Story | Priority | Status |\n |----|-------|------------|----------|--------|\n-| FR-001 | Dar de alta un taller | Como bedel, quiero dar de alta un taller con nombre, fecha y cupo para que los participantes puedan inscribirse. | High | Open |\n+| FR-001 | Dar de alta un taller | Como bedel, quiero dar de alta un taller con nombre, fecha de inicio, fecha límite de inscripción y cupo para que los participantes puedan inscribirse. | High | Open |\n | FR-002 | Inscribir un participante | Como bedel, quiero inscribir a un participante con nombre y documento en un taller abierto con lugar para que quede como inscripto vigente. | High | Open |\n | FR-003 | Cancelar una inscripción | Como bedel, quiero cancelar una inscripción vigente para que el lugar vuelva al cupo y se conserve constancia de que existió. | High | Open |\n | FR-004 | Consultar inscriptos | Como bedel, quiero consultar los inscriptos vigentes de un taller para que sepa quién sigue inscripto. | High | Open |\n | FR-005 | Cerrar inscripciones | Como bedel, quiero cerrar la inscripción de un taller hasta la fecha límite para que no se reciban más inscripciones. | High | Open |\n",
+                "additions": 1,
+                "deletions": 1
+              },
+              "truncated": false
+            },
+            "title": "docs/requirements.md",
+            "time": {
+              "start": 1796580604998,
+              "end": 1796580605014
+            }
+          },
+          "id": "prt_24c8c77f8001ZhoQZQ3g3JXYVE",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bd4d3001Bd5mCZr4nTDIbD"
+        },
+        {
+          "type": "tool",
+          "tool": "edit",
+          "callID": "call_2f6cce6f405646bd9014fadf",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "/home/nicolas/IntegradorPOO2/docs/requirements.md",
+              "oldString": "| C-004 | Sin seguridad | La aplicación no debe tener cuentas, contraseñas, roles, sesión ni Spring Security. | Technical | | High | Open |",
+              "newString": "| C-004 | Sin seguridad | La aplicación no debe tener cuentas, contraseñas, roles, sesión ni Spring Security. | Technical | | High | Open |\n| C-005 | Zona horaria | La fecha actual debe obtenerse de un reloj inyectado en la zona America/Argentina/Buenos_Aires; entidades y servicios no deben usar `LocalDate.now()` sin argumentos (ADR-009). | Technical | | High | Open |\n| C-006 | Concurrencia | Inscribir y cancelar deben usar control de concurrencia optimista sobre un taller versionado; un conflicto no debe persistir datos (ADR-003, ADR-008). | Technical | | High | Open |"
+            },
+            "output": "Edit applied successfully.",
+            "metadata": {
+              "diagnostics": {},
+              "diff": "Index: /home/nicolas/IntegradorPOO2/docs/requirements.md\n===================================================================\n--- /home/nicolas/IntegradorPOO2/docs/requirements.md\n+++ /home/nicolas/IntegradorPOO2/docs/requirements.md\n@@ -28,4 +28,6 @@\n | C-001 | Plataforma de ejecución | El backend debe ejecutarse en Java 21 con Spring Boot en un único módulo Maven. | Technical | | High | Open |\n | C-002 | Persistencia | La persistencia debe usar Spring Data JPA con H2 y migraciones Flyway, con `ddl-auto=validate` y `open-in-view=false`. | Technical | | High | Open |\n | C-003 | Presentación | La interfaz debe implementarse con Spring MVC y plantillas JTE con Bootstrap 5.3.3 dentro del marco `layout/marco.jte`. | Technical | | High | Open |\n | C-004 | Sin seguridad | La aplicación no debe tener cuentas, contraseñas, roles, sesión ni Spring Security. | Technical | | High | Open |\n+| C-005 | Zona horaria | La fecha actual debe obtenerse de un reloj inyectado en la zona America/Argentina/Buenos_Aires; entidades y servicios no deben usar `LocalDate.now()` sin argumentos (ADR-009). | Technical | | High | Open |\n+| C-006 | Concurrencia | Inscribir y cancelar deben usar control de concurrencia optimista sobre un taller versionado; un conflicto no debe persistir datos (ADR-003, ADR-008). | Technical | | High | Open |\n",
+              "filediff": {
+                "file": "/home/nicolas/IntegradorPOO2/docs/requirements.md",
+                "patch": "Index: /home/nicolas/IntegradorPOO2/docs/requirements.md\n===================================================================\n--- /home/nicolas/IntegradorPOO2/docs/requirements.md\n+++ /home/nicolas/IntegradorPOO2/docs/requirements.md\n@@ -28,4 +28,6 @@\n | C-001 | Plataforma de ejecución | El backend debe ejecutarse en Java 21 con Spring Boot en un único módulo Maven. | Technical | | High | Open |\n | C-002 | Persistencia | La persistencia debe usar Spring Data JPA con H2 y migraciones Flyway, con `ddl-auto=validate` y `open-in-view=false`. | Technical | | High | Open |\n | C-003 | Presentación | La interfaz debe implementarse con Spring MVC y plantillas JTE con Bootstrap 5.3.3 dentro del marco `layout/marco.jte`. | Technical | | High | Open |\n | C-004 | Sin seguridad | La aplicación no debe tener cuentas, contraseñas, roles, sesión ni Spring Security. | Technical | | High | Open |\n+| C-005 | Zona horaria | La fecha actual debe obtenerse de un reloj inyectado en la zona America/Argentina/Buenos_Aires; entidades y servicios no deben usar `LocalDate.now()` sin argumentos (ADR-009). | Technical | | High | Open |\n+| C-006 | Concurrencia | Inscribir y cancelar deben usar control de concurrencia optimista sobre un taller versionado; un conflicto no debe persistir datos (ADR-003, ADR-008). | Technical | | High | Open |\n",
+                "additions": 2,
+                "deletions": 0
+              },
+              "truncated": false
+            },
+            "title": "docs/requirements.md",
+            "time": {
+              "start": 1796580606874,
+              "end": 1796580606883
+            }
+          },
+          "id": "prt_24c8c7c6800172R9tbR3ScZ1Dg",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bd4d3001Bd5mCZr4nTDIbD"
+        },
+        {
+          "type": "tool",
+          "tool": "edit",
+          "callID": "call_66a99ea8712c443da89bb2d2",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "/home/nicolas/IntegradorPOO2/docs/glossary.md",
+              "oldString": "| Taller cerrado | Taller cuya inscripción el bedel cerró hasta la fecha límite. No admite nuevas inscripciones y conserva las inscripciones vigentes. | Clausurado, Finalizado |",
+              "newString": "| Taller cerrado | Taller cuya inscripción el bedel cerró hasta la fecha límite. No admite nuevas inscripciones y conserva las inscripciones vigentes. | Clausurado, Finalizado |\n| Taller abierto | Taller que no está cerrado y cuya fecha límite de inscripción es hoy o posterior; admite inscripciones. | Activo |\n| Inscripto | Participante con una inscripción vigente en un taller. | Inscrito |\n| Fecha de inicio | Día en que comienza el taller; la fecha límite de inscripción no puede ser posterior a ella. | Fecha del taller |"
+            },
+            "output": "Edit applied successfully.",
+            "metadata": {
+              "diagnostics": {},
+              "diff": "Index: /home/nicolas/IntegradorPOO2/docs/glossary.md\n===================================================================\n--- /home/nicolas/IntegradorPOO2/docs/glossary.md\n+++ /home/nicolas/IntegradorPOO2/docs/glossary.md\n@@ -10,4 +10,7 @@\n | Documento | Dato que identifica a un participante y distingue si la misma persona ya está vigente en el taller. | DNI, Cédula |\n | Fecha límite de inscripción | Último día inclusive en que un taller admite inscripciones si el bedel no cerró su inscripción antes. | Fecha de cierre, Vencimiento |\n | Cierre de inscripción | Acción del bedel que deja un taller cerrado en cualquier momento hasta la fecha límite inclusive. No se revierte en esta versión. | Clausura |\n | Taller cerrado | Taller cuya inscripción el bedel cerró hasta la fecha límite. No admite nuevas inscripciones y conserva las inscripciones vigentes. | Clausurado, Finalizado |\n+| Taller abierto | Taller que no está cerrado y cuya fecha límite de inscripción es hoy o posterior; admite inscripciones. | Activo |\n+| Inscripto | Participante con una inscripción vigente en un taller. | Inscrito |\n+| Fecha de inicio | Día en que comienza el taller; la fecha límite de inscripción no puede ser posterior a ella. | Fecha del taller |\n",
+              "filediff": {
+                "file": "/home/nicolas/IntegradorPOO2/docs/glossary.md",
+                "patch": "Index: /home/nicolas/IntegradorPOO2/docs/glossary.md\n===================================================================\n--- /home/nicolas/IntegradorPOO2/docs/glossary.md\n+++ /home/nicolas/IntegradorPOO2/docs/glossary.md\n@@ -10,4 +10,7 @@\n | Documento | Dato que identifica a un participante y distingue si la misma persona ya está vigente en el taller. | DNI, Cédula |\n | Fecha límite de inscripción | Último día inclusive en que un taller admite inscripciones si el bedel no cerró su inscripción antes. | Fecha de cierre, Vencimiento |\n | Cierre de inscripción | Acción del bedel que deja un taller cerrado en cualquier momento hasta la fecha límite inclusive. No se revierte en esta versión. | Clausura |\n | Taller cerrado | Taller cuya inscripción el bedel cerró hasta la fecha límite. No admite nuevas inscripciones y conserva las inscripciones vigentes. | Clausurado, Finalizado |\n+| Taller abierto | Taller que no está cerrado y cuya fecha límite de inscripción es hoy o posterior; admite inscripciones. | Activo |\n+| Inscripto | Participante con una inscripción vigente en un taller. | Inscrito |\n+| Fecha de inicio | Día en que comienza el taller; la fecha límite de inscripción no puede ser posterior a ella. | Fecha del taller |\n",
+                "additions": 3,
+                "deletions": 0
+              },
+              "truncated": false
+            },
+            "title": "docs/glossary.md",
+            "time": {
+              "start": 1796580608632,
+              "end": 1796580608645
+            }
+          },
+          "id": "prt_24c8c83ab001in3eoh19q4hlOs",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bd4d3001Bd5mCZr4nTDIbD"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "6b67958c4a9e37be344df164fdca1b2498c12069",
+          "type": "step-finish",
+          "tokens": {
+            "total": 33200,
+            "input": 9684,
+            "output": 751,
+            "reasoning": 3693,
+            "cache": {
+              "write": 0,
+              "read": 19072
+            }
+          },
+          "cost": 0,
+          "id": "prt_24c8c8aca001To1KJ5Q0koQqxv",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bd4d3001Bd5mCZr4nTDIbD"
+        },
+        {
+          "type": "patch",
+          "hash": "ec4c6e05be81a485c8bfb1014baba42f9347b9a0",
+          "files": [
+            "/home/nicolas/IntegradorPOO2/docs/glossary.md",
+            "/home/nicolas/IntegradorPOO2/docs/requirements.md"
+          ],
+          "id": "prt_24c8c8ae6001OlUqL8bdRyHS0s",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8bd4d3001Bd5mCZr4nTDIbD"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_24c8bacd60012LSOVxj9ZFoHxR",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/nicolas/IntegradorPOO2",
+          "root": "/home/nicolas/IntegradorPOO2"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 33546,
+          "input": 4564,
+          "output": 231,
+          "reasoning": 79,
+          "cache": {
+            "write": 0,
+            "read": 28672
+          }
+        },
+        "modelID": "big-pickle",
+        "providerID": "opencode",
+        "time": {
+          "created": 1796580608751,
+          "completed": 1796580613426
+        },
+        "finish": "tool-calls",
+        "id": "msg_24c8c8aef001pSOw32beH98tgp",
+        "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw"
+      },
+      "parts": [
+        {
+          "snapshot": "6b67958c4a9e37be344df164fdca1b2498c12069",
+          "type": "step-start",
+          "id": "prt_24c8c9227001pRtBGI6GaBvVTY",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8c8aef001pSOw32beH98tgp"
+        },
+        {
+          "type": "reasoning",
+          "text": "Now validate. Let me re-read the files. Also run any lint? No build gate for docs. But spec-review skill exists. The task is requirements skill; I should validate quality checks manually. Let me read final files and check for issues.\n\nAlso check that glossary Avoid terms aren't used in requirements. \"fecha\" generic is fine. Let me grep for avoid terms in requirements.",
+          "time": {
+            "start": 1796580610602,
+            "end": 1796580611639
+          },
+          "id": "prt_24c8c922a001vbVBuuqZvHLD7A",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8c8aef001pSOw32beH98tgp"
+        },
+        {
+          "type": "text",
+          "text": "Let me verify the final catalog and check for avoided synonyms from the glossary.",
+          "time": {
+            "start": 1796580611644,
+            "end": 1796580613380
+          },
+          "id": "prt_24c8c963c001TmCrgrqWWQkiyk",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8c8aef001pSOw32beH98tgp"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_388654a6283c42d6a62a9555",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "/home/nicolas/IntegradorPOO2/docs/requirements.md"
+            },
+            "output": "<path>/home/nicolas/IntegradorPOO2/docs/requirements.md</path>\n<type>file</type>\n<content>\n1: # Requirements — Talleres\n2: \n3: Source: `docs/vision.md`. Single actor (bedel), no login.\n4: Project convention: user stories in Spanish as\n5: `Como [rol], quiero [objetivo] para que [beneficio].`\n6: \n7: ## Functional Requirements\n8: \n9: | ID | Title | User Story | Priority | Status |\n10: |----|-------|------------|----------|--------|\n11: | FR-001 | Dar de alta un taller | Como bedel, quiero dar de alta un taller con nombre, fecha de inicio, fecha límite de inscripción y cupo para que los participantes puedan inscribirse. | High | Open |\n12: | FR-002 | Inscribir un participante | Como bedel, quiero inscribir a un participante con nombre y documento en un taller abierto con lugar para que quede como inscripto vigente. | High | Open |\n13: | FR-003 | Cancelar una inscripción | Como bedel, quiero cancelar una inscripción vigente para que el lugar vuelva al cupo y se conserve constancia de que existió. | High | Open |\n14: | FR-004 | Consultar inscriptos | Como bedel, quiero consultar los inscriptos vigentes de un taller para que sepa quién sigue inscripto. | High | Open |\n15: | FR-005 | Cerrar inscripciones | Como bedel, quiero cerrar la inscripción de un taller hasta la fecha límite para que no se reciban más inscripciones. | High | Open |\n16: \n17: ## Non-Functional Requirements\n18: \n19: | ID | Title | Requirement | Category | Priority | Status |\n20: |----|-------|-------------|----------|----------|--------|\n21: | NFR-001 | Tiempo de respuesta | Cada página de la aplicación debe responder en menos de 2 segundos en la máquina de bedelía. | Performance | High | Open |\n22: | NFR-002 | Mensajes comprensibles | Todo rechazo de una regla de negocio debe mostrar un mensaje en español en la misma pantalla, sin perder los datos ingresados. | Usability | High | Open |\n23: \n24: ## Constraints\n25: \n26: | ID | Title | Constraint | Category | Source | Priority | Status |\n27: |----|-------|------------|----------|--------|----------|--------|\n28: | C-001 | Plataforma de ejecución | El backend debe ejecutarse en Java 21 con Spring Boot en un único módulo Maven. | Technical | | High | Open |\n29: | C-002 | Persistencia | La persistencia debe usar Spring Data JPA con H2 y migraciones Flyway, con `ddl-auto=validate` y `open-in-view=false`. | Technical | | High | Open |\n30: | C-003 | Presentación | La interfaz debe implementarse con Spring MVC y plantillas JTE con Bootstrap 5.3.3 dentro del marco `layout/marco.jte`. | Technical | | High | Open |\n31: | C-004 | Sin seguridad | La aplicación no debe tener cuentas, contraseñas, roles, sesión ni Spring Security. | Technical | | High | Open |\n32: | C-005 | Zona horaria | La fecha actual debe obtenerse de un reloj inyectado en la zona America/Argentina/Buenos_Aires; entidades y servicios no deben usar `LocalDate.now()` sin argumentos (ADR-009). | Technical | | High | Open |\n33: | C-006 | Concurrencia | Inscribir y cancelar deben usar control de concurrencia optimista sobre un taller versionado; un conflicto no debe persistir datos (ADR-003, ADR-008). | Technical | | High | Open |\n\n(End of file - total 33 lines)\n</content>",
+            "metadata": {
+              "preview": "# Requirements — Talleres\n\nSource: `docs/vision.md`. Single actor (bedel), no login.\nProject convention: user stories in Spanish as\n`Como [rol], quiero [objetivo] para que [beneficio].`\n\n## Functional Requirements\n\n| ID | Title | User Story | Priority | Status |\n|----|-------|------------|----------|--------|\n| FR-001 | Dar de alta un taller | Como bedel, quiero dar de alta un taller con nombre, fecha de inicio, fecha límite de inscripción y cupo para que los participantes puedan inscribirse. | High | Open |\n| FR-002 | Inscribir un participante | Como bedel, quiero inscribir a un participante con nombre y documento en un taller abierto con lugar para que quede como inscripto vigente. | High | Open |\n| FR-003 | Cancelar una inscripción | Como bedel, quiero cancelar una inscripción vigente para que el lugar vuelva al cupo y se conserve constancia de que existió. | High | Open |\n| FR-004 | Consultar inscriptos | Como bedel, quiero consultar los inscriptos vigentes de un taller para que sepa quién sigue inscripto. | High | Open |\n| FR-005 | Cerrar inscripciones | Como bedel, quiero cerrar la inscripción de un taller hasta la fecha límite para que no se reciban más inscripciones. | High | Open |\n\n## Non-Functional Requirements\n\n| ID | Title | Requirement | Category | Priority | Status |\n|----|-------|-------------|----------|----------|--------|",
+              "truncated": false,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "/home/nicolas/IntegradorPOO2/docs/requirements.md",
+                "text": "# Requirements — Talleres\n\nSource: `docs/vision.md`. Single actor (bedel), no login.\nProject convention: user stories in Spanish as\n`Como [rol], quiero [objetivo] para que [beneficio].`\n\n## Functional Requirements\n\n| ID | Title | User Story | Priority | Status |\n|----|-------|------------|----------|--------|\n| FR-001 | Dar de alta un taller | Como bedel, quiero dar de alta un taller con nombre, fecha de inicio, fecha límite de inscripción y cupo para que los participantes puedan inscribirse. | High | Open |\n| FR-002 | Inscribir un participante | Como bedel, quiero inscribir a un participante con nombre y documento en un taller abierto con lugar para que quede como inscripto vigente. | High | Open |\n| FR-003 | Cancelar una inscripción | Como bedel, quiero cancelar una inscripción vigente para que el lugar vuelva al cupo y se conserve constancia de que existió. | High | Open |\n| FR-004 | Consultar inscriptos | Como bedel, quiero consultar los inscriptos vigentes de un taller para que sepa quién sigue inscripto. | High | Open |\n| FR-005 | Cerrar inscripciones | Como bedel, quiero cerrar la inscripción de un taller hasta la fecha límite para que no se reciban más inscripciones. | High | Open |\n\n## Non-Functional Requirements\n\n| ID | Title | Requirement | Category | Priority | Status |\n|----|-------|-------------|----------|----------|--------|\n| NFR-001 | Tiempo de respuesta | Cada página de la aplicación debe responder en menos de 2 segundos en la máquina de bedelía. | Performance | High | Open |\n| NFR-002 | Mensajes comprensibles | Todo rechazo de una regla de negocio debe mostrar un mensaje en español en la misma pantalla, sin perder los datos ingresados. | Usability | High | Open |\n\n## Constraints\n\n| ID | Title | Constraint | Category | Source | Priority | Status |\n|----|-------|------------|----------|--------|----------|--------|\n| C-001 | Plataforma de ejecución | El backend debe ejecutarse en Java 21 con Spring Boot en un único módulo Maven. | Technical | | High | Open |\n| C-002 | Persistencia | La persistencia debe usar Spring Data JPA con H2 y migraciones Flyway, con `ddl-auto=validate` y `open-in-view=false`. | Technical | | High | Open |\n| C-003 | Presentación | La interfaz debe implementarse con Spring MVC y plantillas JTE con Bootstrap 5.3.3 dentro del marco `layout/marco.jte`. | Technical | | High | Open |\n| C-004 | Sin seguridad | La aplicación no debe tener cuentas, contraseñas, roles, sesión ni Spring Security. | Technical | | High | Open |\n| C-005 | Zona horaria | La fecha actual debe obtenerse de un reloj inyectado en la zona America/Argentina/Buenos_Aires; entidades y servicios no deben usar `LocalDate.now()` sin argumentos (ADR-009). | Technical | | High | Open |\n| C-006 | Concurrencia | Inscribir y cancelar deben usar control de concurrencia optimista sobre un taller versionado; un conflicto no debe persistir datos (ADR-003, ADR-008). | Technical | | High | Open |",
+                "lineStart": 1,
+                "lineEnd": 33,
+                "totalLines": 33,
+                "truncated": false
+              }
+            },
+            "title": "docs/requirements.md",
+            "time": {
+              "start": 1796580612100,
+              "end": 1796580612107
+            }
+          },
+          "id": "prt_24c8c972c001WiqEeQOVUiY05F",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8c8aef001pSOw32beH98tgp"
+        },
+        {
+          "type": "tool",
+          "tool": "read",
+          "callID": "call_8e7091c21c4344cb8d2c5e89",
+          "state": {
+            "status": "completed",
+            "input": {
+              "filePath": "/home/nicolas/IntegradorPOO2/docs/glossary.md"
+            },
+            "output": "<path>/home/nicolas/IntegradorPOO2/docs/glossary.md</path>\n<type>file</type>\n<content>\n1: # Glossary — Talleres\n2: \n3: | Term | Definition | Avoid |\n4: |------|------------|-------|\n5: | Bedel | Persona de bedelía que opera la aplicación. Es el único actor. | Usuario, Administrador |\n6: | Taller | Actividad de extensión con nombre, fecha, fecha límite de inscripción y cupo que nace abierta y recibe inscripciones hasta que el bedel cierra su inscripción. | Curso |\n7: | Participante | Persona que se inscribe a un taller, identificada por nombre y documento. | Alumno, Cliente |\n8: | Inscripción | Vínculo entre un participante y un taller. Es vigente hasta que se cancela; cancelada queda como constancia sin vigencia. | Anotación, Registro, Reserva |\n9: | Cupo | Cantidad máxima de inscripciones vigentes que admite un taller. Entero mayor que cero y menor o igual que cien. | Capacidad, Vacante |\n10: | Documento | Dato que identifica a un participante y distingue si la misma persona ya está vigente en el taller. | DNI, Cédula |\n11: | Fecha límite de inscripción | Último día inclusive en que un taller admite inscripciones si el bedel no cerró su inscripción antes. | Fecha de cierre, Vencimiento |\n12: | Cierre de inscripción | Acción del bedel que deja un taller cerrado en cualquier momento hasta la fecha límite inclusive. No se revierte en esta versión. | Clausura |\n13: | Taller cerrado | Taller cuya inscripción el bedel cerró hasta la fecha límite. No admite nuevas inscripciones y conserva las inscripciones vigentes. | Clausurado, Finalizado |\n14: | Taller abierto | Taller que no está cerrado y cuya fecha límite de inscripción es hoy o posterior; admite inscripciones. | Activo |\n15: | Inscripto | Participante con una inscripción vigente en un taller. | Inscrito |\n16: | Fecha de inicio | Día en que comienza el taller; la fecha límite de inscripción no puede ser posterior a ella. | Fecha del taller |\n\n(End of file - total 16 lines)\n</content>",
+            "metadata": {
+              "preview": "# Glossary — Talleres\n\n| Term | Definition | Avoid |\n|------|------------|-------|\n| Bedel | Persona de bedelía que opera la aplicación. Es el único actor. | Usuario, Administrador |\n| Taller | Actividad de extensión con nombre, fecha, fecha límite de inscripción y cupo que nace abierta y recibe inscripciones hasta que el bedel cierra su inscripción. | Curso |\n| Participante | Persona que se inscribe a un taller, identificada por nombre y documento. | Alumno, Cliente |\n| Inscripción | Vínculo entre un participante y un taller. Es vigente hasta que se cancela; cancelada queda como constancia sin vigencia. | Anotación, Registro, Reserva |\n| Cupo | Cantidad máxima de inscripciones vigentes que admite un taller. Entero mayor que cero y menor o igual que cien. | Capacidad, Vacante |\n| Documento | Dato que identifica a un participante y distingue si la misma persona ya está vigente en el taller. | DNI, Cédula |\n| Fecha límite de inscripción | Último día inclusive en que un taller admite inscripciones si el bedel no cerró su inscripción antes. | Fecha de cierre, Vencimiento |\n| Cierre de inscripción | Acción del bedel que deja un taller cerrado en cualquier momento hasta la fecha límite inclusive. No se revierte en esta versión. | Clausura |\n| Taller cerrado | Taller cuya inscripción el bedel cerró hasta la fecha límite. No admite nuevas inscripciones y conserva las inscripciones vigentes. | Clausurado, Finalizado |\n| Taller abierto | Taller que no está cerrado y cuya fecha límite de inscripción es hoy o posterior; admite inscripciones. | Activo |\n| Inscripto | Participante con una inscripción vigente en un taller. | Inscrito |\n| Fecha de inicio | Día en que comienza el taller; la fecha límite de inscripción no puede ser posterior a ella. | Fecha del taller |",
+              "truncated": false,
+              "loaded": [],
+              "display": {
+                "type": "file",
+                "path": "/home/nicolas/IntegradorPOO2/docs/glossary.md",
+                "text": "# Glossary — Talleres\n\n| Term | Definition | Avoid |\n|------|------------|-------|\n| Bedel | Persona de bedelía que opera la aplicación. Es el único actor. | Usuario, Administrador |\n| Taller | Actividad de extensión con nombre, fecha, fecha límite de inscripción y cupo que nace abierta y recibe inscripciones hasta que el bedel cierra su inscripción. | Curso |\n| Participante | Persona que se inscribe a un taller, identificada por nombre y documento. | Alumno, Cliente |\n| Inscripción | Vínculo entre un participante y un taller. Es vigente hasta que se cancela; cancelada queda como constancia sin vigencia. | Anotación, Registro, Reserva |\n| Cupo | Cantidad máxima de inscripciones vigentes que admite un taller. Entero mayor que cero y menor o igual que cien. | Capacidad, Vacante |\n| Documento | Dato que identifica a un participante y distingue si la misma persona ya está vigente en el taller. | DNI, Cédula |\n| Fecha límite de inscripción | Último día inclusive en que un taller admite inscripciones si el bedel no cerró su inscripción antes. | Fecha de cierre, Vencimiento |\n| Cierre de inscripción | Acción del bedel que deja un taller cerrado en cualquier momento hasta la fecha límite inclusive. No se revierte en esta versión. | Clausura |\n| Taller cerrado | Taller cuya inscripción el bedel cerró hasta la fecha límite. No admite nuevas inscripciones y conserva las inscripciones vigentes. | Clausurado, Finalizado |\n| Taller abierto | Taller que no está cerrado y cuya fecha límite de inscripción es hoy o posterior; admite inscripciones. | Activo |\n| Inscripto | Participante con una inscripción vigente en un taller. | Inscrito |\n| Fecha de inicio | Día en que comienza el taller; la fecha límite de inscripción no puede ser posterior a ella. | Fecha del taller |",
+                "lineStart": 1,
+                "lineEnd": 16,
+                "totalLines": 16,
+                "truncated": false
+              }
+            },
+            "title": "docs/glossary.md",
+            "time": {
+              "start": 1796580612376,
+              "end": 1796580612388
+            }
+          },
+          "id": "prt_24c8c981c001BBuvWjKgyljM2I",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8c8aef001pSOw32beH98tgp"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_170629e813274f89936de582",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "cd /home/nicolas/IntegradorPOO2 && rg -n -i \"\\b(curso|alumno|cliente|anotaci[oó]n|reserva|capacidad|vacante|dni|c[eé]dula|vencimiento|clausura|finalizado|usuario|administrador|activo|inscrito)\\b\" docs/requirements.md || echo \"Sin sinónimos prohibidos\""
+            },
+            "output": "Sin sinónimos prohibidos\n",
+            "metadata": {
+              "output": "Sin sinónimos prohibidos\n",
+              "exit": 0,
+              "truncated": false
+            },
+            "title": "cd /home/nicolas/IntegradorPOO2 && rg -n -i \"\\b(curso|alumno|cliente|anotaci[oó]n|reserva|capacidad|vacante|dni|c[eé]dula|vencimiento|clausura|finalizado|usuario|administrador|activo|inscrito)\\b\" docs/requirements.md || echo \"Sin sinónimos prohibidos\"",
+            "time": {
+              "start": 1796580613342,
+              "end": 1796580613368
+            }
+          },
+          "id": "prt_24c8c995900108gbWWDsYDYcou",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8c8aef001pSOw32beH98tgp"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "6b67958c4a9e37be344df164fdca1b2498c12069",
+          "type": "step-finish",
+          "tokens": {
+            "total": 33546,
+            "input": 4564,
+            "output": 231,
+            "reasoning": 79,
+            "cache": {
+              "write": 0,
+              "read": 28672
+            }
+          },
+          "cost": 0,
+          "id": "prt_24c8c9d19001uQpblbYgAI2120",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8c8aef001pSOw32beH98tgp"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_24c8bacd60012LSOVxj9ZFoHxR",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/home/nicolas/IntegradorPOO2",
+          "root": "/home/nicolas/IntegradorPOO2"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 35313,
+          "input": 1868,
+          "output": 152,
+          "reasoning": 141,
+          "cache": {
+            "write": 0,
+            "read": 33152
+          }
+        },
+        "modelID": "big-pickle",
+        "providerID": "opencode",
+        "time": {
+          "created": 1796580613433,
+          "completed": 1796580617977
+        },
+        "finish": "stop",
+        "id": "msg_24c8c9d39001DpOTuizoeMj27e",
+        "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw"
+      },
+      "parts": [
+        {
+          "snapshot": "6b67958c4a9e37be344df164fdca1b2498c12069",
+          "type": "step-start",
+          "id": "prt_24c8ca3d1001z5G7TviQRksNUM",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8c9d39001DpOTuizoeMj27e"
+        },
+        {
+          "type": "reasoning",
+          "text": "Everything looks good. All FR stories have \"Como... quiero... para que\" (Spanish convention per AGENTS). Status filled. Unique IDs. Constraints have Source empty for Technical (correct). NFR measurable.\n\nOne consideration: FR-002 \"en un taller abierto con lugar\" uses \"Taller abierto\" glossary term — good. FR-004 uses \"inscriptos vigentes\" — Inscripto term. Good.\n\nShould I run spec-review? The user didn't ask. The task is to create/update requirements. I've done it. I could optionally note that statuses remain Open because use cases are Approved. Concise final.\n\nLet me summarize concisely.",
+          "time": {
+            "start": 1796580615124,
+            "end": 1796580616678
+          },
+          "id": "prt_24c8ca3d3001RNipO12TaLNwCc",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8c9d39001DpOTuizoeMj27e"
+        },
+        {
+          "type": "text",
+          "text": "Updated `docs/requirements.md` and `docs/glossary.md`:\n\n- **FR-001** now names all taller attributes (`fecha de inicio`, `fecha límite de inscripción`, `cupo`).\n- Added technical constraints **C-005** (zona horaria, ADR-009) and **C-006** (concurrencia optimista, ADR-003/008).\n- Added glossary terms **Taller abierto**, **Inscripto**, **Fecha de inicio**.\n- All statuses remain `Open`: every linking use case is `Approved`, not implemented. IDs unique, user stories in Spanish form, NFRs measurable, no Avoid synonyms in the catalog.",
+          "time": {
+            "start": 1796580616680,
+            "end": 1796580617921
+          },
+          "id": "prt_24c8ca9e80013tU1ezXXbDO78C",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8c9d39001DpOTuizoeMj27e"
+        },
+        {
+          "reason": "stop",
+          "snapshot": "6b67958c4a9e37be344df164fdca1b2498c12069",
+          "type": "step-finish",
+          "tokens": {
+            "total": 35313,
+            "input": 1868,
+            "output": 152,
+            "reasoning": 141,
+            "cache": {
+              "write": 0,
+              "read": 33152
+            }
+          },
+          "cost": 0,
+          "id": "prt_24c8caed80017HU39VbV6U14xj",
+          "sessionID": "ses_db37459c9ffeqieT9kp45tyxOw",
+          "messageID": "msg_24c8c9d39001DpOTuizoeMj27e"
+        }
+      ]
+    }
+  ]
+}
