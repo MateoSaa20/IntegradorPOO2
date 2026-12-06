@@ -7,7 +7,7 @@
 **Primary Actor:** Bedel  
 **Goal:** Cerrar la inscripción de un taller antes de la fecha límite para que no reciba nuevas inscripciones  
 **Trigger:** El bedel solicita cerrar la inscripción de un taller  
-**Status:** Draft  
+**Status:** Approved  
 
 **Requirements:** [FR-005, NFR-001, NFR-002, C-001, C-002, C-003, C-004](../requirements.md)
 
@@ -20,7 +20,7 @@
 1. El bedel solicita cerrar la inscripción de un taller.
 2. El sistema muestra solo los talleres con inscripción abierta a la fecha de hoy, es decir, los que no están cerrados y cuya fecha límite de inscripción es hoy o posterior.
 3. El bedel elige el taller y confirma el cierre.
-4. El sistema verifica que el taller siga con inscripción abierta y no esté cerrado, registra el cierre y muestra la confirmación.
+4. El sistema verifica que el taller siga con inscripción abierta, registra el cierre y muestra la confirmación.
 
 ## Alternative Flows
 
@@ -91,7 +91,7 @@
 
 El taller es obligatorio para cerrar su inscripción.
 
-### BR-002: Cierre solo antes de la fecha límite inclusive
+### BR-002: Cierre hasta la fecha límite inclusive
 
 Un taller puede cerrarse mientras su inscripción esté abierta, es decir, mientras no esté cerrado y la fecha actual sea anterior o igual a su fecha límite de inscripción. Si la fecha actual es posterior, el taller no se cierra.
 

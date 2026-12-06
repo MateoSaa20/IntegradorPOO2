@@ -27,7 +27,7 @@ Reglas:
 
 # El cierre de inscripciones
 
-El bedel puede cerrar la inscripción de un taller antes de que venza la fecha límite, por ejemplo cuando ya reunió los participantes que buscaba. Un taller cerrado no recibe nuevas inscripciones. Las inscripciones ya vigentes se conservan: se siguen consultando y se pueden cancelar. El cierre es una decisión del bedel y no se revierte en esta versión.
+El bedel puede cerrar la inscripción de un taller hasta la fecha límite de inscripción, por ejemplo cuando ya reunió los participantes que buscaba. Un taller cerrado no recibe nuevas inscripciones. Las inscripciones ya vigentes se conservan: se siguen consultando y se pueden cancelar. El cierre es una decisión del bedel y no se revierte en esta versión.
 
 # La cancelación
 

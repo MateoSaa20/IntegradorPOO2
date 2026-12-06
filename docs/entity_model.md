@@ -33,4 +33,4 @@ Vínculo entre un participante y un taller, vigente hasta su cancelación.
 | documento | Documento que identifica al participante | String | 9 | Not Null |
 | estado | Vigencia de la inscripción | String | 20 | Not Null, Values: VIGENTE, CANCELADA |
 
-**Constraints:** La cantidad de inscripciones en estado VIGENTE de un taller no supera su cupo. El par taller y documento es único entre inscripciones en estado VIGENTE. Solo una inscripción en estado VIGENTE puede pasar a CANCELADA. Un taller con la inscripción cerrada no admite nuevas inscripciones y conserva sus inscripciones vigentes. Un taller solo se cierra antes de su fecha límite de inscripción, inclusive.
+**Constraints:** La cantidad de inscripciones en estado VIGENTE de un taller no supera su cupo. El par taller y documento es único entre inscripciones en estado VIGENTE. Solo una inscripción en estado VIGENTE puede pasar a CANCELADA. Un taller con la inscripción cerrada no admite nuevas inscripciones y conserva sus inscripciones vigentes. Un taller solo se cierra hasta su fecha límite de inscripción, inclusive.
