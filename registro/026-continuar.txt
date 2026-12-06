@@ -1,0 +1,24 @@
+Comando: continuar ses_db6d794efffesCnQDhPv2GBTB7: Actualizá UC-001 para incluir el campo fecha límite de inscripción en el formulario y en la regla BR-001: debe cumplirse que fecha de alta < fecha límite <= fecha de inicio (y su flujo alternativo si no se cumple).
+Modelo: opencode/deepseek-v4.1-flash-free
+Inicio: 2026-12-05 23:28:39
+Fin: 2026-12-05 23:29:28  código de salida: 0
+
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/docs/use_cases/UC-001-dar-de-alta-un-taller.md -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/docs/use_cases/UC-001-dar-de-alta-un-taller.md -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/docs/use_cases/UC-001-dar-de-alta-un-taller.md -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/docs/use_cases/UC-001-dar-de-alta-un-taller.md -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/docs/use_cases/UC-001-dar-de-alta-un-taller.md -> completed
+[bash] python3 .opencode/skills/use-case-spec/scripts/validate_use_case.py --strict docs/use_cases/UC-001-dar-de-alta-un-taller.md -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/docs/use_cases/UC-001-dar-de-alta-un-taller.md -> completed
+Actualicé `docs/use_cases/UC-001-dar-de-alta-un-taller.md`:
+
+- Formulario y pasos 2–3 ahora incluyen `fecha límite de inscripción`.
+- BR-001 exige obligatoriedad y `fecha de alta < fecha límite <= fecha de inicio`.
+- Nuevo flujo alternativo **A2: Fechas incoherentes** (step 5), que informa y vuelve al step 3 sin perder datos.
+- Postcondición de éxito actualizada.
+
+Validación `--strict`: 0 errores, 0 advertencias.
+
+Nota: `docs/entity_model.md` y `docs/glossary.md` todavía no incluyen el campo; conviene agregarlo allí (y a la migración/entidad) para mantener la fuente de verdad coherente.
+
+Sesión: ses_db6d794efffesCnQDhPv2GBTB7

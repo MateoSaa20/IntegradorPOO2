@@ -18,10 +18,10 @@ _Ninguna — el bedel puede dar de alta un taller en cualquier momento._
 ## Main Success Scenario
 
 1. El bedel solicita dar de alta un taller.
-2. El sistema muestra el formulario de alta con nombre, fecha y cupo.
-3. El bedel ingresa el nombre, la fecha y el cupo del taller.
+2. El sistema muestra el formulario de alta con nombre, fecha de inicio, fecha límite de inscripción y cupo.
+3. El bedel ingresa el nombre, la fecha de inicio, la fecha límite de inscripción y el cupo del taller.
 4. El bedel confirma el alta.
-5. El sistema valida los datos, da de alta el taller en estado abierto y muestra la confirmación.
+5. El sistema valida los datos y la coherencia de las fechas, da de alta el taller en estado abierto y muestra la confirmación.
 
 ## Alternative Flows
 
@@ -33,7 +33,15 @@ _Ninguna — el bedel puede dar de alta un taller en cualquier momento._
 1. El sistema muestra un mensaje en español que indica qué dato falta o es inválido, sin perder los datos ingresados.
 2. Use case continues at step 3.
 
-### A2: El bedel abandona el alta
+### A2: Fechas incoherentes
+
+**Trigger:** No se cumple que la fecha de alta < la fecha límite de inscripción <= la fecha de inicio (step 5)  
+**Flow:**
+
+1. El sistema muestra un mensaje en español que indica que la fecha límite de inscripción debe ser posterior a la fecha de alta y no posterior a la fecha de inicio, sin perder los datos ingresados.
+2. Use case continues at step 3.
+
+### A3: El bedel abandona el alta
 
 **Trigger:** El bedel decide no dar de alta el taller (step 3)  
 **Flow:**
@@ -45,7 +53,7 @@ _Ninguna — el bedel puede dar de alta un taller en cualquier momento._
 
 ### Success Postconditions
 
-- El taller queda dado de alta en estado abierto con su nombre, fecha y cupo.
+- El taller queda dado de alta en estado abierto con su nombre, fecha de inicio, fecha límite de inscripción y cupo.
 - El taller puede recibir inscripciones.
 
 ### Failure Postconditions
@@ -55,13 +63,13 @@ _Ninguna — el bedel puede dar de alta un taller en cualquier momento._
 
 ## Business Rules
 
-### BR-001: Datos obligatorios
+### BR-001: Datos obligatorios y fechas coherentes
 
-El nombre, la fecha y el cupo son obligatorios para dar de alta un taller.
+El nombre, la fecha de inicio, la fecha límite de inscripción y el cupo son obligatorios para dar de alta un taller. Debe cumplirse que la fecha de alta < la fecha límite de inscripción <= la fecha de inicio, donde la fecha de alta es el día en que se da de alta el taller.
 
-### BR-002: Fecha del taller
+### BR-002: Formato de las fechas
 
-La fecha debe ser posterior a la fecha actual y se carga con formato dd/mm/aaaa.
+La fecha de inicio y la fecha límite de inscripción se cargan con formato dd/mm/aaaa.
 
 ### BR-003: Cupo
 
