@@ -9,7 +9,7 @@ erDiagram
 
 ### TALLER
 
-Actividad de extensión con nombre, fecha y cupo que recibe inscripciones.
+Actividad de extensión con nombre, fecha, fecha límite de inscripción y cupo que recibe inscripciones hasta que el bedel cierra su inscripción.
 
 | Attribute | Description | Data Type | Length/Precision | Validation Rules |
 |-----------|-------------|-----------|------------------|------------------|
@@ -18,6 +18,7 @@ Actividad de extensión con nombre, fecha y cupo que recibe inscripciones.
 | fecha | Fecha del taller | Date | - | Not Null |
 | fecha_limite | Fecha límite de inscripción al taller | Date | - | Not Null |
 | cupo | Cantidad máxima de inscripciones vigentes | Integer | 10 | Not Null, Min: 1, Max: 100 |
+| inscripcion_cerrada | Indica si el bedel cerró la inscripción del taller | Boolean | 1 | Not Null |
 | version | Versión para bloqueo optimista | Long | 19 | Not Null |
 
 ### INSCRIPCION
@@ -32,4 +33,4 @@ Vínculo entre un participante y un taller, vigente hasta su cancelación.
 | documento | Documento que identifica al participante | String | 9 | Not Null |
 | estado | Vigencia de la inscripción | String | 20 | Not Null, Values: VIGENTE, CANCELADA |
 
-**Constraints:** La cantidad de inscripciones en estado VIGENTE de un taller no supera su cupo. El par taller y documento es único entre inscripciones en estado VIGENTE. Solo una inscripción en estado VIGENTE puede pasar a CANCELADA.
+**Constraints:** La cantidad de inscripciones en estado VIGENTE de un taller no supera su cupo. El par taller y documento es único entre inscripciones en estado VIGENTE. Solo una inscripción en estado VIGENTE puede pasar a CANCELADA. Un taller con la inscripción cerrada no admite nuevas inscripciones y conserva sus inscripciones vigentes. Un taller solo se cierra antes de su fecha límite de inscripción, inclusive.
