@@ -97,6 +97,39 @@ class UC001DarDeAltaUnTallerTest extends TestDeCasoDeUso {
     }
 
     @Test
+    @UseCase(id = "UC-001", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-001", "BR-002"})
+    void exigeLaFechaLimiteDeInscripcion() throws Exception {
+        String fecha = fechaFutura();
+
+        alta("Yoga", fecha, "", "20")
+                .andExpect(status().isOk())
+                .andExpect(view().name("alta/formulario"))
+                .andExpect(model().attribute("formulario",
+                        FormularioAltaTaller.conError("Yoga", fecha, "", "20",
+                                "La fecha límite de inscripción se carga con formato dd/mm/aaaa.")))
+                .andExpect(content().string(
+                        containsString("La fecha límite de inscripción se carga con formato dd/mm/aaaa.")));
+
+        assertSinTalleres();
+    }
+
+    @Test
+    @UseCase(id = "UC-001", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-001", "BR-003"})
+    void exigeElCupo() throws Exception {
+        String fecha = fechaFutura();
+        String fechaLimite = fechaLimiteFutura();
+
+        alta("Yoga", fecha, fechaLimite, "")
+                .andExpect(status().isOk())
+                .andExpect(view().name("alta/formulario"))
+                .andExpect(model().attribute("formulario",
+                        FormularioAltaTaller.conError("Yoga", fecha, fechaLimite, "", CUPO_INVALIDO)))
+                .andExpect(content().string(containsString(CUPO_INVALIDO)));
+
+        assertSinTalleres();
+    }
+
+    @Test
     @UseCase(id = "UC-001", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-002"})
     void rechazaLaFechaConFormatoInvalido() throws Exception {
         String fechaLimite = fechaLimiteFutura();
@@ -170,6 +203,38 @@ class UC001DarDeAltaUnTallerTest extends TestDeCasoDeUso {
                 .andExpect(view().name("alta/formulario"))
                 .andExpect(model().attribute("formulario",
                         FormularioAltaTaller.conError("Yoga", fecha, fechaLimite, "101", CUPO_INVALIDO)))
+                .andExpect(content().string(containsString(CUPO_INVALIDO)));
+
+        assertSinTalleres();
+    }
+
+    @Test
+    @UseCase(id = "UC-001", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-003"})
+    void rechazaElCupoCero() throws Exception {
+        String fecha = fechaFutura();
+        String fechaLimite = fechaLimiteFutura();
+
+        alta("Yoga", fecha, fechaLimite, "0")
+                .andExpect(status().isOk())
+                .andExpect(view().name("alta/formulario"))
+                .andExpect(model().attribute("formulario",
+                        FormularioAltaTaller.conError("Yoga", fecha, fechaLimite, "0", CUPO_INVALIDO)))
+                .andExpect(content().string(containsString(CUPO_INVALIDO)));
+
+        assertSinTalleres();
+    }
+
+    @Test
+    @UseCase(id = "UC-001", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-003"})
+    void rechazaElCupoNegativo() throws Exception {
+        String fecha = fechaFutura();
+        String fechaLimite = fechaLimiteFutura();
+
+        alta("Yoga", fecha, fechaLimite, "-5")
+                .andExpect(status().isOk())
+                .andExpect(view().name("alta/formulario"))
+                .andExpect(model().attribute("formulario",
+                        FormularioAltaTaller.conError("Yoga", fecha, fechaLimite, "-5", CUPO_INVALIDO)))
                 .andExpect(content().string(containsString(CUPO_INVALIDO)));
 
         assertSinTalleres();

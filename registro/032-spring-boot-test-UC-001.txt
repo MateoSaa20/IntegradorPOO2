@@ -1,0 +1,42 @@
+Comando: /spring-boot-test UC-001
+Modelo: opencode/deepseek-v4.1-flash-free
+Inicio: 2026-12-06 00:17:37
+Fin: 2026-12-06 00:19:50  código de salida: 0
+
+[bash] ls /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2 && echo "---" && ls /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/docs && echo "---" && ls /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/docs/use_cases -> completed
+[glob] docs/use_cases/UC-001* -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/docs/use_cases/UC-001-dar-de-alta-un-taller.md -> completed
+[bash] find /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/aiup-jte-jpa -type f | head -200 -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/UseCase.java -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC001DarDeAltaUnTallerTest.java -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/controlador/TallerController.java -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/servicio/TallerService.java -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/test/java/edu/unam/talleres/soporte/TestDeCasoDeUso.java -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/modelo/Taller.java -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/dto/FormularioAltaTaller.java -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC001DarDeAltaUnTallerIT.java -> completed
+[bash] cd /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2 && cat src/main/resources/application.properties && echo "---POM test deps---" && grep -n -i -E "surefire|failsafe|h2|playwright|jte|spring-boot-starter-test" pom.xml -> completed
+[bash] cd /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2 && ./mvnw -q -Dtest=UC001DarDeAltaUnTallerTest test 2>&1 | tail -60 -> completed
+[bash] cd /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2 && cat target/surefire-reports/edu.unam.talleres.controlador.UC001DarDeAltaUnTallerTest.txt 2>/dev/null | head -20; echo "EXIT_MARKER"; ls -la target/surefire-reports/ 2>/dev/null | head -> completed
+[bash] cd /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2 && grep -rn "Clock" src/main/java src/test/java | head -40 && echo "---" && ls src/test/resources 2>/dev/null && echo "---config---" && grep -rn "Clock\|@TestConfiguration\|@Bean" src/main/java/edu/unam/talleres/TalleresApplication.java -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/test/java/edu/unam/talleres/ArquitecturaTest.java -> completed
+[bash] cd /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2 && ls docs/adr && echo "---" && grep -rln "prueba\|test\|Clock" docs/adr | head -> completed
+[bash] cd /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2 && sed -n '1,200p' docs/adr/*009* 2>/dev/null; grep -rln "ADR-009" docs/adr -> completed
+[bash] cd /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2 && grep -rn "Clock\|LocalDate.now\|@TestConfiguration\|@MockitoBean\|@MockBean" src/test/java/edu/unam/talleres/controlador src/test/java/edu/unam/talleres/servicio | head -40 -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC001DarDeAltaUnTallerTest.java -> completed
+The existing suite passes (9 tests) and already covers the main flow, A1, A2 and A3. I found coverage gaps for BR-001 (missing `fechaLimite`/`cupo`) and BR-003 (cupo `0`/negative). I'll add those cases to fully cover the rules.
+
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC001DarDeAltaUnTallerTest.java -> completed
+[bash] cd /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2 && ./mvnw -q -Dtest=UC001DarDeAltaUnTallerTest test 2>&1 | tail -25; echo "=== REPORT ==="; cat target/surefire-reports/edu.unam.talleres.controlador.UC001DarDeAltaUnTallerTest.txt -> completed
+Listo. `UC-001` está en **Approved**, así que procedí. La clase existente `UC001DarDeAltaUnTallerTest` ya cubría el flujo principal y A1/A2/A3; agregué 4 casos para cerrar brechas de reglas y ahora quedan **13 tests en verde**:
+
+- Flujo principal (persiste el taller abierto, BR-001..BR-004).
+- A1: nombre, fecha, fecha límite y cupo faltantes; formato de fecha inválido; cupo no numérico, `0`, negativo y `>100` (sin persistir y conservando datos).
+- A2: fecha de inicio de hoy y fecha límite posterior a la fecha de inicio.
+- A3: abandonar el alta no crea taller.
+
+Verificado con `./mvnw -Dtest=UC001DarDeAltaUnTallerTest test` (13/13 OK). No modifiqué `**Status:**`.
+
+Siguiente: /coverage-check UC-001
+
+Sesión: ses_db6a48ac3fferff7PyKUrDSz2p
