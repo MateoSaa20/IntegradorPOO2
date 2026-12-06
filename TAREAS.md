@@ -146,22 +146,22 @@ Hoy: `alta`, `inscribir`, `cancelar`, `consultar`, `inicio`. Ciclo: `alta.Taller
 
 | # | Tarea | Skill AIUP | Commit | Hecha por | Fecha |
 |---|-------|-----------|--------|-----------|-------|
-| 5.1 | `docs/vision.md`: sección "El cierre de inscripciones" y el bedel con la acción nueva | — | 📝 `docs: visión — cerrar inscripciones` | | |
-| 5.2 | Requisito FR-005 y glosario (taller cerrado) | `/requirements` | 🤖 `/requirements` | | |
-| 5.3 | Agregar UC-005 al diagrama (`use_cases.puml`); de ahí sale el nombre del archivo | `/use-case-diagram` | 🤖 `/use-case-diagram` | | |
-| 5.4 | Nuevo UC-005: solo antes de la fecha límite, no se cierra dos veces | `/use-case-spec` | 🤖 `/use-case-spec UC-005` | | |
-| 5.5 | UC-002: un taller cerrado no se ofrece ni recibe inscripciones | `/use-case-spec` | 🤖 `/use-case-spec UC-002` | | |
-| 5.6 | Agregar el cierre a TALLER (ej. `inscripcion_cerrada`) | `/entity-model` | 🤖 `/entity-model` | | |
-| 5.7 | Revisar | `/spec-review` | — (solo informa) | | |
-| 5.8 | Corregir y dejar UC-005/UC-002 en `Approved` | — | 📝 `docs: UC-005 y UC-002 aprobados` | | |
-| 5.9 | `ADR-010` (reemplaza ADR-004): tabla de la barra lateral con "Cerrar inscripciones" (ruta y `activo` nuevos); marcar ADR-004 como reemplazada | — | 📝 `docs: ADR-010 barra lateral` | | |
-| 5.10 | Implementar UC-005 (migración `V004` nueva, valor por defecto "abierto") | `/implement` | 🤖 `/implement UC-005` | | |
-| 5.11 | Implementar UC-002 modificado | `/implement` | 🤖 `/implement UC-002` | | |
-| 5.12 | Unitarias de "inscripción abierta" (cerrado/abierto × antes/después del límite) | — (a mano) | 🔧 `test: unitarias cierre de inscripción` | | |
-| 5.13 | MockMvc UC-005 y UC-002 | `/spring-boot-test` | 🤖 `/spring-boot-test UC-005`, `UC-002` | | |
-| 5.14 | Playwright UC-005 y UC-002 | `/playwright-test` | 🤖 `/playwright-test UC-005`, `UC-002` | | |
-| 5.15 | Si se aplica un patrón de diseño, justificarlo (README o ADR) | — | 📝 (si corresponde) | | |
-| 5.16 | `./mvnw verify` + merge | — | 🔀 | | |
+| 5.1 | `docs/vision.md`: sección "El cierre de inscripciones" y el bedel con la acción nueva | — | 📝 `docs: visión — cerrar inscripciones` | OpenCode | 2026-12-06 |
+| 5.2 | Requisito FR-005 y glosario (taller cerrado) | `/requirements` | 🤖 `/requirements` | OpenCode | 2026-12-06 |
+| 5.3 | Agregar UC-005 al diagrama (`use_cases.puml`); de ahí sale el nombre del archivo | `/use-case-diagram` | 🤖 `/use-case-diagram` | OpenCode | 2026-12-06 |
+| 5.4 | Nuevo UC-005: solo antes de la fecha límite, no se cierra dos veces | `/use-case-spec` | 🤖 `/use-case-spec UC-005` | OpenCode | 2026-12-06 |
+| 5.5 | UC-002: un taller cerrado no se ofrece ni recibe inscripciones | `/use-case-spec` | 🤖 `/use-case-spec UC-002` | OpenCode | 2026-12-06 |
+| 5.6 | Agregar el cierre a TALLER (ej. `inscripcion_cerrada`) | `/entity-model` | 🤖 `/entity-model` | OpenCode | 2026-12-06 |
+| 5.7 | Revisar | `/spec-review` | — (solo informa) | OpenCode | 2026-12-06 |
+| 5.8 | Corregir y dejar UC-005/UC-002 en `Approved` | — | 📝 `docs: UC-005 y UC-002 aprobados` | OpenCode | 2026-12-06 |
+| 5.9 | `ADR-010` (reemplaza ADR-004): tabla de la barra lateral con "Cerrar inscripciones" (ruta y `activo` nuevos); marcar ADR-004 como reemplazada | — | 📝 `docs: ADR-010 barra lateral` | OpenCode | 2026-12-06 |
+| 5.10 | Implementar UC-005 (migración `V004` nueva, valor por defecto "abierto") | `/implement` | 🤖 `/implement UC-005` | OpenCode | 2026-12-06 |
+| 5.11 | Implementar UC-002 modificado | `/implement` | 🤖 `/implement UC-002` | OpenCode | 2026-12-06 |
+| 5.12 | Unitarias de "inscripción abierta" (cerrado/abierto × antes/después del límite) | — (a mano) | 🔧 `test: unitarias cierre de inscripción` | OpenCode | 2026-12-06 |
+| 5.13 | MockMvc UC-005 y UC-002 | `/spring-boot-test` | 🤖 `/spring-boot-test UC-005`, `UC-002` | OpenCode | 2026-12-06 |
+| 5.14 | Playwright UC-005 y UC-002 | `/playwright-test` | 🤖 `/playwright-test UC-005`, `UC-002` | OpenCode | 2026-12-06 |
+| 5.15 | Si se aplica un patrón de diseño, justificarlo (README o ADR) | — | 📝 (si corresponde) | OpenCode | 2026-12-06 |
+| 5.16 | `./mvnw verify` + merge | — | 🔀 | OpenCode | 2026-12-06 |
 
 ### Fase 6 — Cierre y entrega
 
