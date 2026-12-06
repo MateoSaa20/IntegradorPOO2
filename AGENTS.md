@@ -45,3 +45,4 @@ Esta convención reemplaza, en este proyecto, el hard gate en inglés del skill 
 - Entidades JPA alineadas con Flyway (`snake_case`, secuencias, `allocationSize=1`); `ddl-auto=validate`; sin Lombok; reglas marcadas `// UC-XXX BR-YYY` en entidad o servicio, nunca en controlador ni plantilla.
 - Migraciones en `src/main/resources/db/migration` (`VNNN__descripcion_snake.sql`), una tabla por archivo; nunca editar una migración aplicada.
 - Esquema verificado contra H2 2.x: defaults de secuencia con `NEXT VALUE FOR`.
+-Usar Clock inyectado (America/Argentina/Buenos_Aires), sin LocalDate.now() en entidades o servicios (ver ADR-009).
