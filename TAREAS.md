@@ -127,19 +127,19 @@ Hoy: `alta`, `inscribir`, `cancelar`, `consultar`, `inicio`. Ciclo: `alta.Taller
 
 | # | Tarea | Skill AIUP | Commit | Hecha por | Fecha |
 |---|-------|-----------|--------|-----------|-------|
-| 4.1 | UC-001: fecha de alta < fecha límite ≤ fecha de inicio (BR-001 y formulario) | `/use-case-spec` | 🤖 `/use-case-spec UC-001` | | |
-| 4.2 | UC-002: inscribir hasta la fecha límite inclusive; paso 2 muestra solo talleres con inscripción abierta | `/use-case-spec` | 🤖 `/use-case-spec UC-002` | | |
-| 4.3 | Agregar `fecha_limite` a TALLER | `/entity-model` | 🤖 `/entity-model` | | |
-| 4.4 | Revisar UC-001, UC-002 y el modelo | `/spec-review` | — (solo informa) | | |
-| 4.5 | Corregir lo que marque y dejar UC-001/UC-002 en `Approved` | — | 📝 `docs: UC-001 y UC-002 aprobados` | | |
-| 4.6 | `ADR-009`: `Clock` inyectado (`America/Argentina/Buenos_Aires`), sin `LocalDate.now()` en entidades (hoy está en `Taller`) | — | 📝 `docs: ADR-009 Clock inyectado` | | |
-| 4.7 | Implementar alta (migración `V003` nueva, con valor para los talleres existentes) | `/implement` | 🤖 `/implement UC-001` | | |
-| 4.8 | Implementar inscribir | `/implement` | 🤖 `/implement UC-002` | | |
-| 4.9 | Revisar: V001/V002 intactas y sin `LocalDate.now()` en entidades | — | — | | |
-| 4.10 | Regenerar MockMvc (cambió el constructor de `Taller`) | `/spring-boot-test` | 🤖 `/spring-boot-test UC-001` … `UC-004` (los que no compilen) | | |
-| 4.11 | Regenerar Playwright afectadas | `/playwright-test` | 🤖 `/playwright-test UC-001`, `UC-002` | | |
-| 4.12 | Unitarias con `Clock` fijo: límite = inicio, inscribir el día del límite y el día siguiente | — (a mano) | 🔧 `test: bordes de fecha límite` | | |
-| 4.13 | `./mvnw verify` + merge | — | 🔀 | | |
+| 4.1 | UC-001: fecha de alta < fecha límite ≤ fecha de inicio (BR-001 y formulario) | `/use-case-spec` | 🤖 `/use-case-spec UC-001` |Saavedra Mateo |2026-12-06|
+| 4.2 | UC-002: inscribir hasta la fecha límite inclusive; paso 2 muestra solo talleres con inscripción abierta | `/use-case-spec` | 🤖 `/use-case-spec UC-002` |Saavedra Mateo |2026-12-06|
+| 4.3 | Agregar `fecha_limite` a TALLER | `/entity-model` | 🤖 `/entity-model` |Saavedra Mateo |2026-12-06|
+| 4.4 | Revisar UC-001, UC-002 y el modelo | `/spec-review` | — (solo informa) |Saavedra Mateo |2026-12-06|
+| 4.5 | Corregir lo que marque y dejar UC-001/UC-002 en `Approved` | — | 📝 `docs: UC-001 y UC-002 aprobados` |Saavedra Mateo |2026-12-06|
+| 4.6 | `ADR-009`: `Clock` inyectado (`America/Argentina/Buenos_Aires`), sin `LocalDate.now()` en entidades (hoy está en `Taller`) | — | 📝 `docs: ADR-009 Clock inyectado` |Saavedra Mateo |2026-12-06|
+| 4.7 | Implementar alta (migración `V003` nueva, con valor para los talleres existentes) | `/implement` | 🤖 `/implement UC-001` |Saavedra Mateo |2026-12-06|
+| 4.8 | Implementar inscribir | `/implement` | 🤖 `/implement UC-002` |Saavedra Mateo |2026-12-06|
+| 4.9 | Revisar: V001/V002 intactas y sin `LocalDate.now()` en entidades | — | — |Saavedra Mateo |2026-12-06|
+| 4.10 | Regenerar MockMvc (cambió el constructor de `Taller`) | `/spring-boot-test` | 🤖 `/spring-boot-test UC-001` … `UC-004` (los que no compilen) |Saavedra Mateo |2026-12-06|
+| 4.11 | Regenerar Playwright afectadas | `/playwright-test` | 🤖 `/playwright-test UC-001`, `UC-002` |Saavedra Mateo |2026-12-06|
+| 4.12 | Unitarias con `Clock` fijo: límite = inicio, inscribir el día del límite y el día siguiente | — (a mano) | 🔧 `test: bordes de fecha límite` |Saavedra Mateo |2026-12-06|
+| 4.13 | `./mvnw verify` + merge | — | 🔀 |Saavedra Mateo |2026-12-06|
 
 ### Fase 5 — Extensión: Cerrar inscripciones (UC-005)
 
