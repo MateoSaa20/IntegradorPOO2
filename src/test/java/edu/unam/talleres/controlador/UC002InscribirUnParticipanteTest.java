@@ -21,9 +21,9 @@ import org.springframework.test.web.servlet.ResultActions;
 
 /**
  * UC-002 Inscribir un participante: flujo principal, A1 (no hay talleres con inscripción abierta),
- * A2 (datos faltantes o inválidos), A3 (cupo completo), A4 (documento ya inscripto), A5 (la
- * inscripción del taller ya está cerrada) y A7 (el bedel abandona la inscripción), contra la
- * pantalla real. A6 (el taller cambió durante la confirmación) se cubre en
+ * A2 (datos faltantes o inválidos), A3 (cupo completo), A4 (documento ya inscripto), A5 (el bedel
+ * cerró la inscripción del taller), A6 (la fecha límite ya pasó) y A8 (el bedel abandona la
+ * inscripción), contra la pantalla real. A7 (el taller cambió durante la confirmación) se cubre en
  * {@code UC002InscribirUnParticipanteCambioDeTallerTest}.
  */
 class UC002InscribirUnParticipanteTest extends TestDeCasoDeUso {
@@ -41,6 +41,8 @@ class UC002InscribirUnParticipanteTest extends TestDeCasoDeUso {
     private static final String YA_INSCRIPTO = "La persona ya está inscripta en el taller.";
 
     private static final String INSCRIPCION_CERRADA = "La inscripción del taller ya está cerrada.";
+
+    private static final String FECHA_LIMITE_VENCIDA = "La fecha límite de inscripción del taller ya pasó.";
 
     private static final String SIN_TALLERES = "No hay talleres con inscripción abierta.";
 
@@ -67,13 +69,14 @@ class UC002InscribirUnParticipanteTest extends TestDeCasoDeUso {
     @UseCase(id = "UC-002", businessRules = {"BR-006"})
     void ofreceSoloLosTalleresConInscripcionAbierta() throws Exception {
         long abierto = tallerAbierto("Yoga", 2);
-        tallerCerrado("Cerrado", 2);
+        tallerCerradoPorElBedel("Cerrado por el bedel", 2);
+        tallerVencido("Vencido", 2);
 
         FormularioInscripcion formulario = formularioDevuelto(mockMvc.perform(get("/inscripciones/nueva"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("inscribir/formulario")));
 
-        // BR-006: el taller con la inscripción cerrada no se ofrece para elegir.
+        // BR-006: ni el taller cerrado por el bedel ni el vencido se ofrecen para elegir.
         assertEquals(List.of(String.valueOf(abierto)),
                 formulario.talleres().stream().map(taller -> taller.id().toString()).toList());
     }
@@ -82,7 +85,7 @@ class UC002InscribirUnParticipanteTest extends TestDeCasoDeUso {
     @UseCase(id = "UC-002", scenario = "A1: No hay talleres con inscripción abierta",
             businessRules = {"BR-005", "BR-006"})
     void avisaQueNoHayTalleresConInscripcionAbierta() throws Exception {
-        tallerCerrado("Yoga", 2);
+        tallerCerradoPorElBedel("Yoga", 2);
 
         FormularioInscripcion formulario = formularioDevuelto(mockMvc.perform(get("/inscripciones/nueva"))
                 .andExpect(status().isOk())
@@ -191,10 +194,10 @@ class UC002InscribirUnParticipanteTest extends TestDeCasoDeUso {
     }
 
     @Test
-    @UseCase(id = "UC-002", scenario = "A5: La inscripción del taller ya está cerrada",
+    @UseCase(id = "UC-002", scenario = "A5: El taller ya fue cerrado por el bedel",
             businessRules = {"BR-005"})
-    void rechazaLaInscripcionSiLaFechaDelTallerYaPaso() throws Exception {
-        long taller = tallerCerrado("Yoga", 5);
+    void rechazaLaInscripcionSiElBedelCerroElTaller() throws Exception {
+        long taller = tallerCerradoPorElBedel("Yoga", 5);
 
         FormularioInscripcion formulario = formularioDevuelto(alta(String.valueOf(taller), "Ana Pérez", "12345678")
                 .andExpect(status().isOk())
@@ -206,7 +209,22 @@ class UC002InscribirUnParticipanteTest extends TestDeCasoDeUso {
     }
 
     @Test
-    @UseCase(id = "UC-002", scenario = "A7: El bedel abandona la inscripción", businessRules = {})
+    @UseCase(id = "UC-002", scenario = "A6: La fecha límite de inscripción ya pasó",
+            businessRules = {"BR-005"})
+    void rechazaLaInscripcionSiLaFechaLimiteYaPaso() throws Exception {
+        long taller = tallerVencido("Yoga", 5);
+
+        FormularioInscripcion formulario = formularioDevuelto(alta(String.valueOf(taller), "Ana Pérez", "12345678")
+                .andExpect(status().isOk())
+                .andExpect(view().name("inscribir/formulario"))
+                .andExpect(content().string(containsString(FECHA_LIMITE_VENCIDA))));
+
+        assertEquals(FECHA_LIMITE_VENCIDA, formulario.error());
+        assertSinInscripciones();
+    }
+
+    @Test
+    @UseCase(id = "UC-002", scenario = "A8: El bedel abandona la inscripción", businessRules = {})
     void abandonarLaInscripcionDescartaLosDatos() throws Exception {
         long taller = tallerAbierto("Yoga", 2);
 
@@ -221,17 +239,22 @@ class UC002InscribirUnParticipanteTest extends TestDeCasoDeUso {
     }
 
     private long tallerAbierto(String nombre, int cupo) {
-        return taller(nombre, cupo, LocalDate.now().plusDays(15));
+        return taller(nombre, cupo, LocalDate.now().plusDays(15), false);
     }
 
-    private long tallerCerrado(String nombre, int cupo) {
-        return taller(nombre, cupo, LocalDate.now().minusDays(1));
+    private long tallerVencido(String nombre, int cupo) {
+        return taller(nombre, cupo, LocalDate.now().minusDays(1), false);
     }
 
-    private long taller(String nombre, int cupo, LocalDate fechaLimite) {
+    private long tallerCerradoPorElBedel(String nombre, int cupo) {
+        return taller(nombre, cupo, LocalDate.now().plusDays(15), true);
+    }
+
+    private long taller(String nombre, int cupo, LocalDate fechaLimite, boolean inscripcionCerrada) {
         long id = siguienteTaller++;
-        jdbc.update("insert into taller (id, nombre, fecha, fecha_limite, cupo, version) values (?, ?, ?, ?, ?, 0)",
-                id, nombre, LocalDate.now().plusDays(30), fechaLimite, cupo);
+        jdbc.update("insert into taller (id, nombre, fecha, fecha_limite, cupo, inscripcion_cerrada, version)"
+                + " values (?, ?, ?, ?, ?, ?, 0)",
+                id, nombre, LocalDate.now().plusDays(30), fechaLimite, cupo, inscripcionCerrada);
         return id;
     }
 

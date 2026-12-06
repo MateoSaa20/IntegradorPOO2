@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 /**
- * UC-002 A6: el taller cambió entre la elección y la confirmación. La carrera se reproduce
+ * UC-002 A7: el taller cambió entre la elección y la confirmación. La carrera se reproduce
  * con el servicio real reemplazado: lo que se prueba es la respuesta del controlador cuando
  * la confirmación no puede decidirse sobre datos actualizados (bloqueo optimista).
  */
@@ -29,7 +29,7 @@ class UC002InscribirUnParticipanteCambioDeTallerTest extends TestDeCasoDeUso {
     private InscripcionService inscripciones;
 
     @Test
-    @UseCase(id = "UC-002", scenario = "A6: El taller cambió durante la confirmación", businessRules = {})
+    @UseCase(id = "UC-002", scenario = "A7: El taller cambió durante la confirmación", businessRules = {})
     void avisaQueElTallerCambioYNoDejaLaInscripcionHecha() throws Exception {
         doThrow(new ConflictoDeConcurrenciaException(TALLER_CAMBIO))
                 .when(inscripciones).inscribir(any(), any(), any());

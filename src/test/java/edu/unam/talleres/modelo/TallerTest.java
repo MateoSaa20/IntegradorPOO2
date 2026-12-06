@@ -2,6 +2,7 @@ package edu.unam.talleres.modelo;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -15,7 +16,9 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Reglas de negocio de Taller: UC-001 BR-001 (datos obligatorios y fechas coherentes),
- * UC-001 BR-003 (cupo), UC-002 BR-002 (cupo lleno) y UC-002 BR-003 (sin duplicados).
+ * UC-001 BR-003 (cupo), UC-002 BR-002 (cupo lleno), UC-002 BR-003 (sin duplicados),
+ * UC-002 BR-005 (inscripción abierta hasta la fecha límite inclusive) y
+ * UC-005 BR-002/BR-003 (cierre del taller y sus límites).
  */
 class TallerTest {
 
@@ -203,7 +206,107 @@ class TallerTest {
         LocalDate limiteAyer = hoy.minusDays(1);
         Taller taller = new Taller("Java Avanzado", hoy.plusDays(5), limiteAyer, 20, hoy.minusDays(10));
 
-        assertThrows(InscripcionException.class, () ->
+        InscripcionException error = assertThrows(InscripcionException.class, () ->
                 taller.inscribir("Ana Pérez", "12345678", 0, false, hoy));
+
+        // UC-002 A6: la fecha límite vencida tiene su propio mensaje.
+        assertEquals("La fecha límite de inscripción del taller ya pasó.", error.getMessage());
+    }
+
+    // UC-002 BR-005: con el taller cerrado y antes de la fecha límite, la inscripción no se ofrece.
+    @Test
+    void estaAbiertaAntesDeLaFechaLimiteSiNoSeCerro() {
+        Clock reloj = relojDel("2026-12-06T12:00:00Z");
+        LocalDate hoy = LocalDate.now(reloj);
+
+        assertTrue(tallerConLimite(hoy, hoy.plusDays(5)).estaAbierta(hoy));
+    }
+
+    @Test
+    void estaAbiertaElDiaDeLaFechaLimiteSiNoSeCerro() {
+        Clock reloj = relojDel("2026-12-06T12:00:00Z");
+        LocalDate hoy = LocalDate.now(reloj);
+
+        assertTrue(tallerConLimite(hoy, hoy).estaAbierta(hoy));
+    }
+
+    @Test
+    void noEstaAbiertaDespuesDeLaFechaLimite() {
+        Clock reloj = relojDel("2026-12-06T12:00:00Z");
+        LocalDate hoy = LocalDate.now(reloj);
+
+        assertFalse(tallerConLimite(hoy, hoy.minusDays(1)).estaAbierta(hoy));
+    }
+
+    // UC-005 BR-002: el cierre deja el taller con la inscripción cerrada.
+    @Test
+    void cierraElTallerAntesDeLaFechaLimite() {
+        Clock reloj = relojDel("2026-12-06T12:00:00Z");
+        LocalDate hoy = LocalDate.now(reloj);
+        Taller taller = tallerConLimite(hoy, hoy.plusDays(5));
+
+        taller.cerrar(hoy);
+
+        assertTrue(taller.isInscripcionCerrada());
+        assertFalse(taller.estaAbierta(hoy));
+    }
+
+    @Test
+    void cierraElTallerElDiaDeLaFechaLimite() {
+        Clock reloj = relojDel("2026-12-06T12:00:00Z");
+        LocalDate hoy = LocalDate.now(reloj);
+        Taller taller = tallerConLimite(hoy, hoy);
+
+        taller.cerrar(hoy);
+
+        assertTrue(taller.isInscripcionCerrada());
+    }
+
+    // UC-005 BR-002: no se cierra un taller cuya fecha límite ya pasó.
+    @Test
+    void rechazaCerrarDespuesDeLaFechaLimite() {
+        Clock reloj = relojDel("2026-12-06T12:00:00Z");
+        LocalDate hoy = LocalDate.now(reloj);
+        Taller taller = tallerConLimite(hoy, hoy.minusDays(1));
+
+        InscripcionException error = assertThrows(InscripcionException.class, () -> taller.cerrar(hoy));
+
+        assertEquals("La fecha límite de inscripción del taller ya pasó.", error.getMessage());
+        assertFalse(taller.isInscripcionCerrada());
+    }
+
+    // UC-005 BR-003: un taller con la inscripción cerrada no se vuelve a cerrar.
+    @Test
+    void rechazaCerrarDosVeces() {
+        Clock reloj = relojDel("2026-12-06T12:00:00Z");
+        LocalDate hoy = LocalDate.now(reloj);
+        Taller taller = tallerConLimite(hoy, hoy.plusDays(5));
+
+        taller.cerrar(hoy);
+        InscripcionException error = assertThrows(InscripcionException.class, () -> taller.cerrar(hoy));
+
+        assertEquals("La inscripción del taller ya está cerrada.", error.getMessage());
+    }
+
+    // UC-002 A5: un taller cerrado por el bedel no admite inscripciones aunque la fecha límite no haya pasado.
+    @Test
+    void rechazaInscribirEnUnTallerCerradoAntesDeLaFechaLimite() {
+        Clock reloj = relojDel("2026-12-06T12:00:00Z");
+        LocalDate hoy = LocalDate.now(reloj);
+        Taller taller = tallerConLimite(hoy, hoy.plusDays(5));
+        taller.cerrar(hoy);
+
+        InscripcionException error = assertThrows(InscripcionException.class, () ->
+                taller.inscribir("Ana Pérez", "12345678", 0, false, hoy));
+
+        assertEquals("La inscripción del taller ya está cerrada.", error.getMessage());
+    }
+
+    private static Clock relojDel(String instante) {
+        return Clock.fixed(Instant.parse(instante), ZoneId.of("America/Argentina/Buenos_Aires"));
+    }
+
+    private static Taller tallerConLimite(LocalDate hoy, LocalDate fechaLimite) {
+        return new Taller("Java Avanzado", hoy.plusDays(10), fechaLimite, 20, hoy.minusDays(10));
     }
 }

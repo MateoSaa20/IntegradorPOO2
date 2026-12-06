@@ -24,10 +24,10 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 
 /**
  * UC-002 Inscribir un participante en el navegador: el flujo principal y los flujos alternativos
- * que se ven en la pantalla (A1, A2, A3, A4, A5 y A7), contra el servidor Spring Boot en un puerto
- * aleatorio. El taller de la precondición se da de alta por su propia pantalla (UC-001).
+ * que se ven en la pantalla (A1, A2, A3, A4, A5, A6 y A8), contra el servidor Spring Boot en un
+ * puerto aleatorio. El taller de la precondición se da de alta por su propia pantalla (UC-001).
  *
- * <p>A6 (el taller cambió durante la confirmación) no se recorre acá: exige una escritura
+ * <p>A7 (el taller cambió durante la confirmación) no se recorre acá: exige una escritura
  * concurrente sobre el mismo taller y ninguna sesión de navegador puede producirla de forma
  * determinista. Ese camino ya está cubierto por {@code UC002InscribirUnParticipanteCambioDeTallerTest}.
  */
@@ -90,7 +90,7 @@ class UC002InscribirUnParticipanteIT extends TestDeCasoDeUso {
     @UseCase(id = "UC-002", scenario = "A1: No hay talleres con inscripción abierta",
             businessRules = {"BR-005", "BR-006"})
     void avisaQueNoHayTalleresConInscripcionAbierta() {
-        tallerCerrado("Yoga", 2);
+        tallerCerradoPorElBedel("Yoga", 2);
 
         irAInscribir();
 
@@ -165,9 +165,9 @@ class UC002InscribirUnParticipanteIT extends TestDeCasoDeUso {
     }
 
     @Test
-    @UseCase(id = "UC-002", scenario = "A5: La inscripción del taller ya está cerrada",
+    @UseCase(id = "UC-002", scenario = "A5: El taller ya fue cerrado por el bedel",
             businessRules = {"BR-005"})
-    void avisaCuandoLaInscripcionDelTallerYaEstaCerrada() {
+    void avisaCuandoElBedelCerroLaInscripcionDelTaller() {
         darDeAltaUnTaller("Yoga", 5);
         long taller = tallerGuardado("Yoga");
 
@@ -177,9 +177,8 @@ class UC002InscribirUnParticipanteIT extends TestDeCasoDeUso {
         pagina.getByLabel("Nombre").fill("Ana Pérez");
         pagina.getByLabel("Documento").fill("12345678");
 
-        // El taller se cierra entre la elección y la confirmación.
-        jdbc.update("update taller set fecha_limite = ? where id = ?", LocalDate.now().minusDays(1),
-                taller);
+        // El bedel cierra la inscripción del taller entre la elección y la confirmación.
+        jdbc.update("update taller set inscripcion_cerrada = TRUE where id = ?", taller);
 
         pagina.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Inscribir")).click();
 
@@ -189,7 +188,31 @@ class UC002InscribirUnParticipanteIT extends TestDeCasoDeUso {
     }
 
     @Test
-    @UseCase(id = "UC-002", scenario = "A7: El bedel abandona la inscripción", businessRules = {})
+    @UseCase(id = "UC-002", scenario = "A6: La fecha límite de inscripción ya pasó",
+            businessRules = {"BR-005"})
+    void avisaCuandoLaFechaLimiteDeInscripcionYaPaso() {
+        darDeAltaUnTaller("Yoga", 5);
+        long taller = tallerGuardado("Yoga");
+
+        irAInscribir();
+
+        pagina.getByLabel("Taller").selectOption(new SelectOption().setLabel("Yoga"));
+        pagina.getByLabel("Nombre").fill("Ana Pérez");
+        pagina.getByLabel("Documento").fill("12345678");
+
+        // La fecha límite vence entre la elección y la confirmación.
+        jdbc.update("update taller set fecha_limite = ? where id = ?", LocalDate.now().minusDays(1),
+                taller);
+
+        pagina.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Inscribir")).click();
+
+        assertThat(pagina.locator(".alert-danger"))
+                .containsText("La fecha límite de inscripción del taller ya pasó.");
+        assertEquals(List.of(), inscripcionesGuardadas());
+    }
+
+    @Test
+    @UseCase(id = "UC-002", scenario = "A8: El bedel abandona la inscripción", businessRules = {})
     void abandonarLaInscripcionDescartaLosDatos() {
         darDeAltaUnTaller("Yoga", 2);
 
@@ -224,11 +247,11 @@ class UC002InscribirUnParticipanteIT extends TestDeCasoDeUso {
         assertThat(pagina.getByText("Taller dado de alta.")).isVisible();
     }
 
-    private void tallerCerrado(String nombre, int cupo) {
-        // Un taller con la fecha límite ya pasada no se puede dar de alta por la pantalla de
-        // UC-001, que exige una fecha límite posterior a hoy.
-        jdbc.update("insert into taller (nombre, fecha, fecha_limite, cupo, version) values (?, ?, ?, ?, 0)",
-                nombre, LocalDate.now().plusDays(30), LocalDate.now().minusDays(1), cupo);
+    private void tallerCerradoPorElBedel(String nombre, int cupo) {
+        // Un taller cerrado por el bedel no se puede dar de alta por la pantalla de UC-001.
+        jdbc.update("insert into taller (nombre, fecha, fecha_limite, cupo, inscripcion_cerrada, version)"
+                + " values (?, ?, ?, ?, TRUE, 0)",
+                nombre, LocalDate.now().plusDays(30), LocalDate.now().plusDays(15), cupo);
     }
 
     private void inscribir(String taller, String nombre, String documento) {
