@@ -6,10 +6,10 @@
 **Use Case Name:** Cerrar inscripciones  
 **Primary Actor:** Bedel  
 **Goal:** Cerrar la inscripción de un taller hasta la fecha límite para que no reciba nuevas inscripciones  
-**Trigger:** El bedel solicita cerrar la inscripción de un taller  
+**Trigger:** El bedel solicita cerrar la inscripción de un taller de extensión  
 **Status:** Approved  
 
-**Requirements:** [FR-005, NFR-001, NFR-002, C-001, C-002, C-003, C-004](../requirements.md)
+**Requirements:** [FR-005, NFR-001, NFR-002, C-001, C-002, C-003, C-004, C-005, C-006](../requirements.md)
 
 ## Preconditions
 
