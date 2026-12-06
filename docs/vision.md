@@ -10,11 +10,11 @@ Se propone una aplicación web simple que registre cada taller y cada inscripci�
 
 La aplicación la usa la bedelía, abierta en esa máquina. Hay un solo actor, el bedel. No hay usuarios, contraseñas, roles ni inicio de sesión.
 
-- **Bedel**: da de alta un taller, inscribe a un participante, cancela una inscripción vigente y consulta los inscriptos de un taller.
+- **Bedel**: da de alta un taller, inscribe a un participante, cancela una inscripción vigente, cierra la inscripción de un taller y consulta los inscriptos de un taller.
 
 # Los talleres
 
-Cada taller tiene nombre, fecha y cupo. El cupo es un entero mayor que cero. Al darlo de alta, el taller nace abierto y puede recibir inscripciones.
+Cada taller tiene nombre, fecha, fecha límite de inscripción y cupo. El cupo es un entero mayor que cero. Al darlo de alta, el taller nace abierto y puede recibir inscripciones mientras no se cierre su inscripción y no venza la fecha límite.
 
 # La inscripción
 
@@ -24,6 +24,10 @@ Reglas:
 
 - No se inscribe si las inscripciones vigentes ya cubren el cupo.
 - La misma persona no queda dos veces vigente en el mismo taller. La persona se reconoce por el documento.
+
+# El cierre de inscripciones
+
+El bedel puede cerrar la inscripción de un taller antes de que venza la fecha límite, por ejemplo cuando ya reunió los participantes que buscaba. Un taller cerrado no recibe nuevas inscripciones. Las inscripciones ya vigentes se conservan: se siguen consultando y se pueden cancelar. El cierre es una decisión del bedel y no se revierte en esta versión.
 
 # La cancelación
 
