@@ -32,6 +32,7 @@
 | ADR conflicto de concurrencia (complementa ADR-003) | ADR-008 |
 | ADR `Clock` inyectado | ADR-009 |
 | ADR barra lateral con "Cerrar inscripciones" (reemplaza ADR-004) | ADR-010 |
+| ADR cierre de inscripción como booleano y concurrencia de UC-005 | ADR-011 |
 | Migración fecha límite | `V003__...sql` |
 | Migración cierre de inscripción | `V004__...sql` |
 | Caso de uso nuevo | UC-005 Cerrar inscripciones |
