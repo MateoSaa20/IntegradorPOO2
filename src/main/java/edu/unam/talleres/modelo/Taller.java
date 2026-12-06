@@ -30,13 +30,16 @@ public class Taller {
     @Column(nullable = false)
     private int cupo;
 
+    @Column(name = "inscripcion_cerrada", nullable = false)
+    private boolean inscripcionCerrada;
+
     @Version
     private long version;
 
     protected Taller() {
     }
 
-    // UC-001 BR-004: todo taller dado de alta queda abierto; no existe otro estado.
+    // UC-001 BR-004: todo taller dado de alta queda abierto y puede cerrarse por UC-005.
     public Taller(String nombre, LocalDate fecha, LocalDate fechaLimite, int cupo, LocalDate fechaAlta) {
         // UC-001 BR-001: el nombre, la fecha de inicio, la fecha límite y el cupo son obligatorios.
         if (nombre == null || nombre.isBlank()) {
@@ -61,6 +64,7 @@ public class Taller {
         this.fecha = fecha;
         this.fechaLimite = fechaLimite;
         this.cupo = cupo;
+        this.inscripcionCerrada = false;
     }
 
     public Long getId() {
@@ -71,17 +75,38 @@ public class Taller {
         return nombre;
     }
 
+    public boolean isInscripcionCerrada() {
+        return inscripcionCerrada;
+    }
+
     public boolean estaAbierta(LocalDate hoy) {
         // UC-002 BR-006: solo se ofrecen los talleres con inscripción abierta a la fecha de hoy.
+        // UC-005 BR-005: un taller cerrado o con la fecha límite vencida no se ofrece.
         // UC-002 BR-005: la inscripción está abierta hasta la fecha límite inclusive.
-        return !hoy.isAfter(this.fechaLimite);
+        return !inscripcionCerrada && !hoy.isAfter(this.fechaLimite);
+    }
+
+    public void cerrar(LocalDate hoy) {
+        // UC-005 BR-003: un taller con la inscripción cerrada no se vuelve a cerrar.
+        if (inscripcionCerrada) {
+            throw new InscripcionException("La inscripción del taller ya está cerrada.");
+        }
+        // UC-005 BR-002: el cierre solo se permite hasta la fecha límite inclusive.
+        if (hoy.isAfter(this.fechaLimite)) {
+            throw new InscripcionException("La fecha límite de inscripción del taller ya pasó.");
+        }
+        this.inscripcionCerrada = true;
     }
 
     public Inscripcion inscribir(String nombre, String documento, long vigentes, boolean duplicado,
             LocalDate hoy) {
-        // UC-002 BR-005: no se inscribe si la fecha actual es posterior a la fecha límite.
-        if (!estaAbierta(hoy)) {
+        // UC-002 A5: no se inscribe si el bedel cerró la inscripción del taller.
+        if (inscripcionCerrada) {
             throw new InscripcionException("La inscripción del taller ya está cerrada.");
+        }
+        // UC-002 A6: no se inscribe si la fecha actual es posterior a la fecha límite.
+        if (hoy.isAfter(this.fechaLimite)) {
+            throw new InscripcionException("La fecha límite de inscripción del taller ya pasó.");
         }
         // UC-002 BR-002: no se inscribe si las inscripciones vigentes ya cubren el cupo.
         if (vigentes >= this.cupo) {

@@ -36,6 +36,11 @@
         @else
         <a class="btn btn-outline-primary mb-2" href="/inscripciones/cancelar">Cancelar una inscripción</a>
         @endif
+        @if(activo.equals("cerrar"))
+        <a class="btn btn-primary mb-2" href="/inscripciones/cerrar">Cerrar inscripciones</a>
+        @else
+        <a class="btn btn-outline-primary mb-2" href="/inscripciones/cerrar">Cerrar inscripciones</a>
+        @endif
         @if(activo.equals("consultar"))
         <a class="btn btn-primary mb-2" href="/talleres">Consultar inscriptos</a>
         @else
