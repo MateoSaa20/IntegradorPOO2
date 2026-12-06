@@ -1,0 +1,45 @@
+Comando: /spring-boot-test UC-002
+Modelo: opencode/big-pickle
+Inicio: 2026-12-06 15:04:29
+Fin: 2026-12-06 15:05:26  código de salida: 0
+
+[bash] ls -la && ls docs/use_cases/ && ls src/main/java/edu/unam/talleres 2>/dev/null -> completed
+[glob] docs/use_cases/UC-002-*.md -> completed
+[read] /home/nicolas/IntegradorPOO2/docs/use_cases/UC-002-inscribir-un-participante.md -> completed
+[bash] cat src/main/java/edu/unam/talleres/UseCase.java; echo "=== TREE ==="; find src -type f | sort -> completed
+[bash] ls -R aiup-jte-jpa 2>/dev/null | head -50; echo "=== docs adr ==="; ls docs/adr 2>/dev/null -> completed
+[read] /home/nicolas/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteTest.java -> completed
+[read] /home/nicolas/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteCambioDeTallerTest.java -> completed
+[read] /home/nicolas/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteIT.java -> completed
+[read] /home/nicolas/IntegradorPOO2/src/test/java/edu/unam/talleres/soporte/TestDeCasoDeUso.java -> completed
+[read] /home/nicolas/IntegradorPOO2/src/main/java/edu/unam/talleres/servicio/InscripcionService.java -> completed
+[read] /home/nicolas/IntegradorPOO2/src/main/java/edu/unam/talleres/controlador/InscripcionController.java -> completed
+[read] /home/nicolas/IntegradorPOO2/src/main/java/edu/unam/talleres/dto/FormularioInscripcion.java -> completed
+[read] /home/nicolas/IntegradorPOO2/src/main/jte/inscribir/formulario.jte -> completed
+[read] /home/nicolas/IntegradorPOO2/src/main/java/edu/unam/talleres/modelo/Taller.java -> completed
+[bash] git status --short; echo "=== log ==="; git log --oneline -5 -> completed
+[bash] ls registro | tail -20; echo "=== existing 039 ==="; cat registro/039-spring-boot-test-UC-002.txt 2>/dev/null | head -80 -> completed
+[bash] ls registro | grep spring-boot-test -> completed
+[bash] cat registro/033-spring-boot-test-UC-002.txt; echo "=== 038 ==="; cat registro/038-spring-boot-test-UC-005.txt -> completed
+[bash] cat docs/adr/ADR-009.md docs/adr/ADR-010.md docs/adr/ADR-011.md 2>/dev/null | head -200 -> completed
+[bash] grep -n "surefire\|failsafe\|playwright\|<include\|<exclude\|skip" pom.xml -> completed
+[bash] ./mvnw -q -Dtest='UC002InscribirUnParticipanteTest,UC002InscribirUnParticipanteCambioDeTallerTest' test 2>&1 | tail -40; echo "=== REPORTS ==="; grep -h "Tests run" target/surefire-reports/*UC002*.txt 2>/dev/null -> completed
+`Status: Approved`. Las pruebas de UC-002 ya existen, están alineadas con la especificación y pasan (13 tests, 0 fallos).
+
+Cobertura en `src/test/java/edu/unam/talleres/controlador/`:
+
+- Flujo principal → `inscribeAlParticipanteComoVigente` (BR-004) y `ofreceSoloLosTalleresConInscripcionAbierta` (BR-006)
+- A1 → `avisaQueNoHayTalleresConInscripcionAbierta` (BR-005/006)
+- A2 → `exigeElTaller/Nombre/Documento...`, `rechazaUnTallerInexistente` (BR-001)
+- A3 → `rechazaLaInscripcionSiElCupoEstaCompleto` (BR-002)
+- A4 → `rechazaElDocumentoQueYaTieneUnaInscripcionVigente` (BR-003)
+- A5 → `rechazaLaInscripcionSiElBedelCerroElTaller` (BR-005)
+- A6 → `rechazaLaInscripcionSiLaFechaLimiteYaPaso` (BR-005)
+- A7 → `UC002InscribirUnParticipanteCambioDeTallerTest` (conflicto de concurrencia)
+- A8 → `abandonarLaInscripcionDescartaLosDatos`
+
+Las reglas viven en `Taller`/`InscripcionService`, no solo en el test; el esquema de test lo aplica Flyway. No se modificaron archivos.
+
+Siguiente: /coverage-check UC-002
+
+Sesión: ses_db3789d8bffexM4HN4KDZS74nE
