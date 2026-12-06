@@ -150,7 +150,8 @@ class UC004ConsultarInscriptosIT extends TestDeCasoDeUso {
     private void darDeAltaUnTaller(String nombre, int cupo) {
         pagina.navigate(url("/talleres/nuevo"));
         pagina.getByLabel("Nombre").fill(nombre);
-        pagina.getByLabel("Fecha").fill(fechaFutura());
+        pagina.getByLabel("Fecha de inicio").fill(fechaFutura());
+        pagina.getByLabel("Fecha límite de inscripción").fill(fechaLimiteFutura());
         pagina.getByLabel("Cupo").fill(String.valueOf(cupo));
         pagina.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Dar de alta")).click();
         assertThat(pagina.getByText("Taller dado de alta.")).isVisible();
@@ -184,6 +185,10 @@ class UC004ConsultarInscriptosIT extends TestDeCasoDeUso {
 
     private static String fechaFutura() {
         return LocalDate.now().plusDays(30).format(FORMATO);
+    }
+
+    private static String fechaLimiteFutura() {
+        return LocalDate.now().plusDays(15).format(FORMATO);
     }
 
     private record InscripcionGuardada(long tallerId, String nombre, String documento, String estado) {

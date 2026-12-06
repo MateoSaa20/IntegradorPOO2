@@ -10,19 +10,24 @@ import java.time.LocalDate;
 import org.junit.jupiter.api.Test;
 
 /**
- * Reglas de negocio de Taller: UC-001 BR-001 (datos obligatorios), UC-001 BR-002 (cupo) y
- * UC-002 BR-002 (cupo lleno) y BR-003 (sin duplicados).
+ * Reglas de negocio de Taller: UC-001 BR-001 (datos obligatorios y fechas coherentes),
+ * UC-001 BR-003 (cupo), UC-002 BR-002 (cupo lleno) y UC-002 BR-003 (sin duplicados).
  */
 class TallerTest {
 
     private static final String CUPO_INVALIDO =
             "El cupo debe ser un número entero mayor que cero y menor o igual a cien.";
 
+    private static final String FECHAS_INCOHERENTES =
+            "La fecha límite de inscripción debe ser posterior a la fecha de alta"
+                    + " y no posterior a la fecha de inicio.";
+
     private static Taller tallerDeCupo(int cupo) {
-        return new Taller("Yoga", LocalDate.now().plusDays(1), cupo);
+        LocalDate hoy = LocalDate.now();
+        return new Taller("Yoga", hoy.plusDays(10), hoy.plusDays(5), cupo, hoy);
     }
 
-    // UC-001 BR-002: el cupo es un entero mayor que cero y menor o igual a cien.
+    // UC-001 BR-003: el cupo es un entero mayor que cero y menor o igual a cien.
     @Test
     void aceptaElCupoMinimo() {
         assertDoesNotThrow(() -> tallerDeCupo(1));
@@ -54,41 +59,61 @@ class TallerTest {
         assertEquals(CUPO_INVALIDO, error.getMessage());
     }
 
-    // UC-001 BR-001: la fecha debe ser posterior a la fecha actual.
+    // UC-001 BR-001: fecha de alta < fecha límite <= fecha de inicio.
     @Test
     void aceptaLaFechaDeManana() {
-        assertDoesNotThrow(() -> new Taller("Yoga", LocalDate.now().plusDays(1), 10));
+        LocalDate hoy = LocalDate.now();
+
+        assertDoesNotThrow(() -> new Taller("Yoga", hoy.plusDays(1), hoy.plusDays(1), 10, hoy));
     }
 
     @Test
-    void rechazaLaFechaDeHoy() {
-        TallerException error = assertThrows(TallerException.class,
-                () -> new Taller("Yoga", LocalDate.now(), 10));
+    void rechazaLaFechaDeInicioDeHoy() {
+        LocalDate hoy = LocalDate.now();
 
-        assertEquals("La fecha debe ser posterior a la fecha actual.", error.getMessage());
+        TallerException error = assertThrows(TallerException.class,
+                () -> new Taller("Yoga", hoy, hoy, 10, hoy));
+
+        assertEquals(FECHAS_INCOHERENTES, error.getMessage());
     }
 
     @Test
-    void rechazaLaFechaPasada() {
-        TallerException error = assertThrows(TallerException.class,
-                () -> new Taller("Yoga", LocalDate.now().minusDays(1), 10));
+    void rechazaLaFechaDeInicioPasada() {
+        LocalDate hoy = LocalDate.now();
 
-        assertEquals("La fecha debe ser posterior a la fecha actual.", error.getMessage());
+        TallerException error = assertThrows(TallerException.class,
+                () -> new Taller("Yoga", hoy.minusDays(1), hoy.minusDays(1), 10, hoy));
+
+        assertEquals(FECHAS_INCOHERENTES, error.getMessage());
+    }
+
+    @Test
+    void rechazaLaFechaLimitePosteriorALaFechaDeInicio() {
+        LocalDate hoy = LocalDate.now();
+
+        TallerException error = assertThrows(TallerException.class,
+                () -> new Taller("Yoga", hoy.plusDays(10), hoy.plusDays(20), 10, hoy));
+
+        assertEquals(FECHAS_INCOHERENTES, error.getMessage());
     }
 
     // UC-001 BR-001: el nombre es obligatorio.
     @Test
     void rechazaElNombreNulo() {
+        LocalDate hoy = LocalDate.now();
+
         TallerException error = assertThrows(TallerException.class,
-                () -> new Taller(null, LocalDate.now().plusDays(1), 10));
+                () -> new Taller(null, hoy.plusDays(10), hoy.plusDays(5), 10, hoy));
 
         assertEquals("El nombre es obligatorio.", error.getMessage());
     }
 
     @Test
     void rechazaElNombreEnBlanco() {
+        LocalDate hoy = LocalDate.now();
+
         TallerException error = assertThrows(TallerException.class,
-                () -> new Taller("   ", LocalDate.now().plusDays(1), 10));
+                () -> new Taller("   ", hoy.plusDays(10), hoy.plusDays(5), 10, hoy));
 
         assertEquals("El nombre es obligatorio.", error.getMessage());
     }

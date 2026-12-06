@@ -21,8 +21,13 @@ public class Taller {
     @Column(length = 100, nullable = false)
     private String nombre;
 
+    @Column(nullable = false)
     private LocalDate fecha;
 
+    @Column(name = "fecha_limite", nullable = false)
+    private LocalDate fechaLimite;
+
+    @Column(nullable = false)
     private int cupo;
 
     @Version
@@ -31,24 +36,30 @@ public class Taller {
     protected Taller() {
     }
 
-    // UC-001 BR-003: el taller nace abierto; no existe otro estado.
-    public Taller(String nombre, LocalDate fecha, int cupo) {
-        // UC-001 BR-001: el nombre, la fecha y el cupo son obligatorios.
+    // UC-001 BR-004: todo taller dado de alta queda abierto; no existe otro estado.
+    public Taller(String nombre, LocalDate fecha, LocalDate fechaLimite, int cupo, LocalDate fechaAlta) {
+        // UC-001 BR-001: el nombre, la fecha de inicio, la fecha límite y el cupo son obligatorios.
         if (nombre == null || nombre.isBlank()) {
             throw new TallerException("El nombre es obligatorio.");
         }
         if (fecha == null) {
-            throw new TallerException("La fecha es obligatoria.");
+            throw new TallerException("La fecha de inicio es obligatoria.");
         }
-        if (!fecha.isAfter(LocalDate.now())) {
-            throw new TallerException("La fecha debe ser posterior a la fecha actual.");
+        if (fechaLimite == null) {
+            throw new TallerException("La fecha límite de inscripción es obligatoria.");
         }
-        // UC-001 BR-002: el cupo es un entero mayor que cero y menor o igual a cien.
+        // UC-001 BR-001: fecha de alta < fecha límite de inscripción <= fecha de inicio.
+        if (!fechaAlta.isBefore(fechaLimite) || fechaLimite.isAfter(fecha)) {
+            throw new TallerException("La fecha límite de inscripción debe ser posterior a la fecha de alta"
+                    + " y no posterior a la fecha de inicio.");
+        }
+        // UC-001 BR-003: el cupo es un entero mayor que cero y menor o igual a cien.
         if (cupo < 1 || cupo > 100) {
             throw new TallerException("El cupo debe ser un número entero mayor que cero y menor o igual a cien.");
         }
         this.nombre = nombre.strip();
         this.fecha = fecha;
+        this.fechaLimite = fechaLimite;
         this.cupo = cupo;
     }
 

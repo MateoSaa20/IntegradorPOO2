@@ -32,32 +32,35 @@ public class TallerController {
     @GetMapping("/nuevo")
     public String formulario(Model model) {
         Object mensaje = model.getAttribute("mensaje");
-        FormularioAltaTaller formulario = FormularioAltaTaller.vacio();
-        if (mensaje != null) {
-            formulario = new FormularioAltaTaller("", "", "", null, mensaje.toString());
-        }
+        FormularioAltaTaller formulario = mensaje != null
+                ? FormularioAltaTaller.conMensaje(mensaje.toString())
+                : FormularioAltaTaller.vacio();
         model.addAttribute("formulario", formulario);
         return "alta/formulario";
     }
 
     @PostMapping
-    public String confirmar(@RequestParam String nombre, @RequestParam String fecha,
-            @RequestParam String cupo, Model model, RedirectAttributes redirect) {
+    public String confirmar(@RequestParam(defaultValue = "") String nombre,
+            @RequestParam(defaultValue = "") String fecha,
+            @RequestParam(defaultValue = "") String fechaLimite,
+            @RequestParam(defaultValue = "") String cupo, Model model, RedirectAttributes redirect) {
         try {
-            talleres.darDeAlta(nombre, fecha(fecha), cupo(cupo));
+            talleres.darDeAlta(nombre, fecha(fecha, "La fecha de inicio"),
+                    fecha(fechaLimite, "La fecha límite de inscripción"), cupo(cupo));
             redirect.addFlashAttribute("mensaje", "Taller dado de alta.");
             return "redirect:/talleres/nuevo";
         } catch (TallerException ex) {
-            model.addAttribute("formulario", FormularioAltaTaller.conError(nombre, fecha, cupo, ex.getMessage()));
+            model.addAttribute("formulario",
+                    FormularioAltaTaller.conError(nombre, fecha, fechaLimite, cupo, ex.getMessage()));
             return "alta/formulario";
         }
     }
 
-    private LocalDate fecha(String texto) {
+    private LocalDate fecha(String texto, String campo) {
         try {
             return LocalDate.parse(texto.strip(), FORMATO_FECHA);
         } catch (DateTimeParseException ex) {
-            throw new TallerException("La fecha se carga con formato dd/mm/aaaa.");
+            throw new TallerException(campo + " se carga con formato dd/mm/aaaa.");
         }
     }
 

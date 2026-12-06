@@ -18,7 +18,8 @@ import org.junit.jupiter.api.Test;
 class InscripcionTest {
 
     private static Inscripcion vigente() {
-        Taller taller = new Taller("Yoga", LocalDate.now().plusDays(1), 10);
+        LocalDate hoy = LocalDate.now();
+        Taller taller = new Taller("Yoga", hoy.plusDays(1), hoy.plusDays(1), 10, hoy);
         return new Inscripcion(taller, "Ana Pérez", "12345678");
     }
 

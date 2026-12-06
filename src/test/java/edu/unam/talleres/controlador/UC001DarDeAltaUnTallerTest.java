@@ -22,8 +22,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.ResultActions;
 
 /**
- * UC-001 Dar de alta un taller: flujo principal, A1 (datos faltantes o inválidos) y A2
- * (el bedel abandona el alta), contra la pantalla real.
+ * UC-001 Dar de alta un taller: flujo principal, A1 (datos faltantes o inválidos), A2 (fechas
+ * incoherentes) y A3 (el bedel abandona el alta), contra la pantalla real.
  */
 class UC001DarDeAltaUnTallerTest extends TestDeCasoDeUso {
 
@@ -32,23 +32,28 @@ class UC001DarDeAltaUnTallerTest extends TestDeCasoDeUso {
     private static final String CUPO_INVALIDO =
             "El cupo debe ser un número entero mayor que cero y menor o igual a cien.";
 
+    private static final String FECHAS_INCOHERENTES =
+            "La fecha límite de inscripción debe ser posterior a la fecha de alta"
+                    + " y no posterior a la fecha de inicio.";
+
     @Test
-    @UseCase(id = "UC-001", businessRules = {"BR-001", "BR-002", "BR-003"})
+    @UseCase(id = "UC-001", businessRules = {"BR-001", "BR-002", "BR-003", "BR-004"})
     void daDeAltaElTallerAbierto() throws Exception {
         String fecha = fechaFutura();
+        String fechaLimite = fechaLimiteFutura();
 
-        alta("Yoga", fecha, "20")
+        alta("Yoga", fecha, fechaLimite, "20")
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/talleres/nuevo"))
                 .andExpect(flash().attribute("mensaje", "Taller dado de alta."));
 
-        // BR-003: el taller queda dado de alta abierto, con su nombre, fecha y cupo.
-        assertEquals(List.of(new TallerGuardado("Yoga", LocalDate.parse(fecha, FORMATO), 20)),
-                talleresGuardados());
+        // BR-004: el taller queda dado de alta abierto, con su nombre, fechas y cupo.
+        assertEquals(List.of(new TallerGuardado("Yoga", LocalDate.parse(fecha, FORMATO),
+                LocalDate.parse(fechaLimite, FORMATO), 20)), talleresGuardados());
     }
 
     @Test
-    @UseCase(id = "UC-001", scenario = "A2: El bedel abandona el alta", businessRules = {})
+    @UseCase(id = "UC-001", scenario = "A3: El bedel abandona el alta", businessRules = {})
     void abandonarElAltaNoDaDeAltaNingunTaller() throws Exception {
         mockMvc.perform(get("/talleres/nuevo"))
                 .andExpect(status().isOk())
@@ -62,12 +67,14 @@ class UC001DarDeAltaUnTallerTest extends TestDeCasoDeUso {
     @UseCase(id = "UC-001", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-001"})
     void exigeElNombreYConservaLoIngresado() throws Exception {
         String fecha = fechaFutura();
+        String fechaLimite = fechaLimiteFutura();
 
-        alta("   ", fecha, "20")
+        alta("   ", fecha, fechaLimite, "20")
                 .andExpect(status().isOk())
                 .andExpect(view().name("alta/formulario"))
                 .andExpect(model().attribute("formulario",
-                        FormularioAltaTaller.conError("   ", fecha, "20", "El nombre es obligatorio.")))
+                        FormularioAltaTaller.conError("   ", fecha, fechaLimite, "20",
+                                "El nombre es obligatorio.")))
                 .andExpect(content().string(containsString("El nombre es obligatorio.")));
 
         assertSinTalleres();
@@ -76,81 +83,103 @@ class UC001DarDeAltaUnTallerTest extends TestDeCasoDeUso {
     @Test
     @UseCase(id = "UC-001", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-001"})
     void exigeLaFecha() throws Exception {
-        alta("Yoga", "", "20")
+        String fechaLimite = fechaLimiteFutura();
+
+        alta("Yoga", "", fechaLimite, "20")
                 .andExpect(status().isOk())
                 .andExpect(view().name("alta/formulario"))
                 .andExpect(model().attribute("formulario",
-                        FormularioAltaTaller.conError("Yoga", "", "20",
-                                "La fecha se carga con formato dd/mm/aaaa.")))
-                .andExpect(content().string(containsString("La fecha se carga con formato dd/mm/aaaa.")));
+                        FormularioAltaTaller.conError("Yoga", "", fechaLimite, "20",
+                                "La fecha de inicio se carga con formato dd/mm/aaaa.")))
+                .andExpect(content().string(containsString("La fecha de inicio se carga con formato dd/mm/aaaa.")));
 
         assertSinTalleres();
     }
 
     @Test
-    @UseCase(id = "UC-001", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-001"})
+    @UseCase(id = "UC-001", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-002"})
     void rechazaLaFechaConFormatoInvalido() throws Exception {
-        alta("Yoga", "31/02/2027", "20")
+        String fechaLimite = fechaLimiteFutura();
+
+        alta("Yoga", "31/02/2027", fechaLimite, "20")
                 .andExpect(status().isOk())
                 .andExpect(view().name("alta/formulario"))
                 .andExpect(model().attribute("formulario",
-                        FormularioAltaTaller.conError("Yoga", "31/02/2027", "20",
-                                "La fecha se carga con formato dd/mm/aaaa.")))
-                .andExpect(content().string(containsString("La fecha se carga con formato dd/mm/aaaa.")));
+                        FormularioAltaTaller.conError("Yoga", "31/02/2027", fechaLimite, "20",
+                                "La fecha de inicio se carga con formato dd/mm/aaaa.")))
+                .andExpect(content().string(containsString("La fecha de inicio se carga con formato dd/mm/aaaa.")));
 
         assertSinTalleres();
     }
 
     @Test
-    @UseCase(id = "UC-001", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-001"})
-    void rechazaLaFechaDeHoy() throws Exception {
+    @UseCase(id = "UC-001", scenario = "A2: Fechas incoherentes", businessRules = {"BR-001"})
+    void rechazaLaFechaDeInicioDeHoy() throws Exception {
         String hoy = LocalDate.now().format(FORMATO);
 
-        alta("Yoga", hoy, "20")
+        alta("Yoga", hoy, hoy, "20")
                 .andExpect(status().isOk())
                 .andExpect(view().name("alta/formulario"))
                 .andExpect(model().attribute("formulario",
-                        FormularioAltaTaller.conError("Yoga", hoy, "20",
-                                "La fecha debe ser posterior a la fecha actual.")))
-                .andExpect(content().string(containsString("La fecha debe ser posterior a la fecha actual.")));
+                        FormularioAltaTaller.conError("Yoga", hoy, hoy, "20", FECHAS_INCOHERENTES)))
+                .andExpect(content().string(containsString(FECHAS_INCOHERENTES)));
 
         assertSinTalleres();
     }
 
     @Test
-    @UseCase(id = "UC-001", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-002"})
+    @UseCase(id = "UC-001", scenario = "A2: Fechas incoherentes", businessRules = {"BR-001"})
+    void rechazaLaFechaLimitePosteriorALaFechaDeInicio() throws Exception {
+        String fecha = fechaFutura();
+        String fechaLimite = LocalDate.now().plusDays(40).format(FORMATO);
+
+        alta("Yoga", fecha, fechaLimite, "20")
+                .andExpect(status().isOk())
+                .andExpect(view().name("alta/formulario"))
+                .andExpect(model().attribute("formulario",
+                        FormularioAltaTaller.conError("Yoga", fecha, fechaLimite, "20", FECHAS_INCOHERENTES)))
+                .andExpect(content().string(containsString(FECHAS_INCOHERENTES)));
+
+        assertSinTalleres();
+    }
+
+    @Test
+    @UseCase(id = "UC-001", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-003"})
     void rechazaElCupoNoNumerico() throws Exception {
         String fecha = fechaFutura();
+        String fechaLimite = fechaLimiteFutura();
 
-        alta("Yoga", fecha, "diez")
+        alta("Yoga", fecha, fechaLimite, "diez")
                 .andExpect(status().isOk())
                 .andExpect(view().name("alta/formulario"))
                 .andExpect(model().attribute("formulario",
-                        FormularioAltaTaller.conError("Yoga", fecha, "diez", CUPO_INVALIDO)))
+                        FormularioAltaTaller.conError("Yoga", fecha, fechaLimite, "diez", CUPO_INVALIDO)))
                 .andExpect(content().string(containsString(CUPO_INVALIDO)));
 
         assertSinTalleres();
     }
 
     @Test
-    @UseCase(id = "UC-001", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-002"})
+    @UseCase(id = "UC-001", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-003"})
     void rechazaElCupoMayorQueCien() throws Exception {
         String fecha = fechaFutura();
+        String fechaLimite = fechaLimiteFutura();
 
-        alta("Yoga", fecha, "101")
+        alta("Yoga", fecha, fechaLimite, "101")
                 .andExpect(status().isOk())
                 .andExpect(view().name("alta/formulario"))
                 .andExpect(model().attribute("formulario",
-                        FormularioAltaTaller.conError("Yoga", fecha, "101", CUPO_INVALIDO)))
+                        FormularioAltaTaller.conError("Yoga", fecha, fechaLimite, "101", CUPO_INVALIDO)))
                 .andExpect(content().string(containsString(CUPO_INVALIDO)));
 
         assertSinTalleres();
     }
 
-    private ResultActions alta(String nombre, String fecha, String cupo) throws Exception {
+    private ResultActions alta(String nombre, String fecha, String fechaLimite, String cupo) throws Exception {
         return mockMvc.perform(post("/talleres")
                 .param("nombre", nombre)
                 .param("fecha", fecha)
+                .param("fechaLimite", fechaLimite)
                 .param("cupo", cupo));
     }
 
@@ -159,15 +188,20 @@ class UC001DarDeAltaUnTallerTest extends TestDeCasoDeUso {
     }
 
     private List<TallerGuardado> talleresGuardados() {
-        return jdbc.query("select nombre, fecha, cupo from taller",
+        return jdbc.query("select nombre, fecha, fecha_limite, cupo from taller",
                 (rs, fila) -> new TallerGuardado(rs.getString("nombre"),
-                        rs.getDate("fecha").toLocalDate(), rs.getInt("cupo")));
+                        rs.getDate("fecha").toLocalDate(), rs.getDate("fecha_limite").toLocalDate(),
+                        rs.getInt("cupo")));
     }
 
     private static String fechaFutura() {
         return LocalDate.now().plusDays(30).format(FORMATO);
     }
 
-    private record TallerGuardado(String nombre, LocalDate fecha, int cupo) {
+    private static String fechaLimiteFutura() {
+        return LocalDate.now().plusDays(15).format(FORMATO);
+    }
+
+    private record TallerGuardado(String nombre, LocalDate fecha, LocalDate fechaLimite, int cupo) {
     }
 }

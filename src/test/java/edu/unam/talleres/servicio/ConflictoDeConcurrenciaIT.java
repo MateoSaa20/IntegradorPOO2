@@ -96,7 +96,8 @@ class ConflictoDeConcurrenciaIT extends TestDeCasoDeUso {
     }
 
     private Taller taller(String nombre) {
-        return talleres.saveAndFlush(new Taller(nombre, LocalDate.now().plusDays(30), 100));
+        LocalDate hoy = LocalDate.now();
+        return talleres.saveAndFlush(new Taller(nombre, hoy.plusDays(30), hoy.plusDays(15), 100, hoy));
     }
 
     private List<Boolean> enParalelo(List<Runnable> operaciones) throws Exception {

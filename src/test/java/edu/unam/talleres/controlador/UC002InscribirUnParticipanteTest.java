@@ -171,8 +171,8 @@ class UC002InscribirUnParticipanteTest extends TestDeCasoDeUso {
 
     private long tallerAbierto(String nombre, int cupo) {
         long id = siguienteTaller++;
-        jdbc.update("insert into taller (id, nombre, fecha, cupo, version) values (?, ?, ?, ?, 0)",
-                id, nombre, LocalDate.now().plusDays(30), cupo);
+        jdbc.update("insert into taller (id, nombre, fecha, fecha_limite, cupo, version) values (?, ?, ?, ?, ?, 0)",
+                id, nombre, LocalDate.now().plusDays(30), LocalDate.now().plusDays(15), cupo);
         return id;
     }
 
