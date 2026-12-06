@@ -71,7 +71,18 @@ public class Taller {
         return nombre;
     }
 
-    public Inscripcion inscribir(String nombre, String documento, long vigentes, boolean duplicado) {
+    public boolean estaAbierta(LocalDate hoy) {
+        // UC-002 BR-006: solo se ofrecen los talleres con inscripción abierta a la fecha de hoy.
+        // UC-002 BR-005: la inscripción está abierta hasta la fecha límite inclusive.
+        return !hoy.isAfter(this.fechaLimite);
+    }
+
+    public Inscripcion inscribir(String nombre, String documento, long vigentes, boolean duplicado,
+            LocalDate hoy) {
+        // UC-002 BR-005: no se inscribe si la fecha actual es posterior a la fecha límite.
+        if (!estaAbierta(hoy)) {
+            throw new InscripcionException("La inscripción del taller ya está cerrada.");
+        }
         // UC-002 BR-002: no se inscribe si las inscripciones vigentes ya cubren el cupo.
         if (vigentes >= this.cupo) {
             throw new InscripcionException("El taller ya no tiene lugar.");

@@ -123,7 +123,7 @@ class TallerTest {
     void inscribeMientrasQuedeLugar() {
         Taller taller = tallerDeCupo(2);
 
-        Inscripcion inscripcion = taller.inscribir("Ana Pérez", "12345678", 1, false);
+        Inscripcion inscripcion = taller.inscribir("Ana Pérez", "12345678", 1, false, LocalDate.now());
 
         assertSame(taller, inscripcion.getTaller());
     }
@@ -133,7 +133,7 @@ class TallerTest {
         Taller taller = tallerDeCupo(2);
 
         InscripcionException error = assertThrows(InscripcionException.class,
-                () -> taller.inscribir("Ana Pérez", "12345678", 2, false));
+                () -> taller.inscribir("Ana Pérez", "12345678", 2, false, LocalDate.now()));
 
         assertEquals("El taller ya no tiene lugar.", error.getMessage());
     }
@@ -144,7 +144,7 @@ class TallerTest {
         Taller taller = tallerDeCupo(2);
 
         InscripcionException error = assertThrows(InscripcionException.class,
-                () -> taller.inscribir("Ana Pérez", "12345678", 0, true));
+                () -> taller.inscribir("Ana Pérez", "12345678", 0, true, LocalDate.now()));
 
         assertEquals("La persona ya está inscripta en el taller.", error.getMessage());
     }

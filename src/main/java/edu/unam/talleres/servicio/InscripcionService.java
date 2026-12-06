@@ -1,5 +1,7 @@
 package edu.unam.talleres.servicio;
 
+import java.time.Clock;
+import java.time.LocalDate;
 import java.util.List;
 
 import edu.unam.talleres.dto.TallerOpcion;
@@ -24,16 +26,22 @@ public class InscripcionService {
 
     private final TransactionTemplate transacciones;
 
+    private final Clock clock;
+
     public InscripcionService(TallerRepository talleres, InscripcionRepository inscripciones,
-            PlatformTransactionManager transactionManager) {
+            PlatformTransactionManager transactionManager, Clock clock) {
         this.talleres = talleres;
         this.inscripciones = inscripciones;
         this.transacciones = new TransactionTemplate(transactionManager);
+        this.clock = clock;
     }
 
     @Transactional(readOnly = true)
     public List<TallerOpcion> talleres() {
+        // UC-002 BR-006: la pantalla de inscripción muestra solo los talleres con inscripción abierta.
+        LocalDate hoy = LocalDate.now(clock);
         return talleres.findAllByOrderByIdAsc().stream()
+                .filter(taller -> taller.estaAbierta(hoy))
                 .map(taller -> new TallerOpcion(taller.getId(), taller.getNombre()))
                 .toList();
     }
@@ -60,6 +68,6 @@ public class InscripcionService {
         long vigentes = inscripciones.countByTallerAndEstado(taller, EstadoInscripcion.VIGENTE);
         boolean duplicado = !documentoLimpio.isEmpty() && inscripciones
                 .existsByTallerAndDocumentoAndEstado(taller, documentoLimpio, EstadoInscripcion.VIGENTE);
-        inscripciones.save(taller.inscribir(nombre, documentoLimpio, vigentes, duplicado));
+        inscripciones.save(taller.inscribir(nombre, documentoLimpio, vigentes, duplicado, LocalDate.now(clock)));
     }
 }
