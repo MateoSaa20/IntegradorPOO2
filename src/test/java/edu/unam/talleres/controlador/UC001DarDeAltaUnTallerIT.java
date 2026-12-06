@@ -109,6 +109,31 @@ class UC001DarDeAltaUnTallerIT extends TestDeCasoDeUso {
     }
 
     @Test
+    @UseCase(id = "UC-001", scenario = "A2: Fechas incoherentes", businessRules = {"BR-001"})
+    void muestraElErrorDeFechasIncoherentesYConservaLosDatos() {
+        String fechaInicio = fechaFutura();
+        String fechaLimite = LocalDate.now().plusDays(45).format(FORMATO);
+
+        pagina.navigate(url("/talleres/nuevo"));
+
+        pagina.getByLabel("Nombre").fill("Yoga");
+        pagina.getByLabel("Fecha de inicio").fill(fechaInicio);
+        pagina.getByLabel("Fecha límite de inscripción").fill(fechaLimite);
+        pagina.getByLabel("Cupo").fill("20");
+        pagina.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Dar de alta"))
+                .click();
+
+        assertThat(pagina.locator(".alert-danger")).isVisible();
+        assertThat(pagina.locator(".alert-danger")).containsText(
+                "La fecha límite de inscripción debe ser posterior a la fecha de alta y no posterior a la fecha de inicio.");
+        assertEquals("Yoga", pagina.getByLabel("Nombre").inputValue());
+        assertEquals(fechaInicio, pagina.getByLabel("Fecha de inicio").inputValue());
+        assertEquals(fechaLimite, pagina.getByLabel("Fecha límite de inscripción").inputValue());
+        assertEquals("20", pagina.getByLabel("Cupo").inputValue());
+        assertEquals(List.of(), talleresGuardados());
+    }
+
+    @Test
     @UseCase(id = "UC-001", scenario = "A3: El bedel abandona el alta", businessRules = {})
     void abandonarElAltaDescartaLosDatos() {
         pagina.navigate(url("/talleres/nuevo"));
