@@ -20,9 +20,11 @@ import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.ResultActions;
 
 /**
- * UC-002 Inscribir un participante: flujo principal, A1 (datos faltantes o inválidos),
- * A2 (cupo completo), A3 (documento ya inscripto) y A5 (el bedel abandona la inscripción),
- * contra la pantalla real.
+ * UC-002 Inscribir un participante: flujo principal, A1 (no hay talleres con inscripción abierta),
+ * A2 (datos faltantes o inválidos), A3 (cupo completo), A4 (documento ya inscripto), A5 (la
+ * inscripción del taller ya está cerrada) y A7 (el bedel abandona la inscripción), contra la
+ * pantalla real. A6 (el taller cambió durante la confirmación) se cubre en
+ * {@code UC002InscribirUnParticipanteCambioDeTallerTest}.
  */
 class UC002InscribirUnParticipanteTest extends TestDeCasoDeUso {
 
@@ -37,6 +39,10 @@ class UC002InscribirUnParticipanteTest extends TestDeCasoDeUso {
     private static final String SIN_LUGAR = "El taller ya no tiene lugar.";
 
     private static final String YA_INSCRIPTO = "La persona ya está inscripta en el taller.";
+
+    private static final String INSCRIPCION_CERRADA = "La inscripción del taller ya está cerrada.";
+
+    private static final String SIN_TALLERES = "No hay talleres con inscripción abierta.";
 
     private long siguienteTaller = 100;
 
@@ -58,7 +64,37 @@ class UC002InscribirUnParticipanteTest extends TestDeCasoDeUso {
     }
 
     @Test
-    @UseCase(id = "UC-002", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-001"})
+    @UseCase(id = "UC-002", businessRules = {"BR-006"})
+    void ofreceSoloLosTalleresConInscripcionAbierta() throws Exception {
+        long abierto = tallerAbierto("Yoga", 2);
+        tallerCerrado("Cerrado", 2);
+
+        FormularioInscripcion formulario = formularioDevuelto(mockMvc.perform(get("/inscripciones/nueva"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("inscribir/formulario")));
+
+        // BR-006: el taller con la inscripción cerrada no se ofrece para elegir.
+        assertEquals(List.of(String.valueOf(abierto)),
+                formulario.talleres().stream().map(taller -> taller.id().toString()).toList());
+    }
+
+    @Test
+    @UseCase(id = "UC-002", scenario = "A1: No hay talleres con inscripción abierta",
+            businessRules = {"BR-005", "BR-006"})
+    void avisaQueNoHayTalleresConInscripcionAbierta() throws Exception {
+        tallerCerrado("Yoga", 2);
+
+        FormularioInscripcion formulario = formularioDevuelto(mockMvc.perform(get("/inscripciones/nueva"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("inscribir/formulario"))
+                .andExpect(content().string(containsString(SIN_TALLERES))));
+
+        assertEquals(List.of(), formulario.talleres());
+        assertSinInscripciones();
+    }
+
+    @Test
+    @UseCase(id = "UC-002", scenario = "A2: Datos faltantes o inválidos", businessRules = {"BR-001"})
     void exigeElTallerYConservaLoIngresado() throws Exception {
         tallerAbierto("Yoga", 2);
 
@@ -74,7 +110,7 @@ class UC002InscribirUnParticipanteTest extends TestDeCasoDeUso {
     }
 
     @Test
-    @UseCase(id = "UC-002", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-001"})
+    @UseCase(id = "UC-002", scenario = "A2: Datos faltantes o inválidos", businessRules = {"BR-001"})
     void exigeElNombreYConservaLoIngresado() throws Exception {
         long taller = tallerAbierto("Yoga", 2);
 
@@ -90,7 +126,7 @@ class UC002InscribirUnParticipanteTest extends TestDeCasoDeUso {
     }
 
     @Test
-    @UseCase(id = "UC-002", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-001"})
+    @UseCase(id = "UC-002", scenario = "A2: Datos faltantes o inválidos", businessRules = {"BR-001"})
     void exigeElDocumentoYConservaLoIngresado() throws Exception {
         long taller = tallerAbierto("Yoga", 2);
 
@@ -106,7 +142,7 @@ class UC002InscribirUnParticipanteTest extends TestDeCasoDeUso {
     }
 
     @Test
-    @UseCase(id = "UC-002", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-001"})
+    @UseCase(id = "UC-002", scenario = "A2: Datos faltantes o inválidos", businessRules = {"BR-001"})
     void rechazaUnTallerInexistente() throws Exception {
         tallerAbierto("Yoga", 2);
 
@@ -122,7 +158,7 @@ class UC002InscribirUnParticipanteTest extends TestDeCasoDeUso {
     }
 
     @Test
-    @UseCase(id = "UC-002", scenario = "A2: Cupo completo", businessRules = {"BR-002"})
+    @UseCase(id = "UC-002", scenario = "A3: Cupo completo", businessRules = {"BR-002"})
     void rechazaLaInscripcionSiElCupoEstaCompleto() throws Exception {
         long taller = tallerAbierto("Yoga", 1);
         inscripcionVigente(taller, "Beto Gómez", "20111222");
@@ -139,7 +175,7 @@ class UC002InscribirUnParticipanteTest extends TestDeCasoDeUso {
     }
 
     @Test
-    @UseCase(id = "UC-002", scenario = "A3: Documento ya inscripto", businessRules = {"BR-003"})
+    @UseCase(id = "UC-002", scenario = "A4: Documento ya inscripto", businessRules = {"BR-003"})
     void rechazaElDocumentoQueYaTieneUnaInscripcionVigente() throws Exception {
         long taller = tallerAbierto("Yoga", 5);
         inscripcionVigente(taller, "Ana Pérez", "12345678");
@@ -155,7 +191,22 @@ class UC002InscribirUnParticipanteTest extends TestDeCasoDeUso {
     }
 
     @Test
-    @UseCase(id = "UC-002", scenario = "A5: El bedel abandona la inscripción", businessRules = {})
+    @UseCase(id = "UC-002", scenario = "A5: La inscripción del taller ya está cerrada",
+            businessRules = {"BR-005"})
+    void rechazaLaInscripcionSiLaFechaDelTallerYaPaso() throws Exception {
+        long taller = tallerCerrado("Yoga", 5);
+
+        FormularioInscripcion formulario = formularioDevuelto(alta(String.valueOf(taller), "Ana Pérez", "12345678")
+                .andExpect(status().isOk())
+                .andExpect(view().name("inscribir/formulario"))
+                .andExpect(content().string(containsString(INSCRIPCION_CERRADA))));
+
+        assertEquals(INSCRIPCION_CERRADA, formulario.error());
+        assertSinInscripciones();
+    }
+
+    @Test
+    @UseCase(id = "UC-002", scenario = "A7: El bedel abandona la inscripción", businessRules = {})
     void abandonarLaInscripcionDescartaLosDatos() throws Exception {
         long taller = tallerAbierto("Yoga", 2);
 
@@ -170,9 +221,17 @@ class UC002InscribirUnParticipanteTest extends TestDeCasoDeUso {
     }
 
     private long tallerAbierto(String nombre, int cupo) {
+        return taller(nombre, cupo, LocalDate.now().plusDays(15));
+    }
+
+    private long tallerCerrado(String nombre, int cupo) {
+        return taller(nombre, cupo, LocalDate.now().minusDays(1));
+    }
+
+    private long taller(String nombre, int cupo, LocalDate fechaLimite) {
         long id = siguienteTaller++;
         jdbc.update("insert into taller (id, nombre, fecha, fecha_limite, cupo, version) values (?, ?, ?, ?, ?, 0)",
-                id, nombre, LocalDate.now().plusDays(30), LocalDate.now().plusDays(15), cupo);
+                id, nombre, LocalDate.now().plusDays(30), fechaLimite, cupo);
         return id;
     }
 

@@ -24,10 +24,10 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 
 /**
  * UC-002 Inscribir un participante en el navegador: el flujo principal y los flujos alternativos
- * que se ven en la pantalla (A1, A2, A3 y A5), contra el servidor Spring Boot en un puerto
+ * que se ven en la pantalla (A2, A3, A4 y A7), contra el servidor Spring Boot en un puerto
  * aleatorio. El taller de la precondición se da de alta por su propia pantalla (UC-001).
  *
- * <p>A4 (el taller cambió durante la confirmación) no se recorre acá: exige una escritura
+ * <p>A6 (el taller cambió durante la confirmación) no se recorre acá: exige una escritura
  * concurrente sobre el mismo taller y ninguna sesión de navegador puede producirla de forma
  * determinista. Ese camino ya está cubierto por {@code UC002InscribirUnParticipanteCambioDeTallerTest}.
  */
@@ -87,7 +87,7 @@ class UC002InscribirUnParticipanteIT extends TestDeCasoDeUso {
     }
 
     @Test
-    @UseCase(id = "UC-002", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-001"})
+    @UseCase(id = "UC-002", scenario = "A2: Datos faltantes o inválidos", businessRules = {"BR-001"})
     void muestraElErrorYConservaLosDatosIngresados() {
         darDeAltaUnTaller("Yoga", 2);
         long taller = tallerGuardado("Yoga");
@@ -113,7 +113,7 @@ class UC002InscribirUnParticipanteIT extends TestDeCasoDeUso {
     }
 
     @Test
-    @UseCase(id = "UC-002", scenario = "A2: Cupo completo", businessRules = {"BR-002"})
+    @UseCase(id = "UC-002", scenario = "A3: Cupo completo", businessRules = {"BR-002"})
     void avisaCuandoElTallerYaNoTieneLugar() {
         darDeAltaUnTaller("Yoga", 1);
         inscribir("Yoga", "Beto Gómez", "20111222");
@@ -133,7 +133,7 @@ class UC002InscribirUnParticipanteIT extends TestDeCasoDeUso {
     }
 
     @Test
-    @UseCase(id = "UC-002", scenario = "A3: Documento ya inscripto", businessRules = {"BR-003"})
+    @UseCase(id = "UC-002", scenario = "A4: Documento ya inscripto", businessRules = {"BR-003"})
     void avisaCuandoElDocumentoYaTieneUnaInscripcionVigente() {
         darDeAltaUnTaller("Yoga", 5);
         inscribir("Yoga", "Ana Pérez", "12345678");
@@ -152,7 +152,7 @@ class UC002InscribirUnParticipanteIT extends TestDeCasoDeUso {
     }
 
     @Test
-    @UseCase(id = "UC-002", scenario = "A5: El bedel abandona la inscripción", businessRules = {})
+    @UseCase(id = "UC-002", scenario = "A7: El bedel abandona la inscripción", businessRules = {})
     void abandonarLaInscripcionDescartaLosDatos() {
         darDeAltaUnTaller("Yoga", 2);
 
