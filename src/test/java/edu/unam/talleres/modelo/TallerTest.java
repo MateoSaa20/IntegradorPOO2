@@ -2,10 +2,14 @@ package edu.unam.talleres.modelo;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.time.Clock;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneId;
 
 import org.junit.jupiter.api.Test;
 
@@ -147,5 +151,59 @@ class TallerTest {
                 () -> taller.inscribir("Ana Pérez", "12345678", 0, true, LocalDate.now()));
 
         assertEquals("La persona ya está inscripta en el taller.", error.getMessage());
+    }
+
+
+    @Test
+    void permiteAltaCuandoFechaLimiteEsIgualAFechaInicio() {
+        Clock reloj = Clock.fixed(
+                Instant.parse("2026-12-06T12:00:00Z"),
+                ZoneId.of("America/Argentina/Buenos_Aires"));
+        LocalDate hoy = LocalDate.now(reloj);
+        LocalDate inicio = hoy.plusDays(10);
+
+        Taller taller = new Taller("Java Avanzado", inicio, inicio, 20, hoy);
+
+        assertEquals("Java Avanzado", taller.getNombre());
+        assertTrue(taller.estaAbierta(hoy));
+    }
+
+    @Test
+    void rechazaAltaCuandoFechaLimiteEsPosteriorAFechaInicio() {
+        Clock reloj = Clock.fixed(
+                Instant.parse("2026-12-06T12:00:00Z"),
+                ZoneId.of("America/Argentina/Buenos_Aires"));
+        LocalDate hoy = LocalDate.now(reloj);
+        LocalDate inicio = hoy.plusDays(10);
+        LocalDate limiteInvalido = inicio.plusDays(1);
+
+        assertThrows(TallerException.class, () ->
+                new Taller("Java Avanzado", inicio, limiteInvalido, 20, hoy));
+    }
+
+    @Test
+    void permiteInscribirElMismoDiaDeLaFechaLimite() {
+        Clock relojLimite = Clock.fixed(
+                Instant.parse("2026-12-16T12:00:00Z"),
+                ZoneId.of("America/Argentina/Buenos_Aires"));
+        LocalDate hoy = LocalDate.now(relojLimite);
+        Taller taller = new Taller("Java Avanzado", hoy.plusDays(5), hoy, 20, hoy.minusDays(10));
+
+        Inscripcion inscripcion = taller.inscribir("Ana Pérez", "12345678", 0, false, hoy);
+
+        assertNotNull(inscripcion);
+    }
+
+    @Test
+    void rechazaInscribirElDiaSiguienteALaFechaLimite() {
+        Clock relojVencido = Clock.fixed(
+                Instant.parse("2026-12-17T12:00:00Z"),
+                ZoneId.of("America/Argentina/Buenos_Aires"));
+        LocalDate hoy = LocalDate.now(relojVencido);
+        LocalDate limiteAyer = hoy.minusDays(1);
+        Taller taller = new Taller("Java Avanzado", hoy.plusDays(5), limiteAyer, 20, hoy.minusDays(10));
+
+        assertThrows(InscripcionException.class, () ->
+                taller.inscribir("Ana Pérez", "12345678", 0, false, hoy));
     }
 }
