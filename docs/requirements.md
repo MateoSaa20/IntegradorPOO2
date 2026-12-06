@@ -30,4 +30,4 @@ Project convention: user stories in Spanish as
 | C-003 | Presentación | La interfaz debe implementarse con Spring MVC y plantillas JTE con Bootstrap 5.3.3 dentro del marco `layout/marco.jte`. | Technical | | High | Open |
 | C-004 | Sin seguridad | La aplicación no debe tener cuentas, contraseñas, roles, sesión ni Spring Security. | Technical | | High | Open |
 | C-005 | Zona horaria | La fecha actual debe obtenerse de un reloj inyectado en la zona America/Argentina/Buenos_Aires; entidades y servicios no deben usar `LocalDate.now()` sin argumentos (ADR-009). | Technical | | High | Open |
-| C-006 | Concurrencia | Inscribir y cancelar deben usar control de concurrencia optimista sobre un taller versionado; un conflicto no debe persistir datos (ADR-003, ADR-008). | Technical | | High | Open |
+| C-006 | Concurrencia | Inscribir, cancelar y cerrar deben usar control de concurrencia optimista sobre un taller versionado; un conflicto no debe persistir datos (ADR-003, ADR-008, ADR-011). | Technical | | High | Open |
