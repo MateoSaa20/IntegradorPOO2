@@ -1,0 +1,46 @@
+Comando: /playwright-test UC-002
+Modelo: opencode/deepseek-v4.1-flash-free
+Inicio: 2026-12-06 00:57:54
+Fin: 2026-12-06 01:24:53  código de salida: 0
+
+[bash] ls docs/use_cases/ && echo "---" && ls src/test/java 2>/dev/null && echo "---" && find src/test -name "*IT.java" -o -name "*Test.java" | head -50 -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/.opencode/skills/playwright-test/SKILL.md -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/docs/use_cases/UC-002-inscribir-un-participante.md -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteIT.java -> completed
+[bash] find src/main/java -path "*controlador*" -name "*.java" | sort && echo "---TEMPLATES---" && find src/main/resources -path "*jte*" -o -name "*.jte" | sort && echo "---SUPPORT---" && find src/test/java/edu/unam/talleres/soporte -type f 2>/dev/null -> completed
+[bash] git log --oneline -10 && echo "---STATUS---" && git status --short -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/controlador/InscripcionController.java -> completed
+[bash] find src/main/resources -type f | sort -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/test/java/edu/unam/talleres/soporte/TestDeCasoDeUso.java -> completed
+[bash] find src -name "*.jte" -o -path "*vistas*" -o -path "*templates*" | sort; echo "---"; grep -rn "inscribir/formulario" src/main | head; echo "---props---"; cat src/main/resources/application.properties -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteTest.java -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/jte/inscribir/formulario.jte -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/jte/layout/marco.jte -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC001DarDeAltaUnTallerIT.java -> completed
+[bash] sed -n '1,200p' src/main/java/edu/unam/talleres/controlador/TallerController.java; echo "---SERVICE---"; find src/main/java/edu/unam/talleres/servicio -type f -maxdepth 1 | sort -> completed
+[bash] cat registro/035-playwright-test-UC-002.txt 2>/dev/null | head -100; echo "---GITLOG FILE---"; git log --oneline -- src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteIT.java -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/servicio/InscripcionService.java -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/controlador/InicioController.java -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/modelo/Taller.java -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/main/java/edu/unam/talleres/servicio/TallerService.java -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/pom.xml -> completed
+[bash] find src/test/java -name "UseCase.java" -o -name "*UseCase*"; grep -rn "playwright" pom.xml -> completed
+[bash] find src/test/java -name "UseCase.java" -print; grep -rn "interface UseCase\|@interface UseCase" src/test/java; echo "---"; grep -rn "failsafe\|surefire" -r . --include=pom.xml --include=*.properties 2>/dev/null | head -> completed
+[bash] grep -rn "UseCase" --include=*.java src | grep -v "import\|@UseCase" | head; find . -name "UseCase.java" -not -path "./target/*"; echo "---all test files---"; find src/test -type f | sort -> completed
+[bash] cat src/main/resources/db/migration/V001__create_taller_table.sql; echo "---"; cat src/main/resources/db/migration/V002__create_inscripcion_table.sql; echo "---"; cat src/main/resources/db/migration/V003__add_fecha_limite_to_taller.sql -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteIT.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteIT.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteIT.java -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteIT.java -> completed
+[read] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteIT.java -> completed
+[edit] /home/mateosaavedra/IntegradorPOO2Nuevo/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteIT.java -> completed
+[bash] mvn -q test-compile failsafe:integration-test failsafe:verify -Dit.test=UC002InscribirUnParticipanteIT 2>&1 | tail -80 -> completed
+[bash] ls -la ~/.cache/ms-playwright 2>/dev/null; echo "---"; which chromium chromium-browser google-chrome google-chrome-stable 2>/dev/null; echo "---env---"; env | grep -i playwright; echo "---net test---"; curl -I --max-time 15 https://playwright.azureedge.net/builds/chromium/1148/chromium-linux.zip 2>&1 | head -20 -> completed
+[bash] find ~/.cache/ms-playwright/chromium-1148 -maxdepth 3 -type f | head -30; echo "---size---"; du -sh ~/.cache/ms-playwright/chromium-1148; echo "---links---"; ls -la ~/.cache/ms-playwright/.links; echo "---headless---"; ls ~/.cache/ms-playwright -> completed
+[bash] curl -L --max-time 120 -o /tmp/opencode/chromium-headless-shell-linux.zip -w "\nHTTP %{http_code} size %{size_download} time %{time_total}\n" https://playwright.azureedge.net/builds/chromium/1148/chromium-headless-shell-linux.zip 2>&1 | tail -5; ls -lh /tmp/opencode/chromium-headless-shell-linux.zip 2>/dev/null -> completed
+[bash] find ~/.cache/ms-playwright/chromium-1148 -maxdepth 1 -type f -ls; echo "---"; ls -la ~/.cache/ms-playwright/chromium-1148; echo "---headless check---"; ls ~/.cache/ms-playwright/chromium_headless_shell-1148 2>/dev/null || echo "no headless shell dir" -> completed
+[bash] PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT=600000 mvn -q test-compile failsafe:integration-test failsafe:verify -Dit.test=UC002InscribirUnParticipanteIT 2>&1 | tail -60 -> completed
+[bash] curl -L -C - --max-time 600 -o /tmp/opencode/chromium-headless-shell-linux.zip -w "\nHTTP %{http_code} size %{size_download} time %{time_total}\n" https://playwright.azureedge.net/builds/chromium/1148/chromium-headless-shell-linux.zip 2>&1 | tail -3; ls -lh /tmp/opencode/chromium-headless-shell-linux.zip -> completed
+[bash] unzip -l /tmp/opencode/chromium-headless-shell-linux.zip | head -20 -> completed
+[bash] mkdir -p ~/.cache/ms-playwright/chromium_headless_shell-1148 && unzip -q -o /tmp/opencode/chromium-headless-shell-linux.zip -d ~/.cache/ms-playwright/chromium_headless_shell-1148 && touch ~/.cache/ms-playwright/chromium_headless_shell-1148/INSTALLATION_COMPLETE && ls -la ~/.cache/ms-playwright/chromium_headless_shell-1148 && ~/.cache/ms-playwright/chromium_headless_shell-1148/chrome-linux/headless_shell --version -> error
+Sesión: ses_db67fa84bffe0163KGKYPJ4QSB
