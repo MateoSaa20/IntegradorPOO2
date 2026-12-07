@@ -36,7 +36,11 @@ class UC002InscribirUnParticipanteTest extends TestDeCasoDeUso {
 
     private static final String DOCUMENTO_OBLIGATORIO = "El documento es obligatorio.";
 
-    private static final String SIN_LUGAR = "El taller ya no tiene lugar.";
+    private static final String DOCUMENTO_DEMASIADO_LARGO = "El documento no puede tener más de 9 caracteres.";
+
+    private static final String NOMBRE_DEMASIADO_LARGO = "El nombre no puede tener más de 100 caracteres.";
+
+    private static final String SIN_LUGAR ="El taller ya no tiene lugar.";
 
     private static final String YA_INSCRIPTO = "La persona ya está inscripta en el taller.";
 
@@ -158,6 +162,59 @@ class UC002InscribirUnParticipanteTest extends TestDeCasoDeUso {
         assertEquals("12345678", formulario.documento());
         assertEquals(TALLER_INEXISTENTE, formulario.error());
         assertSinInscripciones();
+    }
+
+    @Test
+    @UseCase(id = "UC-002", scenario = "A2: Datos faltantes o inválidos", businessRules = {"BR-001"})
+    void rechazaUnDocumentoDeMasDeNueveCaracteresYConservaLoIngresado() throws Exception {
+        long taller = tallerAbierto("Yoga", 2);
+        String documento = "1".repeat(10);
+
+        FormularioInscripcion formulario = formularioDevuelto(alta(String.valueOf(taller), "Ana Pérez", documento)
+                .andExpect(status().isOk())
+                .andExpect(view().name("inscribir/formulario"))
+                .andExpect(content().string(containsString(DOCUMENTO_DEMASIADO_LARGO))));
+
+        assertEquals(String.valueOf(taller), formulario.tallerId());
+        assertEquals("Ana Pérez", formulario.nombre());
+        assertEquals(documento, formulario.documento());
+        assertEquals(DOCUMENTO_DEMASIADO_LARGO, formulario.error());
+        assertSinInscripciones();
+    }
+
+    @Test
+    @UseCase(id = "UC-002", scenario = "A2: Datos faltantes o inválidos", businessRules = {"BR-001"})
+    void rechazaUnNombreDeMasDeCienCaracteresYConservaLoIngresado() throws Exception {
+        long taller = tallerAbierto("Yoga", 2);
+        String nombre = "a".repeat(101);
+
+        FormularioInscripcion formulario = formularioDevuelto(alta(String.valueOf(taller), nombre, "12345678")
+                .andExpect(status().isOk())
+                .andExpect(view().name("inscribir/formulario"))
+                .andExpect(content().string(containsString(NOMBRE_DEMASIADO_LARGO))));
+
+        assertEquals(String.valueOf(taller), formulario.tallerId());
+        assertEquals(nombre, formulario.nombre());
+        assertEquals("12345678", formulario.documento());
+        assertEquals(NOMBRE_DEMASIADO_LARGO, formulario.error());
+        assertSinInscripciones();
+    }
+
+    @Test
+    @UseCase(id = "UC-002", businessRules = {"BR-001", "BR-004"})
+    void aceptaUnDocumentoDeNueveCaracteresYUnNombreDeCien() throws Exception {
+        long taller = tallerAbierto("Yoga", 2);
+        String nombre = "a".repeat(100);
+        String documento = "1".repeat(9);
+
+        alta(String.valueOf(taller), nombre, documento)
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/inscripciones/nueva"))
+                .andExpect(flash().attribute("mensaje", "Participante inscripto."));
+
+        // BR-001: los límites son inclusivos; 9 caracteres de documento y 100 de nombre se aceptan.
+        assertEquals(List.of(new InscripcionGuardada(taller, nombre, documento, "VIGENTE")),
+                inscripcionesGuardadas());
     }
 
     @Test

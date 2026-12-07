@@ -1,0 +1,33 @@
+Comando: /spring-boot-test UC-002 Agregá los casos de prueba de la regla nueva de BR-001, del paso 5 y de A2: un documento de 10 caracteres se rechaza con el mensaje exacto «El documento no puede tener más de 9 caracteres.», un nombre de participante de 101 caracteres se rechaza con el mensaje exacto «El nombre no puede tener más de 100 caracteres.», en ambos casos sin perder los datos ingresados, y un documento de 9 caracteres con un nombre de 100 se acepta. No cambies las pruebas existentes.
+Modelo: claude-opus-5-5
+Inicio: 2026-12-07 01:23:27
+Fin: 2026-12-07 01:24:34  código de salida: 0
+
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/.opencode/skills/spring-boot-test/SKILL.md
+[Glob] {docs/use_cases/UC-002*,src/test/**/UC002*,src/test/**/UC001*Test.java}
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/docs/use_cases/UC-002-inscribir-un-participante.md
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteTest.java
+[Grep] más de (9|100) caracteres|length\s*=|LONGITUD|MAX
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/src/main/java/edu/unam/talleres/modelo/Inscripcion.java
+Ya leí la spec (Status: Approved) y la regla está en `Inscripcion`. Ahora agrego las tres pruebas nuevas, sin tocar las existentes.
+
+[Edit] /home/jpmencia/Documentos/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteTest.java
+[Edit] /home/jpmencia/Documentos/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteTest.java
+[Bash] ls mvnw >/dev/null 2>&1 && ./mvnw -q test -Dtest='UC002*Test' 2>&1 | tail -30; echo "exit=${PIPESTATUS[0]}"; ls target/surefire-reports/*UC002*.txt 2>/dev/null | xargs -r cat | grep -E "Tests run"
+[Bash] ./mvnw -q test -Dtest='UC002*Test' 2>&1 | tail -30; grep -h "Tests run" target/surefire-reports/*UC002*.txt
+[Bash] ./mvnw -q test > /tmp/uc002-suite.log 2>&1; echo exit=$?; grep -h "Tests run" target/surefire-reports/*.txt | awk -F'[:,]' '{r+=$2;f+=$4;e+=$6} END {print "run="r" fail="f" err="e}'
+[Bash] ./mvnw test 2>&1 | grep -E "Tests run:.*Fail|BUILD" | tail -3
+Listo. Agregué tres pruebas nuevas a `UC002InscribirUnParticipanteTest.java` y no cambié ninguna de las existentes:
+
+- **`rechazaUnDocumentoDeMasDeNueveCaracteresYConservaLoIngresado`** (A2, BR-001): un documento de 10 caracteres vuelve a `inscribir/formulario` con «El documento no puede tener más de 9 caracteres.». El taller, el nombre y el documento siguen cargados y no se guarda ninguna inscripción.
+- **`rechazaUnNombreDeMasDeCienCaracteresYConservaLoIngresado`** (A2, BR-001): un nombre de 101 caracteres se rechaza con «El nombre no puede tener más de 100 caracteres.». Los datos ingresados se conservan y no se guarda nada.
+- **`aceptaUnDocumentoDeNueveCaracteresYUnNombreDeCien`** (flujo principal, BR-001 y BR-004): con un documento de 9 caracteres y un nombre de 100, la inscripción se acepta, redirige y queda guardada como `VIGENTE`. Prueba que los límites son inclusivos.
+
+Antes de escribirlas revisé dos cosas: la spec está en `Approved` y la regla vive en la entidad `Inscripcion.java:51-58`, no solo en la prueba.
+
+**Resultado:** las pruebas de UC-002 dan 15 verdes (antes eran 12) y la suite completa da 76 verdes, `BUILD SUCCESS`. No hice commit, como pediste.
+
+Siguiente: /coverage-check UC-002
+
+[resultado] ok (success)
+Sesión: 43d55b75-4026-4ac1-ac38-e3d7417de711
