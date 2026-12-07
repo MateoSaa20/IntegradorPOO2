@@ -1,0 +1,62 @@
+Comando: /implement UC-002 Implementá la regla nueva de BR-001, del paso 5 y de A2: el documento no puede superar los 9 caracteres, con el mensaje exacto «El documento no puede tener más de 9 caracteres.», y el nombre del participante no puede superar los 100 caracteres, con el mensaje exacto «El nombre no puede tener más de 100 caracteres.», sin perder los datos ingresados. No cambies nada más.
+Modelo: claude-opus-5-5
+Inicio: 2026-12-07 01:15:44
+Fin: 2026-12-07 01:16:39  código de salida: 0
+
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/.opencode/skills/implement/SKILL.md
+[Bash] cd /home/jpmencia/Documentos/IntegradorPOO2; ls docs docs/use_cases docs/adr 2>/dev/null; ls docs/**/adr 2>/dev/null; cat docs/use_cases/UC-002*.md; git show --stat HEAD | head -30
+[Glob] docs/**/*.md
+[Bash] git -C /home/jpmencia/Documentos/IntegradorPOO2 show --stat HEAD | head -30
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/docs/use_cases/UC-002-inscribir-un-participante.md
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/docs/entity_model.md
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/docs/glossary.md
+Status Approved. Requisitos enlazados y ADRs:
+
+[Grep] ^\|\s*(FR-002|NFR-001|NFR-002|C-00[1-6])\b
+[Bash] head -n 40 /home/jpmencia/Documentos/IntegradorPOO2/docs/adr/ADR-0*.md | cut -c1-300
+[Grep] UC-002|UC-001 BR-001|100 caracteres|9 caracteres
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/src/main/java/edu/unam/talleres/modelo/Inscripcion.java
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/src/main/java/edu/unam/talleres/servicio/InscripcionService.java
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/src/main/java/edu/unam/talleres/modelo/Taller.java
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/src/main/java/edu/unam/talleres/modelo/Taller.java
+[Grep] jte-spring-boot-starter-3|jte-maven-plugin|<goal>generate|sourceDirectory|contentType|spring-boot-starter-web|data-jpa|flyway-core|use-precompiled-templates|development-mode
+[Grep] InscripcionException|addAttribute|catch
+[Grep] flyway
+Módulo completo. La regla mira una sola entidad, así que va en `Inscripcion`, junto a BR-001:
+
+[Edit] /home/jpmencia/Documentos/IntegradorPOO2/src/main/java/edu/unam/talleres/modelo/Inscripcion.java
+[Bash] mvn -q -f /home/jpmencia/Documentos/IntegradorPOO2/pom.xml test-compile 2>&1 | tail -20; echo "exit=${pipestatus[1]}"
+[Bash] mvn -q -f /home/jpmencia/Documentos/IntegradorPOO2/pom.xml test-compile 2>&1 | tail -20
+[ToolSearch] 
+[mcp__engram__mem_save] 
+Listo: agregué la regla nueva de UC-002 BR-001 y el proyecto compila.
+
+**Qué cambió** (solo `src/main/java/edu/unam/talleres/modelo/Inscripcion.java`, en el constructor, después de los chequeos de datos obligatorios):
+
+```java
+// UC-002 BR-001: el nombre del participante no puede superar los 100 caracteres.
+if (nombre.strip().length() > 100) {
+    throw new InscripcionException("El nombre no puede tener más de 100 caracteres.");
+}
+// UC-002 BR-001: el documento no puede superar los 9 caracteres.
+if (documento.strip().length() > 9) {
+    throw new InscripcionException("El documento no puede tener más de 9 caracteres.");
+}
+```
+
+**Por qué va ahí:** la regla mira una sola entidad, así que según ADR-002 vive en la entidad y no en el servicio. Mide el largo después de `strip()`, igual que la regla de 100 caracteres de `Taller` (UC-001).
+
+**Los datos ingresados no se pierden:** el `InscripcionController` ya atrapa `InscripcionException` y vuelve a mostrar el formulario con el taller, el nombre y el documento que se habían cargado. Por eso no hizo falta tocar el controlador ni la plantilla. Tampoco cambia el esquema: las columnas ya son de 100 y 9 caracteres, así que no hay migración nueva.
+
+**Revisión del módulo:** están Spring Web MVC, Data JPA, Flyway, el starter de JTE, el plugin de JTE con el goal `generate`, `sourceDirectory` y `contentType`, y las propiedades `use-precompiled-templates=true` y `development-mode=false`.
+
+**Compilación:** `mvn -q test-compile` terminó sin errores. No corrí los tests: el skill no lo hace.
+
+**Pregunta abierta: UC-002 paso 5.** El paso 5 valida los datos antes de verificar si el taller sigue abierto. En el código el orden es otro: primero se revisa si el taller está cerrado, si pasó la fecha límite, si hay cupo y si hay duplicado, y recién después los datos. Por eso, con un taller cerrado y un documento de 10 caracteres, el bedel ve «La inscripción del taller ya está cerrada.» y no el mensaje del documento. Ese orden ya estaba para los datos obligatorios y no lo cambié porque pediste no tocar nada más. Si importa, se decide con `/use-case-spec`.
+
+No pude guardar la nota en Engram porque el permiso fue rechazado; no afecta al cambio.
+
+Siguiente: /spring-boot-test UC-002
+
+[resultado] ok (success)
+Sesión: c4c3b545-cf15-4891-8b47-50fc9968d8d5

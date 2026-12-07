@@ -48,6 +48,14 @@ public class Inscripcion {
         if (documento == null || documento.isBlank()) {
             throw new InscripcionException("El documento es obligatorio.");
         }
+        // UC-002 BR-001: el nombre del participante no puede superar los 100 caracteres.
+        if (nombre.strip().length() > 100) {
+            throw new InscripcionException("El nombre no puede tener más de 100 caracteres.");
+        }
+        // UC-002 BR-001: el documento no puede superar los 9 caracteres.
+        if (documento.strip().length() > 9) {
+            throw new InscripcionException("El documento no puede tener más de 9 caracteres.");
+        }
         this.taller = taller;
         this.nombre = nombre.strip();
         this.documento = documento.strip();
