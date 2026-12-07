@@ -1,0 +1,39 @@
+Comando: /use-case-spec UC-001 Agregá C-005 a la línea Requirements de UC-001: BR-001 y A2 comparan la fecha de alta con la fecha límite y por eso usan el reloj inyectado de ADR-009, igual que UC-002. No cambies nada más.
+Modelo: opencode/deepseek-v4.1-flash-free
+Inicio: 2026-12-06 23:52:24
+Fin: 2026-12-06 23:52:52  código de salida: 0
+
+I'll load the skill first.
+
+[skill]  -> completed
+[read]  -> error
+[shell] ls docs/use_cases/ && echo "---" && grep -n "C-00" docs/requirements.md | head -50 -> completed
+[read]  -> completed
+[grep] ^\*\*Requirements:\*\* -> completed
+[read]  -> completed
+[shell] ls docs/adr/ 2>/dev/null; ls docs/**/adr/*.md 2>/dev/null -> completed
+Verifiqué la justificación: BR-001 usa "la fecha de alta" (día del alta) y el Trigger de A2 compara esa fecha con la límite, así que ambos dependen de la fecha actual → C-005/ADR-009 aplica. Ambas existen en el catálogo.
+
+[edit]  -> completed
+[shell] cd .opencode/skills/use-case-spec && python3 scripts/validate_use_case.py --strict ../../../docs/use_cases/UC-*.md; echo "exit=$?"; cd - >/dev/null; git diff --stat -> completed
+Listo. Cambio mínimo y verificado.
+
+**Qué cambié** — `docs/use_cases/UC-001-dar-de-alta-un-taller.md`, línea 12:
+
+```diff
+-**Requirements:** [FR-001, NFR-001, NFR-002, C-001, C-002, C-003, C-004](../requirements.md)
++**Requirements:** [FR-001, NFR-001, NFR-002, C-001, C-002, C-003, C-004, C-005](../requirements.md)
+```
+
+**Verificación de la premisa** (no lo tomé como dado):
+- BR-001 define la regla con "la fecha de alta es el día en que se da de alta el taller" → necesita la fecha actual.
+- El Trigger de A2 compara esa misma fecha de alta contra la fecha límite → ídem.
+- `docs/requirements.md` tiene **C-005 — Zona horaria** con reloj inyectado en `America/Argentina/Buenos_Aires` y referencia a ADR-009; el ADR existe en `docs/adr/ADR-009.md`.
+
+**Chequeos**
+- Validador del skill con `--strict` sobre los 5 archivos: **0 errores, 0 warnings**.
+- `git diff --stat`: un solo archivo, una línea. No toqué nada más.
+
+Siguiente paso recomendado: `/spec-review UC-001` si querés que la línea quede validada semánticamente antes de moverlo a `Reviewed`. No lo corrí yo — la revisión vive en un solo lugar.
+
+Sesión: ses_db19550a3ffeqNU2DEk2mUjxSr
