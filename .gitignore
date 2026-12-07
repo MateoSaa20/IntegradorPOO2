@@ -37,6 +37,7 @@ build/
 .atl/
 
 ### Copia local del script ###
-# Adaptación de ejecutar.sh para OpenCode V2, solo para esta máquina.
+# Adaptaciones de ejecutar.sh (OpenCode V2 y Claude Code), solo para esta máquina.
 # La entrega usa ejecutar.sh tal como lo dio la cátedra.
 ejecutar-opencode2.sh
+ejecutar-claude.sh
