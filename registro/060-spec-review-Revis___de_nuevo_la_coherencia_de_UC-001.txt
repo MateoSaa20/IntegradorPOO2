@@ -1,0 +1,68 @@
+Comando: /spec-review Revisá de nuevo la coherencia de UC-001, UC-002 y el modelo de entidades tras cerrar los dos warnings anteriores y corregir el entity_model.
+Modelo: claude-opus-5-5
+Inicio: 2026-12-07 00:41:33
+Fin: 2026-12-07 00:42:23  código de salida: 0
+
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/.opencode/skills/spec-review/SKILL.md
+Revisando UC-001, UC-002 y el modelo de entidades.
+
+[Bash] S=.opencode/skills/spec-review/scripts/spec_lint.py; echo "== UC-001"; python3 $S --docs docs --only UC-001; echo "exit=$?"; echo "== UC-002"; python3 $S --docs docs --only UC-002; echo "exit=$?"; ls docs docs/use_cases docs/adr 2>/dev/null
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/.opencode/skills/spec-review/references/review-checklist.md
+[Bash] ls registro | tail -5; tail -c 6000 registro/060-*.txt
+[Bash] python3 .opencode/skills/spec-review/scripts/spec_lint.py --docs docs --only UC-001
+[Bash] python3 .opencode/skills/spec-review/scripts/spec_lint.py --docs docs --only UC-002
+[Glob] docs/**/*.md
+[Bash] python3 /home/jpmencia/Documentos/IntegradorPOO2/.opencode/skills/spec-review/scripts/spec_lint.py --docs docs
+No puedo correr el lint (requiere aprobación). Sigo con la parte semántica y lo reporto.
+
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/docs/use_cases/UC-001-dar-de-alta-un-taller.md
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/docs/use_cases/UC-002-inscribir-un-participante.md
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/docs/entity_model.md
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/docs/requirements.md
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/docs/glossary.md
+[Grep] ^### BR|^[A-Z].*\.$
+[Bash] ls /home/jpmencia/Documentos/IntegradorPOO2/registro | grep spec-review
+[Grep] \| (warning|info) |Ready for Approved|^\*\*Lint|Since the last
+## Spec Review: UC-001, UC-002 y `docs/entity_model.md`
+
+**Lint:** no ejecutado. `spec_lint.py` pidió aprobación y en esta sesión no se concedió. En la corrida 056 dio 0 hallazgos, pero esta vez no hay salida que verifique el resultado.
+**Semántica:** 0 warnings, 2 infos. Es orientativa y no determinista: otra corrida puede formular u ordenar distinto.
+
+### Lint findings (deterministic)
+
+```text
+(sin salida: el comando
+ python3 .opencode/skills/spec-review/scripts/spec_lint.py --docs docs --only UC-001
+ y su par para UC-002 requieren aprobación y no se ejecutaron)
+```
+
+### Semantic findings (advisory)
+
+| Severity | File:Line | Element | Check | Finding |
+|----------|-----------|---------|-------|---------|
+| info | docs/use_cases/UC-002-inscribir-un-participante.md:24 | UC-002 step 5 | Completeness | El paso valida nombre y documento, pero no el taller, que BR-001 también declara obligatorio. A2 lo cubre porque su trigger es genérico («Faltan datos»), así que no cambia el comportamiento. |
+| info | docs/entity_model.md:12 | TALLER | Ambiguity | La descripción de la entidad dice «nombre, fecha, fecha límite…». Desde la corrección, el atributo se describe como «Fecha de inicio». El glosario (`glossary.md:6`) usa la misma palabra suelta. |
+
+### Since the last run
+
+- **Corregidos:** UC-001 Requirements (ahora lista C-005), UC-002 step 5 (ahora valida obligatoriedad y largos), TALLER.fecha (la descripción ya no usa el término a evitar «Fecha del taller») y TALLER.fecha_limite (la regla `fecha_limite <= fecha` quedó en **Constraints** de TALLER y no en la columna Validation Rules; igual cumple su propósito).
+- **Nuevo sobre texto cambiado:** UC-002 step 5 (info), que surge de la corrección del paso 5.
+- **Nuevo sobre texto sin cambios:** TALLER, descripción (info). Es una segunda opinión, no una regresión.
+
+También revisé las longitudes (100, 100 y 9), el cupo de 1 a 100, la coherencia de fechas y el cierre hasta la fecha límite inclusive. Comparé UC-001 y UC-002 con UC-005 BR-002 y el glosario y no encontré contradicciones.
+
+### Verdict
+
+**Ready for Approved:** pendiente. La parte semántica no deja ningún warning abierto, pero el veredicto exige que el lint termine con código 0 y no pude correrlo.
+
+Para cerrarlo, corré y pegame la salida de:
+
+```bash
+python3 .opencode/skills/spec-review/scripts/spec_lint.py --docs docs --only UC-001
+python3 .opencode/skills/spec-review/scripts/spec_lint.py --docs docs --only UC-002
+```
+
+Si los dos dan 0, la respuesta es **sí**, y no hace falta otra ronda por los infos. No toqué nada en `docs/` ni hice commits.
+
+[resultado] ok (success)
+Sesión: c309675c-d712-414b-a485-f8f5e925103c
