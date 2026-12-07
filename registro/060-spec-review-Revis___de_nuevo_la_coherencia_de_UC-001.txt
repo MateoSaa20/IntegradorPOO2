@@ -66,3 +66,133 @@ Si los dos dan 0, la respuesta es **sí**, y no hace falta otra ronda por los in
 
 [resultado] ok (success)
 Sesión: c309675c-d712-414b-a485-f8f5e925103c
+Fin: 2026-12-07 02:33:48  código de salida: 0
+
+[skill]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && git log --oneline -15 && echo "---STATUS---" && git status --short && echo "---DOCS---" && ls docs && echo "---UC---" && ls docs/use_cases -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && git show cc5a84c --stat && echo "=== FULL ===" && git show cc5a84c -> completed
+[read]  -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && python3 .opencode/skills/spec-review/scripts/spec_lint.py --docs docs 2>&1 | head -80; echo "=== EXIT: ${PIPESTATUS[0]} ===" -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && python3 .opencode/skills/spec-review/scripts/spec_lint.py --docs docs --only UC-001; echo "EXIT=$?"; echo "=== UC-002 ==="; python3 .opencode/skills/spec-review/scripts/spec_lint.py --docs docs --only UC-002; echo "EXIT=$?"; ls -la docs/.spec-lint-baseline.json 2>/dev/null || echo "no baseline" -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && sed -n '/## Business Rules/,$p' docs/use_cases/UC-003-cancelar-una-inscripcion.md; echo "=====UC-004====="; sed -n '/## Business Rules/,$p' docs/use_cases/UC-004-consultar-inscriptos.md; echo "=====UC-005====="; sed -n '/## Business Rules/,$p' docs/use_cases/UC-005-cerrar-inscripciones.md; echo "=====PUML====="; cat docs/use_cases.puml -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && git show 7cb932b -- docs/entity_model.md; echo "=====UC-001 C-005====="; git show 505727c -- docs/use_cases/UC-001-dar-de-alta-un-taller.md; echo "=====UC-002 step5====="; git show 07b3864 -- docs/use_cases/UC-002-inscribir-un-participante.md -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && ls src/main/resources/db/migration && echo "=== SQL ===" && cat src/main/resources/db/migration/*.sql && echo "=== ADR list ===" && ls docs/adr -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && grep -n -i "fecha\|documento\|cupo\|nombre\|estado\|longitud\|largo" docs/adr/*.md | head -60 -> completed
+[read]  -> completed
+[read]  -> completed
+[grep] REQ_STATUS_DRIFT|Approved|_STATUS -> completed
+[read]  -> completed
+[read]  -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && ls .opencode/skills/ && echo "--- validator present? ---" && ls .opencode/skills/use-case-spec/scripts/ 2>/dev/null && ls .opencode/skills/test-case/scripts/ 2>/dev/null; echo "--- test_cases dir? ---"; ls docs/test_cases 2>/dev/null || echo "no docs/test_cases"; echo "--- processes? ---"; ls docs/processes 2>/dev/null || echo "no docs/processes"; echo "--- lint json ---"; python3 .opencode/skills/spec-review/scripts/spec_lint.py --docs docs --format json -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && sed -n '1,30p' docs/use_cases/UC-003-cancelar-una-inscripcion.md; echo "=====UC-004====="; sed -n '1,30p' docs/use_cases/UC-004-consultar-inscriptos.md; echo "=====UC-005====="; sed -n '1,30p' docs/use_cases/UC-005-cerrar-inscripciones.md -> completed
+[grep] Trigger|solicita|paso 1|step 1|Main Success|Principal -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && python3 .opencode/skills/spec-review/scripts/spec_lint.py --docs docs; echo "EXIT=$?"; echo "=== docs untouched? ==="; git status --short docs/ -> completed
+[grep] Constraints|Validation Rules|Length/Precision|Constraints: -> completed
+[read]  -> completed
+[read]  -> completed
+[grep] Max length|Length/Precision -> completed
+[grep] Fecha del taller|fecha de inicio|Fecha de inicio -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && ls -R .opencode/skills/entity-model | head -30; echo "=== grep Max length en entity-model skill ==="; grep -rn "Max length" .opencode/skills/entity-model/ || echo "no aparece 'Max length' en el skill entity-model"; echo "=== Validation Rules table REFERENCE ==="; sed -n '1,80p' .opencode/skills/entity-model/references/REFERENCE.md -> completed
+[grep] activo|Activo|Actividad|Clausur|DNI|Cédula|Capacidad|Vacante|Curso|Alumno|Usuario|Administrador|Anotación|Registro|Reserva|Vencimiento|Clausura -> completed
+[grep] ^### BR-|^## |^\*\*Trigger -> completed
+[execute]  -> completed
+[execute]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[grep] ^\*\*Requirements:\*\*|^## Requirements|^Requirements: -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> error
+[read]  -> error
+[glob] docs/adr/*.md -> completed
+[read]  -> completed
+[glob] src/main/resources/db/migration/*.sql -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[grep] Validation Rules|Not Null|Max|Min|Values|Foreign Key|Optional|Sequence|Format -> completed
+[grep] Trigger|step 1|Paso 1|solicita|escenario principal|Main Success -> completed
+[read]  -> completed
+[grep] UC-00[1-5]|Bedel|actor -> completed
+[glob] .opencode/skills/entity-model/**/* -> completed
+[execute]  -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && python3 .opencode/skills/spec-review/scripts/spec_lint.py --docs docs; echo "EXIT=$?" -> completed
+[execute]  -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && git log --oneline -6 && echo "=== 7cb932b ===" && git show 7cb932b --stat && git show 7cb932b -- docs/entity_model.md | head -80 -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && echo "=== HEAD ===" && git log --oneline -3 && echo "=== docs history ===" && git log --oneline -8 -- docs/ && echo "=== status ===" && git status --short && echo "=== 505727c ===" && git show 505727c --stat --oneline | head -8 && git show 505727c -- docs/ | grep -E "^[+-]" | head -20 && echo "=== 07b3864 ===" && git show 07b3864 --stat --oneline | head -8 && git show 07b3864 -- docs/ | grep -E "^[+-]" | head -30 -> completed
+[execute]  -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && ls -la registro | tail -8 && echo "=== 060 ===" && head -12 "registro/060-spec-review-Revis___de_nuevo_la_coherencia_de_UC-001.txt" 2>/dev/null && echo "=== tracked? ===" && git ls-files registro | tail -4 -> completed
+[execute]  -> completed
+[execute]  -> completed
+Reviso el estado final y cierro con el reporte.
+
+## Spec Review: UC-001, UC-002 y el modelo de entidades
+
+**Lint:** 0 errores, 0 warnings, 0 info, 0 suprimidos por baseline — no bloquea el build
+**Semantic:** 1 warning (fuera del alcance pedido), 3 infos — advisory
+
+### Lint findings (deterministic)
+
+```
+$ python3 .opencode/skills/spec-review/scripts/spec_lint.py --docs docs
+0 error(s), 0 warning(s), 0 info(s), 0 suppressed by baseline
+```
+
+Exit 0. Repetido con `--only UC-001` y `--only UC-002`: idéntico, 0 hallazgos. No existe `docs/.spec-lint-baseline.json`.
+
+### Semantic findings (advisory)
+
+| Severity | File:Line | Element | Check | Finding |
+|----------|-----------|---------|-------|---------|
+| warning | docs/use_cases/UC-003-cancelar-una-inscripcion.md:12 | UC-003 Requirements | NFR/Constraints | C-006 exige control de concurrencia optimista para «inscribir, cancelar y cerrar», pero UC-003 lista solo C-001..C-004. El conflicto de versión queda implícito en el mensaje de A1 (ADR-008 lo traduce a «La inscripción ya no está vigente.»), sin trace explícito a la constraint. Fuera del alcance solicitado. |
+| info | docs/use_cases/UC-001-dar-de-alta-un-taller.md:24 | UC-001 step 5 (y BR-004, postcondition) | Entity model consistency | «da de alta el taller en estado abierto» no corresponde a ningún atributo: el modelo guarda el cierre como el booleano `inscripcion_cerrada` y ADR-011 prohíbe explícitamente un enum o una máquina de estados para ese cierre. Además, el glosario llama «Taller abierto» a un estado *derivado* (no cerrado y fecha límite hoy o posterior), que no es lo mismo que el «estado abierto» de UC-001. |
+| info | docs/use_cases/UC-002-inscribir-un-participante.md:49 | UC-002 A3–A7 | NFR/Constraints | NFR-002 exige que todo rechazo de una regla de negocio muestre un mensaje en español «sin perder los datos ingresados», pero solo A2 (línea 41) lo dice. A3 (cupo), A4 (duplicado), A5 (cerrado), A6 (fecha vencida) y A7 (conflicto) terminan sin decir si el nombre y el documento ingresados sobreviven al rechazo. |
+| info | docs/entity_model.md:21 | TALLER.inscripcion_cerrada | Entity model consistency | La tabla solo dice `Not Null`: no declara el valor inicial. ADR-011 y la migración V004 fijan `FALSE` (lo mismo con `INSCRIPCION.estado`, que UC-002 BR-004 deja siempre en `VIGENTE`). Quien implemente solo desde el modelo no encuentra qué escribir al insertar. |
+
+Parte B no es determinística: una segunda corrida puede formular o rankear distinto. Se aplicaron las diez secciones del checklist; duplicación, nivel, testabilidad y actores no dieron hallazgos.
+
+### Since the last run
+
+- **Fixed:** UC-001 Requirements (NFR/Constraints) — C-005 agregado en `505727c`
+- **Fixed:** UC-002 step 5 (Completeness) — validaciones agregadas en `07b3864`, que también movió el trigger de A2 de step 3 a step 5
+- **Fixed:** `TALLER.fecha` (Ambiguity) y `TALLER.fecha_limite` (Entity model) — `7cb932b`
+- **Aceptado antes, no se repite:** `Max length: N` en Validation Rules del modelo (desviación autorizada del vocabulario cerrado del skill `entity-model`, y duplicación del largo con Length/Precision tras `7cb932b`)
+- **New on unchanged text:** UC-001 step 5, UC-002 A3–A7, `TALLER.inscripcion_cerrada` — segunda opinión, no regresión
+- **New on unchanged text, fuera del alcance:** UC-003 Requirements (C-006)
+
+### Verdict
+
+**Ready for Approved:** yes — para UC-001, UC-002 y el modelo de entidades
+
+La Parte A pasa con exit 0 y no queda ningún warning semántico abierto en el alcance pedido: los dos warnings del review anterior (registro/056) están cerrados, y los dos `info` del `entity_model` también. El único warning abierto vive en UC-003, fuera de lo que pediste revisar; si ese caso se auditara con el mismo criterio, su veredicto sería «no» hasta cerrarlo.
+
+### Handoff
+
+- Warning fuera de alcance (UC-003 Requirements sin C-006) → `/use-case-spec UC-003`
+- Los tres `info` quedan listados en el reporte; no propongo comando para ninguno.
+
+No toqué nada bajo `docs/` (el skill es solo lectura) y el árbol quedó limpio.
+
+¿Querés que ejecute `/use-case-spec UC-003` para cerrar el link a C-006?
+
+Sesión: ses_db189a634ffe8gNF71W8MR0gn5
