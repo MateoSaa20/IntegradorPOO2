@@ -1,0 +1,37 @@
+Comando: continuar c309675c-d712-414b-a485-f8f5e925103c: Corregí la regla de permisos del script; probá de nuevo el lint de UC-001 y UC-002 y cerrá el veredicto.
+Modelo: claude-opus-5-5
+Inicio: 2026-12-07 00:42:50
+Fin: 2026-12-07 00:43:00  código de salida: 0
+
+[Bash] python3 .opencode/skills/spec-review/scripts/spec_lint.py --docs docs --only UC-001
+[Bash] python3 .opencode/skills/spec-review/scripts/spec_lint.py --docs docs --only UC-002
+Ahora sí corrió el lint, y con eso puedo cerrar el veredicto.
+
+## Spec Review: UC-001, UC-002 y `docs/entity_model.md` (cierre)
+
+**Lint:** 0 errores, 0 warnings, 0 infos y nada suprimido por baseline, así que no bloquea el build.
+**Semántica:** 0 warnings y 2 infos. Es solo orientativa y no cambia respecto del reporte anterior.
+
+### Lint findings (deterministic)
+
+```text
+UC-001: 0 error(s), 0 warning(s), 0 info(s), 0 suppressed by baseline
+UC-002: 0 error(s), 0 warning(s), 0 info(s), 0 suppressed by baseline
+```
+
+Las dos corridas terminaron sin error: el tool no informó un código de salida distinto de 0.
+
+### Verdict
+
+**Ready for Approved:** **sí**. El lint no tiene hallazgos y no queda ningún warning semántico abierto.
+
+Quedan dos infos, que no hace falta corregir y no justifican otra ronda:
+- **UC-002, paso 5:** no menciona que valida el taller, aunque A2 ya cubre ese caso.
+- **Descripción de TALLER:** dice «fecha» a secas en lugar de «fecha de inicio».
+
+Ya quedaron corregidos los dos warnings de la corrida 056 (C-005 en UC-001 y la validación en el paso 5 de UC-002) y los dos infos del modelo de entidades.
+
+No toqué nada en `docs/` ni hice commits.
+
+[resultado] ok (success)
+Sesión: c309675c-d712-414b-a485-f8f5e925103c
