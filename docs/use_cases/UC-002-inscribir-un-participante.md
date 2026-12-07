@@ -9,7 +9,7 @@
 **Trigger:** Un participante pide inscribirse en un taller de extensión  
 **Status:** Approved  
 
-**Requirements:** [FR-002, NFR-001, NFR-002, C-001, C-002, C-003, C-004](../requirements.md)
+**Requirements:** [FR-002, NFR-001, NFR-002, C-001, C-002, C-003, C-004, C-005, C-006](../requirements.md)
 
 ## Preconditions
 
