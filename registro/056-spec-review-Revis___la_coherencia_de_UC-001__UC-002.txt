@@ -1,0 +1,62 @@
+Comando: /spec-review Revisá la coherencia de UC-001, UC-002 y el modelo de entidades tras agregar la regla de largo de nombre y documento.
+Modelo: opencode/deepseek-v4.1-flash-free
+Inicio: 2026-12-06 23:49:13
+Fin: 2026-12-06 23:51:43  código de salida: 0
+
+I'll load the skill first, then follow its full flow.
+
+[skill]  -> completed
+Scope: UC-001, UC-002, and the entity model. Let me look at the docs structure and run the lint.
+
+[shell] ls docs/ docs/use_cases/ docs/test_cases/ 2>/dev/null; echo "---ADR---"; ls docs/adr 2>/dev/null -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && python3 .opencode/skills/spec-review/scripts/spec_lint.py --docs docs 2>&1 | head -100 -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && sed -n '/## Business Rules/,$p' docs/use_cases/UC-003-cancelar-una-inscripcion.md docs/use_cases/UC-004-consultar-inscriptos.md docs/use_cases/UC-005-cerrar-inscripciones.md -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && cat docs/use_cases.puml && echo "=== GIT ===" && git log --oneline -8 && echo "=== STATUS ===" && git status --short && echo "=== DIFF STAT ===" && git diff --stat HEAD~3 2>/dev/null | tail -20 -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && grep -n "Requirements:" docs/use_cases/*.md && echo "=== registro ===" && ls registro | tail -5 -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && python3 .opencode/skills/spec-review/scripts/spec_lint.py --docs docs --only UC-001; python3 .opencode/skills/spec-review/scripts/spec_lint.py --docs docs --only UC-002; ls -la docs/.spec-lint-baseline.json 2>/dev/null || echo "no baseline" -> completed
+## Spec Review: UC-001, UC-002 y el modelo de entidades
+
+**Lint:** 0 errores, 0 warnings, 0 info, 0 suprimidos por baseline — no bloquea el build
+**Semantic:** 2 warnings, 2 infos — advisory
+
+### Lint findings (deterministic)
+
+```
+$ python3 .opencode/skills/spec-review/scripts/spec_lint.py --docs docs
+0 error(s), 0 warning(s), 0 info(s), 0 suppressed by baseline
+```
+
+Verificado también con `--only UC-001` y `--only UC-002`: idéntico, 0 hallazgos.
+
+### Semantic findings (advisory)
+
+| Severity | File:Line | Element | Check | Finding |
+|----------|-----------|---------|-------|---------|
+| warning | docs/use_cases/UC-001-dar-de-alta-un-taller.md:12 | UC-001 Requirements | NFR/Constraints | BR-001 y A2 comparan la «fecha de alta» (el día de hoy) contra la fecha límite, pero la línea no lista **C-005** (reloj inyectado en America/Argentina/Buenos_Aires, ADR-009). UC-002 sí lo lista por el mismo motivo. |
+| warning | docs/use_cases/UC-002-inscribir-un-participante.md:24 | UC-002 step 5 | Completeness | El escenario principal nunca valida los datos ingresados: el paso 5 solo verifica que el taller siga abierto. BR-001 y A2 (largos de nombre y documento) no tienen paso que los aplique; UC-001 sí lo hace en su paso 5 («valida los datos y la coherencia de las fechas»). |
+| info | docs/entity_model.md:18 | TALLER.fecha | Ambiguity | La descripción «Fecha del taller» es justamente el sinónimo que el glosario marca como *Avoid* de «Fecha de inicio». |
+| info | docs/entity_model.md:19 | TALLER.fecha_limite | Entity model | UC-001 BR-001 y el glosario exigen `fecha_limite <= fecha`; en Validation Rules solo figura `Not Null`, mientras `cupo` sí declara `Min: 1, Max: 100`. La regla no está reflejada en el modelo. |
+
+Parte B no es determinística: una segunda corrida puede formular o rankear distinto. La regla nueva en sí está coherente: 100 / 100 / 9 coinciden entre UC-001 BR-001 y A1, UC-002 BR-001 y A2, y las Validation Rules del modelo, con los mensajes idénticos al texto del caso de uso.
+
+### Verdict
+
+**Ready for Approved:** no — 2 semantic warnings abiertos
+
+La Parte A pasa (exit 0). Los dos warnings son de coherencia con el resto de la spec, no de la regla de largo recién agregada: a UC-001 le falta C-005 en su línea de requisitos y a UC-002 le falta el paso que aplica las validaciones que sus propias reglas y flujos exigen.
+
+### Handoff
+
+- Warnings (UC-001 Requirements, UC-002 step 5) → `/use-case-spec UC-001` y `/use-case-spec UC-002`
+
+Los dos `info` quedan en el reporte; si querés el del `entity_model.md`, se corrige con `/entity-model`, pero no bloquean nada.
+
+¿Ejecuto `/use-case-spec UC-002` y `/use-case-spec UC-001` para cerrar los dos warnings?
+
+Sesión: ses_db19839d1ffeitcJ42HLmD984E
