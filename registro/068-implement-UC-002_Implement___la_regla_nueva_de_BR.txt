@@ -1,0 +1,135 @@
+Comando: /implement UC-002 Implementá la regla nueva de BR-001, A2 y del paso 5: el documento no puede superar los 9 caracteres y el nombre del participante los 100, con los mensajes exactos El documento no puede tener más de 9 caracteres. y El nombre no puede tener más de 100 caracteres. Validalo en la entidad Inscripcion y poné maxlength en los inputs del formulario de inscripción. No crees tests.
+Modelo: nvidia/minimaxai/minimax-m3.1-flash
+Inicio: 2026-12-07 03:25:09
+Fin: 2026-12-07 05:11:58  código de salida: 0
+
+[skill]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+Voy a explorar el estado real del repo antes de tocar nada.
+
+[execute]  -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && git status --short && echo "--- log ---" && git log --oneline -15 && echo "--- files ---" && ls docs/use_cases/ && find src/main -name "*.java" | sort && find src/main/jte -name "*.jte" | sort -> completed
+[read]  -> completed
+[execute]  -> completed
+[grep] FR-002|NFR-001|NFR-002|C-001|C-002|C-003|C-004|C-005|C-006 -> completed
+[read]  -> completed
+[read]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[read]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && echo "=== baa9697 stat ===" && git show baa9697 --stat --oneline | head -20 && echo "=== baa9697 diff jte ===" && git show baa9697 -- src/main/jte/alta/formulario.jte && echo "=== adr ===" && find docs -path "*adr*" -name "*.md" | sort && echo "=== registro tail ===" && ls registro/ | tail -8 && echo "=== entity_model INSCRIPCION ===" && grep -n "INSCRIPCION" -A 25 docs/entity_model.md | head -70 -> completed
+[read]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+El repo ya tiene la regla en la entidad; falta lo que pide este comando. Verifico el resto del flujo del skill.
+
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && echo "=== e9a59e6 diff ===" && git show e9a59e6 --stat --oneline | head && git show e9a59e6 -- src/main/java/edu/unam/talleres/modelo/Inscripcion.java | head -60 && echo "=== glossary ===" && cat docs/glossary.md && echo "=== ADR titles ===" && grep -n "^#\|^\*\*Decision\|^\*\*Estado\|^\*\*Status" docs/adr/*.md | head -60 -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && echo "=== ADR-002 ===" && cat docs/adr/ADR-002.md && echo "=== ADR-004 ===" && cat docs/adr/ADR-004.md && echo "=== pom ===" && cat pom.xml && echo "=== props ===" && find src/main/resources -name "application*" -exec cat {} \; -> completed
+[grep] documento|nombre -> completed
+[execute]  -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && ls *.sh && echo "=== tail of ejecutar.sh ===" && tail -40 ejecutar.sh && echo "=== pantalla.md ===" && ls docs/pantalla.md 2>/dev/null && echo "=== service ===" && cat src/main/java/edu/unam/talleres/servicio/InscripcionService.java -> completed
+[read]  -> completed
+[read]  -> completed
+Ya tengo el mapa completo. Estado real:
+
+- **Spec UC-002**: `Approved`, y la regla nueva YA está en BR-001, A2 y el paso 5 (commits previos de `/use-case-spec`).
+- **Entidad `Inscripcion`**: ya valida nombre ≤100 y documento ≤9 con los mensajes exactos y la marca `// UC-002 BR-001` (commit `e9a59e6`).
+- **Lo que falta**: los `maxlength` en los inputs de `src/main/jte/inscribir/formulario.jte` (UC-001 ya lo tiene en su formulario, run 067).
+
+Aplico el cambio pendiente en la plantilla.
+
+[edit]  -> completed
+[edit]  -> completed
+[read]  -> completed
+La entidad ya tenía la regla (commit `e9a59e6`); el `maxlength` faltaba. Ahora compilo, como exige el paso 7 del skill.
+
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && ./mvnw -q test-compile 2>&1 | tail -20 && echo "EXIT=$?" -> completed
+[read]  -> completed
+[grep] repeat\( -> completed
+El `maxlength` no rompe los tests existentes (MockMvc manda los parámetros directo; los IT llenan valores cortos). Igual lo verifico.
+
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && ./mvnw -q test -Dtest='UC002InscribirUnParticipanteTest' 2>&1 | tail -30 && echo "EXIT=$?" -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && grep -h "Tests run" target/surefire-reports/*.txt 2>/dev/null && echo "--- IT ---" && ./mvnw -q verify -Dit.test=UC002InscribirUnParticipanteIT -Dsurefire.skip=true 2>&1 | grep -E "Tests run|ERROR|BUILD" | head -20; echo "EXIT=$?" -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && ls -la target/failsafe-reports/ 2>/dev/null | head -20 && echo "--- summary ---" && grep -h -E "Tests run|test=" target/failsafe-reports/*.txt 2>/dev/null | head -20 -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && ls -la target/failsafe-reports/*.txt target/failsafe-reports/*.xml 2>/dev/null && echo "--- freshest report content ---" && grep -h -E "Tests run" target/failsafe-reports/edu.unam.talleres.controlador.UC002InscribirUnParticipanteIT.txt -> completed
+Verifico el estado del RDD y la evaluación nativa de riesgo del cambio.
+
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && which gentle-ai && gentle-ai review mode status 2>&1 | head -20 -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && gentle-ai review assess --cwd /home/jpmencia/Documentos/IntegradorPOO2 --agent opencode --json 2>&1 | head -40 -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && git status --short && echo "=== capabilities ===" && gentle-ai review capabilities --contract gentle-ai.review-integration/v2 2>&1 | head -40 && echo "=== opencode version ===" && opencode --version 2>&1 | head -3 -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && gentle-ai review capabilities --contract gentle-ai.review-integration/v2 2>&1 | tail -60 -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && gentle-ai review capabilities --contract gentle-ai.review-integration/v2 2>&1 | grep -n "start_lens_selection\|lens" | head -20 -> completed
+El assessment da `review_due: true` (high_risk). Entro al ciclo nativo de review con el STATUS selectorless.
+
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && gentle-ai review status --cwd /home/jpmencia/Documentos/IntegradorPOO2 --contract gentle-ai.review-integration/v2 --agent opencode --next-transition --lenses readability,reliability --lenses-reason "Agrega maxlength a los inputs nombre y documento de la plantilla JTE de inscripción: cambia el HTML servido y el límite que el navegador admite en los campos del formulario de UC-002" 2>&1 | head -80 -> completed
+El review nativo no está disponible en este runtime (fallo de transporte, no del cambio). Sigo con la verificación ordinaria: suite completa una vez.
+
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && ./mvnw verify 2>&1 | grep -E "Tests run:|BUILD|ERROR" | tail -25 -> completed
+Todo verde: 76 unitarias/MockMvc + 25 IT, BUILD SUCCESS. Guardo el hallazgo en memoria y cierro.
+
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+Listo. Corrí el flujo completo del skill `implement` para UC-002.
+
+## Qué encontré al reconciliar
+
+El comando pedía tres cosas, pero dos ya estaban hechas:
+
+| Pedido | Estado real |
+|---|---|
+| Spec UC-002 con BR-001, A2 y paso 5 | ✅ Ya estaba (runs previos de `/use-case-spec`) |
+| Validación en la entidad `Inscripcion` | ✅ Ya estaba (commit `e9a59e6`), con los mensajes exactos y la marca `// UC-002 BR-001` |
+| `maxlength` en los inputs de inscripción | ❌ **Faltaba** → corregido |
+
+El skill manda reconciliar en vez de duplicar, así que solo toqué lo que faltaba.
+
+## Cambio aplicado
+
+`src/main/jte/inscribir/formulario.jte`:
+- input `nombre` → `maxlength="100"`
+- input `documento` → `maxlength="9"`
+
+Idéntico al patrón que el run 067 ya aplicó en el formulario de alta de UC-001. El `maxlength` es solo una ayuda del navegador: la regla de verdad sigue en el constructor de `Inscripcion`, que rechaza con `El documento no puede tener más de 9 caracteres.` y `El nombre no puede tener más de 100 caracteres.` y el controller re-renderiza el formulario conservando lo tipeado (NFR-002).
+
+## Verificación
+
+- `./mvnw -q test-compile` → OK (la plantilla JTE tipa; si el atributo no existiera, falla acá, no en el navegador)
+- `./mvnw verify` → **BUILD SUCCESS**, 76 unitarias/MockMvc + 25 IT, 0 fallos
+- No creé tests, no toqué `**Status:**`, no corrí la auditoría
+
+## Dos cosas que debés saber
+
+1. **El review nativo (RDD) no pudo correr**: `gentle-ai review status` devuelve `immutable_review_transport_unsupported` porque este runtime de OpenCode (v2.4.4) no tiene la declaración de relay del plugin V2 gestionado. Es el mismo bloqueo del run 067, no algo del cambio. La verificación ordinaria quedó cubierta.
+
+2. **Punto abierto de spec** (ya conocido, no lo toqué): en el código las validaciones de datos corren **después** de las de taller cerrado/cupo/duplicado, mientras que el paso 5 de la spec lista primero la validación de datos. Es una decisión de la spec, no del código — si querés que el orden del paso 5 se respete al pie de la letra, hay que arbitrarlo en `/use-case-spec`.
+
+**Siguiente: /spring-boot-test UC-002**
+
+Sesión: ses_db0d2884bffeNpvAHk3W0YjCx4

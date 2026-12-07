@@ -29,11 +29,11 @@
             </div>
             <div class="mb-3">
                 <label class="form-label" for="nombre">Nombre</label>
-                <input class="form-control" id="nombre" name="nombre" type="text" value="${formulario.nombre()}"/>
+                <input class="form-control" id="nombre" name="nombre" type="text" maxlength="100" value="${formulario.nombre()}"/>
             </div>
             <div class="mb-3">
                 <label class="form-label" for="documento">Documento</label>
-                <input class="form-control" id="documento" name="documento" type="text" value="${formulario.documento()}"/>
+                <input class="form-control" id="documento" name="documento" type="text" maxlength="9" value="${formulario.documento()}"/>
             </div>
             <button class="btn btn-primary" type="submit">Inscribir</button>
         </form>
