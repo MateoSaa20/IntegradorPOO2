@@ -173,6 +173,14 @@ Hoy: `alta`, `inscribir`, `cancelar`, `consultar`, `inicio`. Ciclo: `alta.Taller
 | 6.4 | Auditoría final de cobertura por UC | `/coverage-check` | — | Juan Pablo Mencia | 2026-12-06 |
 | 6.5 | `registro/` tiene salida y sesión de cada corrida | — | — | Juan Pablo Mencia | 2026-12-06 |
 | 6.6 | Historial: cada 🤖 tiene su 📝 anterior | — | — | Juan Pablo Mencia | 2026-12-06 |
-| 6.7 | Merge final y entrega | — | 🔀 | | |
+| 6.7 | UC-001: el nombre del taller no supera los 100 caracteres (BR-001 y A1, mensaje exacto) | `/use-case-spec` | 🤖 `/use-case-spec UC-001` (`1f90d9c`) | Juan Pablo Mencia | 2026-12-06 |
+| 6.8 | UC-002: documento ≤ 9 y nombre ≤ 100 caracteres (BR-001 y A2, mensajes exactos) | `/use-case-spec` | 🤖 `/use-case-spec UC-002` (`8626c7e`) | Juan Pablo Mencia | 2026-12-06 |
+| 6.9 | Modelo de entidades: largos máximos como regla de validación, sin perder Length/Precision | `/entity-model` | 🤖 `/entity-model` (`f8276fc`, `7cb932b`) | Juan Pablo Mencia | 2026-12-06 |
+| 6.10 | Revisar UC-001, UC-002 y el modelo, y corregir los warnings (C-005 en UC-001, validación en el paso 5 de UC-002) | `/spec-review`, `/use-case-spec` | 🤖 `cc5a84c`, `505727c`, `07b3864`; revisión final `c3f644b`: Ready for Approved, lint en 0 | Juan Pablo Mencia | 2026-12-07 |
+| 6.11 | Implementar el largo máximo en `Taller` | `/implement` | 🤖 `/implement UC-001` (`b04f2f3`) | Juan Pablo Mencia | 2026-12-07 |
+| 6.12 | Implementar el largo máximo en `Inscripcion` | `/implement` | 🤖 `/implement UC-002` (`e9a59e6`) | Juan Pablo Mencia | 2026-12-07 |
+| 6.13 | MockMvc de los bordes de largo (100/101 y 9/10) | `/spring-boot-test` | 🤖 `/spring-boot-test UC-001` (`8aa167b`), `UC-002` (`d5db106`) | Juan Pablo Mencia | 2026-12-07 |
+| 6.14 | `./mvnw verify` completo: 76 pruebas + 25 IT en verde | — | — | Juan Pablo Mencia | 2026-12-07 |
+| 6.15 | Merge final y entrega | — | 🔀 | | |
 
 > 🏁 **Hito semana 2:** partes 3, 4 y 5 completas y entregadas.
