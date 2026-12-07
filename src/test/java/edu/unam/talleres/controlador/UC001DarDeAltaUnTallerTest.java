@@ -36,6 +36,8 @@ class UC001DarDeAltaUnTallerTest extends TestDeCasoDeUso {
             "La fecha límite de inscripción debe ser posterior a la fecha de alta"
                     + " y no posterior a la fecha de inicio.";
 
+    private static final String NOMBRE_DEMASIADO_LARGO = "El nombre no puede tener más de 100 caracteres.";
+
     @Test
     @UseCase(id = "UC-001", businessRules = {"BR-001", "BR-002", "BR-003", "BR-004"})
     void daDeAltaElTallerAbierto() throws Exception {
@@ -238,6 +240,39 @@ class UC001DarDeAltaUnTallerTest extends TestDeCasoDeUso {
                 .andExpect(content().string(containsString(CUPO_INVALIDO)));
 
         assertSinTalleres();
+    }
+
+    @Test
+    @UseCase(id = "UC-001", scenario = "A1: Datos faltantes o inválidos", businessRules = {"BR-001"})
+    void rechazaElNombreDeMasDeCienCaracteresYConservaLoIngresado() throws Exception {
+        String fecha = fechaFutura();
+        String fechaLimite = fechaLimiteFutura();
+        String nombre = "a".repeat(101);
+
+        alta(nombre, fecha, fechaLimite, "20")
+                .andExpect(status().isOk())
+                .andExpect(view().name("alta/formulario"))
+                .andExpect(model().attribute("formulario",
+                        FormularioAltaTaller.conError(nombre, fecha, fechaLimite, "20", NOMBRE_DEMASIADO_LARGO)))
+                .andExpect(content().string(containsString(NOMBRE_DEMASIADO_LARGO)));
+
+        assertSinTalleres();
+    }
+
+    @Test
+    @UseCase(id = "UC-001", businessRules = {"BR-001"})
+    void aceptaElNombreDeCienCaracteres() throws Exception {
+        String fecha = fechaFutura();
+        String fechaLimite = fechaLimiteFutura();
+        String nombre = "a".repeat(100);
+
+        alta(nombre, fecha, fechaLimite, "20")
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/talleres/nuevo"))
+                .andExpect(flash().attribute("mensaje", "Taller dado de alta."));
+
+        assertEquals(List.of(new TallerGuardado(nombre, LocalDate.parse(fecha, FORMATO),
+                LocalDate.parse(fechaLimite, FORMATO), 20)), talleresGuardados());
     }
 
     private ResultActions alta(String nombre, String fecha, String fechaLimite, String cupo) throws Exception {

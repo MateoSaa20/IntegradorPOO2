@@ -1,0 +1,37 @@
+Comando: /spring-boot-test UC-001 Agregá los casos de prueba de la regla nueva de BR-001 y A1: un nombre de taller de 101 caracteres se rechaza con el mensaje exacto «El nombre no puede tener más de 100 caracteres.» sin perder los datos ingresados, y uno de 100 caracteres se acepta. No cambies las pruebas existentes.
+Modelo: claude-opus-5-5
+Inicio: 2026-12-07 01:22:23
+Fin: 2026-12-07 01:23:23  código de salida: 0
+
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/.opencode/skills/spring-boot-test/SKILL.md
+[Glob] {docs/use_cases/UC-001*,src/test/**/UC001*}
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/docs/use_cases/UC-001-dar-de-alta-un-taller.md
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC001DarDeAltaUnTallerTest.java
+[Grep] 100 caracteres
+La regla ya vive en `Taller` (UC-001 BR-001), el caso está `Approved`. Agrego los dos tests sin tocar los existentes.
+
+[Edit] /home/jpmencia/Documentos/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC001DarDeAltaUnTallerTest.java
+[Edit] /home/jpmencia/Documentos/IntegradorPOO2/src/test/java/edu/unam/talleres/controlador/UC001DarDeAltaUnTallerTest.java
+[Bash] ls mvnw >/dev/null 2>&1 && ./mvnw -q test -Dtest=UC001DarDeAltaUnTallerTest 2>&1 | tail -30; echo "exit=${PIPESTATUS[0]}"
+[Bash] ./mvnw test -Dtest=UC001DarDeAltaUnTallerTest 2>&1 | grep -E "Tests run|FAIL|ERROR|BUILD" | tail -20
+Verde. Corro la suite unitaria completa para confirmar que nada más se movió.
+
+[Bash] ./mvnw test 2>&1 | grep -E "Tests run:|FAIL|BUILD" | tail -5
+[mcp__engram__mem_save] 
+Agregué los dos tests en `src/test/java/edu/unam/talleres/controlador/UC001DarDeAltaUnTallerTest.java` y no cambié ninguna de las pruebas existentes:
+
+- **`rechazaElNombreDeMasDeCienCaracteresYConservaLoIngresado`** (A1, BR-001): un nombre de 101 caracteres vuelve a `alta/formulario` con el mensaje exacto «El nombre no puede tener más de 100 caracteres.». El formulario conserva lo que se ingresó y no se guarda ningún taller.
+- **`aceptaElNombreDeCienCaracteres`** (flujo principal, BR-001): un nombre de 100 caracteres redirige con «Taller dado de alta.» y el taller queda guardado con todos sus datos.
+
+La regla ya estaba implementada en `Taller.java:48`, en la entidad y no solo en el test.
+
+**Pruebas:** la clase pasa 15/15 y la suite completa de `./mvnw test` pasa 73/73. No corrí las pruebas de navegador (IT).
+
+No hice commit, como pediste. Tampoco quedó guardada la nota en Engram porque esa herramienta no tiene permiso; no afecta al resultado.
+
+Risk: none (solo se agregaron tests).
+
+Siguiente: /coverage-check UC-001
+
+[resultado] ok (success)
+Sesión: 3605a20b-ad9c-4ed7-92d9-39ee7f45e7db
