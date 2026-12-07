@@ -59,6 +59,7 @@ public class CierreService {
         Taller taller = talleres.buscarParaCerrar(tallerId)
                 .orElseThrow(() -> new InscripcionException("El taller elegido no es válido."));
         taller.cerrar(LocalDate.now(clock));
+        // UC-005 BR-004: el cierre no modifica las inscripciones vigentes del taller.
         talleres.save(taller);
     }
 }
