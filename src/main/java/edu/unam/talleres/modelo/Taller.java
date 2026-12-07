@@ -45,6 +45,10 @@ public class Taller {
         if (nombre == null || nombre.isBlank()) {
             throw new TallerException("El nombre es obligatorio.");
         }
+        // UC-001 BR-001: el nombre del taller no puede superar los 100 caracteres.
+        if (nombre.strip().length() > 100) {
+            throw new TallerException("El nombre no puede tener más de 100 caracteres.");
+        }
         if (fecha == null) {
             throw new TallerException("La fecha de inicio es obligatoria.");
         }

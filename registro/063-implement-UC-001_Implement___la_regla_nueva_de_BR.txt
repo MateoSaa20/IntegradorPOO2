@@ -1,0 +1,62 @@
+Comando: /implement UC-001 Implementá la regla nueva de BR-001 y A1: el nombre del taller no puede superar los 100 caracteres, con el mensaje exacto «El nombre no puede tener más de 100 caracteres.» sin perder los datos ingresados. No cambies nada más.
+Modelo: claude-opus-5-5
+Inicio: 2026-12-07 01:14:48
+Fin: 2026-12-07 01:15:33  código de salida: 0
+
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/.opencode/skills/implement/SKILL.md
+[Bash] ls docs docs/use_cases docs/adr 2>/dev/null; cat docs/use_cases/UC-001*.md; ls docs/**/adr 2>/dev/null
+Status `Approved`. Sigo con requisitos, glosario, ADRs y modelo.
+
+[Bash] grep -E '^\|? *(FR-001|NFR-001|NFR-002|C-00[1-5])\b' docs/requirements.md; echo ---; cat docs/glossary.md | head -60; echo ---; for f in docs/adr/*.md; do echo "== $f"; sed -n '1,40p' $f; done
+[Grep] (FR-001|NFR-001|NFR-002|C-00[1-5])\b
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/docs/glossary.md
+[Bash] head -n 30 docs/adr/ADR-0*.md
+Ahora el modelo de entidades (taller) y el código existente de UC-001.
+
+[Grep] nombre|Max length
+[Grep] UC-001
+[Grep] nombre
+Esquema ya en 100, sin migración nueva. Leo la entidad, el controlador y servicio de alta.
+
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/src/main/java/edu/unam/talleres/modelo/Taller.java
+[Bash] ls src/main/java/edu/unam/talleres/*/ src/main/jte/*/ && grep -rln "Taller(" src/main/java/edu/unam/talleres/servicio src/main/java/edu/unam/talleres/controlador src/main/java/edu/unam/talleres/dto
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/src/main/java/edu/unam/talleres/controlador/TallerController.java
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/src/main/java/edu/unam/talleres/servicio/TallerService.java
+[Read] /home/jpmencia/Documentos/IntegradorPOO2/src/main/jte/alta/formulario.jte
+Pre-chequeo del paso 5 (pom y propiedades) antes de editar:
+
+[Bash] grep -nE "spring-boot-starter-web|spring-boot-starter-data-jpa|flyway-core|jte-spring-boot-starter-3|jte-maven-plugin|<goal>generate</goal>|<sourceDirectory>|<contentType>" pom.xml; grep -nE "gg.jte.(use-precompiled-templates|development-mode)" src/main/resources/application.properties
+[Bash] grep -nE "flyway" pom.xml
+Módulo completo. El controlador ya devuelve los datos ingresados ante cualquier `TallerException`, así que la regla solo va en la entidad:
+
+[Edit] /home/jpmencia/Documentos/IntegradorPOO2/src/main/java/edu/unam/talleres/modelo/Taller.java
+[Bash] mvn -q test-compile 2>&1 | tail -20; echo "exit=$?"
+[Bash] mvn -q test-compile
+[mcp__engram__mem_save] 
+Agregué la regla nueva de UC-001 BR-001/A1 en un solo lugar, pero **no pude compilar**: `mvn -q test-compile` (paso 7) necesita tu aprobación y no se ejecutó. Hasta que corra no está confirmado que compile.
+
+**Qué cambié** (`src/main/java/edu/unam/talleres/modelo/Taller.java`, en el constructor, justo después del control de nombre obligatorio):
+
+```java
+// UC-001 BR-001: el nombre del taller no puede superar los 100 caracteres.
+if (nombre.strip().length() > 100) {
+    throw new TallerException("El nombre no puede tener más de 100 caracteres.");
+}
+```
+
+**Por qué alcanza con eso:**
+- **Datos ingresados:** ante cualquier `TallerException`, `TallerController` ya vuelve al formulario con `FormularioAltaTaller.conError(...)` y los valores tal como se cargaron. Por eso no toqué ni el controlador ni la plantilla.
+- **Esquema:** V001 ya define `nombre VARCHAR(100)` y `entity_model.md` dice `Max length: 100`, así que no hace falta una migración nueva.
+- **Ubicación:** la regla mira una sola entidad, así que va en `Taller` (ADR-002) y no en el controlador.
+- **Verificaciones previas:** UC-001 está en `Approved`, todos los requisitos enlazados existen, y el `pom.xml` y las propiedades de JTE están como pide el skill.
+
+Un detalle: el largo se mide sobre el nombre sin espacios al principio ni al final, que es lo que se guarda en la base.
+
+No hay preguntas abiertas sobre la especificación. Tampoco pude guardar la nota en Engram porque esa herramienta también pedía permiso.
+
+Para terminar falta correr `mvn -q test-compile`: aprobámelo y lo corro, o corrélo vos.
+
+Siguiente: /spring-boot-test UC-001
+
+[resultado] ok (success)
+Sesión: 08867820-ea73-49fd-adc8-601fe7393106
