@@ -9,7 +9,7 @@
 **Trigger:** Un participante pide que se cancele su inscripción  
 **Status:** Approved  
 
-**Requirements:** [FR-003, NFR-001, NFR-002, C-001, C-002, C-003, C-004](../requirements.md)
+**Requirements:** [FR-003, NFR-001, NFR-002, C-001, C-002, C-003, C-004, C-006](../requirements.md)
 
 ## Preconditions
 
