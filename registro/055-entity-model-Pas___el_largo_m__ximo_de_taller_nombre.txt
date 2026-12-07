@@ -1,0 +1,43 @@
+Comando: /entity-model Pasá el largo máximo de taller.nombre (100), inscripcion.nombre (100) e inscripcion.documento (9) de Length/Precision a Validation Rules, como regla de validación.
+Modelo: opencode/deepseek-v4.1-flash-free
+Inicio: 2026-12-06 23:47:45
+Fin: 2026-12-06 23:49:13  código de salida: 0
+
+[execute]  -> completed
+[skill]  -> completed
+[execute]  -> completed
+[read]  -> completed
+[glob] docs/**/*.md -> completed
+[read]  -> completed
+[grep] 100|caracter|documento|largo|longitud -> completed
+[read]  -> completed
+[grep] varchar|VARCHAR\( -> completed
+[grep] entity_model|Validation Rules|Length -> completed
+[edit]  -> completed
+[edit]  -> completed
+[edit]  -> completed
+[read]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+Listo. Cargué `entity-model` y recorrí el flujo completo sobre `docs/entity_model.md`:
+
+**Cambios (3 celdas)**
+
+| Entidad.Atributo | Antes | Ahora |
+|---|---|---|
+| TALLER.nombre | `String` / `100` / `Not Null` | `String` / `-` / `Not Null, Max length: 100` |
+| INSCRIPCION.nombre | `String` / `100` / `Not Null` | `String` / `-` / `Not Null, Max length: 100` |
+| INSCRIPCION.documento | `String` / `9` / `Not Null` | `String` / `-` / `Not Null, Max length: 9` |
+
+**Flujo ejecutado**
+1. Leí `docs/requirements.md` (FR-001/FR-002 no fijan largos) y verifiqué que las reglas ya existen verbatim en UC-001 BR y UC-002 BR, con sus mensajes: «El documento no puede tener más de 9 caracteres.» y «El nombre no puede tener más de 100 caracteres.»
+2. Diagrama ER: sin cambios, no se agregaron ni quitaron entidades ni relaciones (TALLER 1—N INSCRIPCION).
+3. Tablas: 5 columnas, encabezados `###` en mayúsculas, tipos del catálogo (`Long`, `String`, `Date`, `Integer`, `Boolean`), FK `taller_id` con su línea en el diagrama y su entidad destino existente.
+4. `**Constraints:**` intacto.
+
+**Dos cosas que tenés que saber, no las tapo**
+
+1. `Max length: N` **no está en el vocabulario cerrado** del skill (solo admite `Primary Key`, `Not Null`, `Unique`, `Optional`, `Min/Max`, `Values`, `Format: Email`). Lo apliqué porque tu argumento lo pide explícitamente, pero es una excepción consciente a la regla del skill; si querés mantener el vocabulario cerrado, la única forma sería `Not Null, Min: 1, Max: N`, que inventaría una regla de mínimo que la spec no exige.
+2. Con `Length/Precision = -` el modelo **dejó de espejar el esquema Flyway** (`V001` y `V002` siguen con `VARCHAR(100)` y `VARCHAR(9)`), y AGENTS.md dice que el esquema de las migraciones debe coincidir con `entity_model.md`. El largo ahora vive solo como regla de validación, no como largo de columna. Si querés conservar la trazabilidad de esquema, avisame y lo revierto a mantener ambos.
+
+Sesión: ses_db19990acffeYyL3TjrOYRwKJW
