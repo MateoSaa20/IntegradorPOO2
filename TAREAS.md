@@ -168,8 +168,8 @@ Hoy: `alta`, `inscribir`, `cancelar`, `consultar`, `inicio`. Ciclo: `alta.Taller
 | # | Tarea | Skill AIUP | Commit | Hecha por | Fecha |
 |---|-------|-----------|--------|-----------|-------|
 | 6.1 | `README.md`: descripción, cómo correrlo y probarlo, extensión elegida, decisiones de diseño (links a ADR-005…010) | — | 🔧 `docs: README` | Juan Pablo Mencia | 2026-12-06 |
-| 6.2 | `./mvnw verify` completo, incluidas las `*IT`, sin errores | — | — | | |
-| 6.3 | Control como el del docente: `/implement` en UC-001…UC-005; que no haya diferencias de comportamiento con `docs/` (descartar el diff si es solo formato) | `/implement` | — (no se commitea si no hay cambios reales) | | |
+| 6.2 | `./mvnw verify` completo, incluidas las `*IT`, sin errores | — | — | Juan Pablo Mencia | 2026-12-06 |
+| 6.3 | Control como el del docente: `/implement` en UC-001…UC-005; que no haya diferencias de comportamiento con `docs/` (descartar el diff si es solo formato) | `/implement` | 🤖 UC-001…005: solo UC-002 (binding de A2) y UC-005 (marcas) cambiaron | Juan Pablo Mencia | 2026-12-06 |
 | 6.4 | Auditoría final de cobertura por UC | `/coverage-check` | — | Juan Pablo Mencia | 2026-12-06 |
 | 6.5 | `registro/` tiene salida y sesión de cada corrida | — | — | Juan Pablo Mencia | 2026-12-06 |
 | 6.6 | Historial: cada 🤖 tiene su 📝 anterior | — | — | Juan Pablo Mencia | 2026-12-06 |
