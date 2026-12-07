@@ -1,0 +1,43 @@
+Comando: /use-case-spec UC-002 Agregá a BR-001 y a A2 que el documento no puede superar los 9 caracteres y el nombre los 100, con los mensajes exactos: El documento no puede tener más de 9 caracteres. y El nombre no puede tener más de 100 caracteres.
+Modelo: opencode/deepseek-v4.1-flash-free
+Inicio: 2026-12-06 23:46:48
+Fin: 2026-12-06 23:47:45  código de salida: 0
+
+I'll load the skill and read the relevant specs first.
+
+[skill]  -> completed
+[read]  -> completed
+[glob] docs/use_cases/*.md -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[glob] docs/**/*.md -> completed
+[read]  -> completed
+[read]  -> completed
+[grep] BR-001|caracteres|100|9  -> completed
+[read]  -> completed
+[read]  -> completed
+[grep] Documento|documento|Nombre|nombre|caracteres -> completed
+Sin dudas que bloqueen: los límites ya coinciden con `docs/entity_model.md` (nombre 100, documento 9) y los mensajes vienen textuales. Aplico el cambio en A2 y BR-001.
+
+[edit]  -> completed
+[edit]  -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && python3 .opencode/skills/use-case-spec/scripts/validate_use_case.py --strict docs/use_cases/UC-002-inscribir-un-participante.md -> completed
+[read]  -> completed
+[read]  -> completed
+Listo. UC-002 actualizado y validado.
+
+**Archivo escrito:** `docs/use_cases/UC-002-inscribir-un-participante.md`
+
+- **A2 (Datos faltantes o inválidos):** el trigger ahora incluye documento de más de 9 y nombre de más de 100 caracteres, y el paso 1 muestra los mensajes exactos: «El documento no puede tener más de 9 caracteres.» y «El nombre no puede tener más de 100 caracteres.»
+- **BR-001 (Datos obligatorios):** agrega ambos límites con el mismo texto exacto y el rechazo de la inscripción.
+
+**Verificación:** `validate_use_case.py --strict` sobre el archivo → 1 archivo, 0 errores, 0 warnings. Coincide con `docs/entity_model.md` (nombre 100, documento 9). Sin flujos ni reglas nuevas: BR sigue 001–006 sin huecos.
+
+**Aclarado:** límites declarados por vos, mensajes textuales respetados.
+**Asumido:** 9 y 100 son máximos inclusivos (9/100 caracteres son válidos); si se exceden ambos campos se informan ambos mensajes; no se agregó exigencia de exactitud ni de que el documento sea numérico.
+**Abierto:** ninguno.
+
+Este cambio es semántico (regla de negocio), así que corresponde que lo revise `/spec-review UC-002` antes de mover el estado a `Reviewed`. Yo no lo corro: una revisión, un solo lugar.
+
+Sesión: ses_db19a714bffePO4MSkubTmkaqi

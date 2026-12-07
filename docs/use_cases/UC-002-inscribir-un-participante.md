@@ -35,10 +35,10 @@
 
 ### A2: Datos faltantes o inválidos
 
-**Trigger:** Faltan datos o algún dato es inválido (step 3)  
+**Trigger:** Faltan datos o algún dato es inválido, incluido un documento de más de 9 caracteres o un nombre de participante de más de 100 caracteres (step 3)  
 **Flow:**
 
-1. El sistema muestra un mensaje en español que indica qué dato falta o es inválido, sin perder los datos ingresados.
+1. El sistema muestra un mensaje en español que indica qué dato falta o es inválido, sin perder los datos ingresados. Cuando el documento supera los 9 caracteres, el mensaje es: «El documento no puede tener más de 9 caracteres.» Cuando el nombre del participante supera los 100 caracteres, el mensaje es: «El nombre no puede tener más de 100 caracteres.»
 2. Use case continues at step 3.
 
 ### A3: Cupo completo
@@ -105,7 +105,7 @@
 
 ### BR-001: Datos obligatorios
 
-El taller, el nombre y el documento son obligatorios para inscribir un participante.
+El taller, el nombre y el documento son obligatorios para inscribir un participante. El documento no puede tener más de 9 caracteres; si los supera, el sistema rechaza la inscripción con el mensaje «El documento no puede tener más de 9 caracteres.» El nombre del participante no puede tener más de 100 caracteres; si los supera, el sistema rechaza la inscripción con el mensaje «El nombre no puede tener más de 100 caracteres.»
 
 ### BR-002: Cupo
 
