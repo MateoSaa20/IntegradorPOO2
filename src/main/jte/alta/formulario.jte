@@ -14,7 +14,7 @@
         <form method="post" action="/talleres">
             <div class="mb-3">
                 <label class="form-label" for="nombre">Nombre</label>
-                <input class="form-control" id="nombre" name="nombre" type="text" value="${formulario.nombre()}"/>
+                <input class="form-control" id="nombre" name="nombre" type="text" maxlength="100" value="${formulario.nombre()}"/>
             </div>
             <div class="mb-3">
                 <label class="form-label" for="fecha">Fecha de inicio</label>

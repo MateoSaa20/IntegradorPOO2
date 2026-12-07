@@ -1,0 +1,101 @@
+Comando: /implement UC-001 Implementá la regla nueva de BR-001 y A1: el nombre del taller no puede superar los 100 caracteres y se rechaza con el mensaje exacto El nombre no puede tener más de 100 caracteres. Validala en la entidad Taller y poné maxlength=100 en el input del formulario de alta. No crees tests.
+Modelo: nvidia/minimaxai/minimax-m3.1-flash
+Inicio: 2026-12-07 02:33:49
+Fin: 2026-12-07 03:25:09  código de salida: 0
+
+[skill]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[read]  -> completed
+[read]  -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && git log --oneline -6 && echo "--- status" && git status --short && echo "--- docs" && ls docs/ docs/use_cases/ && echo "--- java" && find src/main -name '*.java' | sort && echo "--- jte" && find src/main/jte -type f | sort -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && git show --stat b04f2f3 && echo "=== diff" && git show b04f2f3 -- src/main && echo "=== adr" && ls docs/adr/ && echo "=== registro" && cat registro/067-implement-UC-001_Implement___la_regla_nueva_de_BR.txt -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && head -40 docs/adr/ADR-005.md && echo "=====" && for f in docs/adr/ADR-0*.md docs/adr/ADR-01*.md; do echo "--- $f"; grep -m3 -i '^#\|Estado\|Decision' "$f" | head -5; done -> completed
+[read]  -> completed
+[read]  -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && find src/main/resources -maxdepth 1 -type f | sort && echo "---" && cat src/main/resources/application.properties 2>/dev/null && echo "--- migrations" && ls src/main/resources/db/migration/ -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && cat src/main/resources/db/migration/V001__create_taller_table.sql && echo "=== 002" && cat src/main/resources/db/migration/V002__create_inscripcion_table.sql -> completed
+[read]  -> completed
+[read]  -> completed
+La entidad ya valida la regla (commit `b04f2f3`); falta el `maxlength` en la vista. Verifico el resto del flujo antes de tocar la plantilla.
+
+[edit]  -> completed
+[read]  -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && ./mvnw -q compile 2>&1 | tail -30 && echo "EXIT=$?" -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && ./mvnw -q test 2>&1 | tail -30; echo "EXIT=${PIPESTATUS[0]}" -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && ./mvnw test 2>&1 | grep -E "Tests run|ERROR\]|FAIL|BUILD" | head -40 -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && grep -rn "maxlength" target/generated-sources/ 2>/dev/null | head -5; echo "---"; git diff -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && gentle-ai review mode status 2>&1 | head -20 -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && gentle-ai review assess --cwd /home/jpmencia/Documentos/IntegradorPOO2 --agent opencode --json 2>&1 | head -40 -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && gentle-ai review capabilities --contract gentle-ai.review-integration/v2 2>&1 | head -40 -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && gentle-ai review status --cwd /home/jpmencia/Documentos/IntegradorPOO2 --contract gentle-ai.review-integration/v2 --agent opencode --next-transition --lenses readability --lenses-reason "Se agrego el atributo maxlength=100 al input de nombre del formulario de alta de UC-001; cambia el HTML publicado de la pantalla de alta." 2>&1 | head -40 -> completed
+[grep] 101|100 caracteres|repeat\( -> completed
+[grep] repeat|nombre|fill -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && ls -la | head -30 && echo "--- registro" && ls registro/ | tail -5 -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && ./mvnw -q test-compile 2>&1 | tail -5; echo "COMPILE_EXIT=${PIPESTATUS[0]}" -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[shell] cd /home/jpmencia/Documentos/IntegradorPOO2 && ./mvnw verify 2>&1 | grep -E "Tests run:|BUILD|ERROR\] .*Test" | tail -20 -> completed
+[execute]  -> completed
+Listo. Ahí va lo que encontré y lo que cambié.
+
+## Hallazgo clave: la regla de dominio ya estaba implementada
+
+El constructor de `Taller` ya validaba los 100 caracteres con el mensaje exacto, desde el commit `b04f2f3` de una corrida anterior:
+
+```java
+// UC-001 BR-001: el nombre del taller no puede superar los 100 caracteres.
+if (nombre.strip().length() > 100) {
+    throw new TallerException("El nombre no puede tener más de 100 caracteres.");
+}
+```
+
+El flujo completo ya estaba Reconciliado: `TallerService` delega en la entidad, `TallerController` captura `TallerException` y vuelve al formulario con `FormularioAltaTaller.conError(nombre, ...)`, o sea **sin perder los datos ingresados** (requisito de A1 y NFR-002). `entity_model.md` y la migración `V001` ya declaran `VARCHAR(100)`.
+
+Lo que faltaba era **exactamente una cosa**: el `maxlength` en la vista.
+
+## Cambio único
+
+`src/main/jte/alta/formulario.jte:17`
+
+```html
+<input class="form-control" id="nombre" name="nombre" type="text" maxlength="100" value="${formulario.nombre()}"/>
+```
+
+No toqué la entidad, ni el servicio, ni el controlador, ni el DTO. No creé tests, como pediste.
+
+## Verificación
+
+- `./mvnw -q compile` → OK (la plantilla JTE precompilada en `target/generated-sources/jte` ya contiene el atributo, o sea se sirve de verdad).
+- `./mvnw test` → 76/76 verde.
+- `./mvnw verify` → 76 unit/MockMvc + 25 IT de Playwright, `BUILD SUCCESS`.
+
+**Risk: none** — el `maxlength` es una restricción de cliente; la garantía real sigue estando en la entidad, que es donde vive la regla.
+
+## Dos cosas que te tengo que decir, sin vueltas
+
+**1. La revisión nativa (RDD) no pudo correr.** El switch está en `on` (por default, nadie lo desactivó), pero `gentle-ai review status` devuelve `immutable_review_transport_unsupported`: este runtime OpenCode no declara el relay V2 administrado, así que no hay transporte de revisión inmutable. Te dejo el resultado tipado tal cual — no invento un PASS. El assessment, además, vino como `high_risk` con `changed_paths: 0` porque no pudo evaluar el diff; tomalo como assessment **no concluyente**, no como "el cambio es riesgoso". Si querés habilitar la revisión acá, el comando es `gentle-ai review mode disable --scope clone --cwd <repo>` (o corrélo bajo Claude Code / Codex).
+
+**2. Hay un `registro/067-...txt` sin trackear** en el repo. Es del script que dispara esta corrida, no mío; no lo commiteé porque no me pediste commits.
+
+Cerró con: `Siguiente: /spring-boot-test UC-001` — si querés que el `maxlength` quede cubierto del lado del navegador.
+
+Sesión: ses_db101895dffebQHDnQNsrf7Q6r
