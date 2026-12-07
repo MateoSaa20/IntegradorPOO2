@@ -1,0 +1,23 @@
+Comando: /entity-model Corregí tres cosas sin tocar lo demás: (1) volvé a poner Length/Precision 100 en taller.nombre, 100 en inscripcion.nombre y 9 en inscripcion.documento, porque el esquema Flyway debe coincidir con el modelo; (2) conservá la regla de largo en Validation Rules como Max length: N; (3) agregá a TALLER.fecha_limite la regla de que no puede ser posterior a fecha, y cambiá la descripción Fecha del taller por Fecha de inicio del taller.
+Modelo: opencode/deepseek-v4.1-flash-free
+Inicio: 2026-12-06 23:54:44
+Fin: 2026-12-06 23:55:42  código de salida: 1
+
+I'll load the skill first.
+
+[skill]  -> completed
+[read]  -> completed
+[glob] src/main/resources/db/migration/*.sql -> completed
+[read]  -> completed
+[read]  -> completed
+[glob] docs/use_cases/*.md -> completed
+[grep] fecha_limite|fecha límite|límite de inscripción -> completed
+[grep] fecha|100|documento -> completed
+Verificado contra Flyway (`VARCHAR(100)`, `VARCHAR(100)`, `VARCHAR(9)`) y contra UC-001 (`fecha de inicio`, `fecha límite ≤ fecha de inicio`). Aplico solo esos tres puntos.
+
+[edit]  -> completed
+[edit]  -> completed
+[read]  -> completed
+[grep] Fecha del taller -> completed
+[shell] git -C /home/jpmencia/Documentos/IntegradorPOO2 diff --stat && git -C /home/jpmencia/Documentos/IntegradorPOO2 diff -- docs/entity_model.md -> completed
+Sesión: ses_db1932bcfffe1cylwcAAvMREkQ
