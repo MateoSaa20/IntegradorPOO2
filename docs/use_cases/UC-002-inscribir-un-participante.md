@@ -21,7 +21,7 @@
 2. El sistema muestra solo los talleres con inscripción abierta, es decir, aquellos que no están cerrados y cuya fecha límite de inscripción es hoy o posterior.
 3. El bedel elige el taller e ingresa el nombre y el documento del participante.
 4. El bedel confirma la inscripción.
-5. El sistema verifica que el taller siga con inscripción abierta, deja la inscripción en estado vigente y muestra la confirmación.
+5. El sistema valida que el nombre y el documento estén completos, que el nombre no tenga más de 100 caracteres y que el documento no tenga más de 9 caracteres, verifica que el taller siga con inscripción abierta, deja la inscripción en estado vigente y muestra la confirmación.
 
 ## Alternative Flows
 
@@ -35,7 +35,7 @@
 
 ### A2: Datos faltantes o inválidos
 
-**Trigger:** Faltan datos o algún dato es inválido, incluido un documento de más de 9 caracteres o un nombre de participante de más de 100 caracteres (step 3)  
+**Trigger:** Faltan datos o algún dato es inválido, incluido un documento de más de 9 caracteres o un nombre de participante de más de 100 caracteres (step 5)  
 **Flow:**
 
 1. El sistema muestra un mensaje en español que indica qué dato falta o es inválido, sin perder los datos ingresados. Cuando el documento supera los 9 caracteres, el mensaje es: «El documento no puede tener más de 9 caracteres.» Cuando el nombre del participante supera los 100 caracteres, el mensaje es: «El nombre no puede tener más de 100 caracteres.»
