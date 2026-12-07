@@ -181,6 +181,10 @@ Hoy: `alta`, `inscribir`, `cancelar`, `consultar`, `inicio`. Ciclo: `alta.Taller
 | 6.12 | Implementar el largo máximo en `Inscripcion` | `/implement` | 🤖 `/implement UC-002` (`e9a59e6`) | Juan Pablo Mencia | 2026-12-07 |
 | 6.13 | MockMvc de los bordes de largo (100/101 y 9/10) | `/spring-boot-test` | 🤖 `/spring-boot-test UC-001` (`8aa167b`), `UC-002` (`d5db106`) | Juan Pablo Mencia | 2026-12-07 |
 | 6.14 | `./mvnw verify` completo: 76 pruebas + 25 IT en verde | — | — | Juan Pablo Mencia | 2026-12-07 |
-| 6.15 | Merge final y entrega | — | 🔀 | | |
+| 6.15 | Corrida de OpenCode del mismo `/spec-review` de 6.10, que se creyó cortada y terminó después: agregó su salida al final de `registro/060-…txt` (el archivo quedó con las dos corridas) y su `.export.json` | `/spec-review` | 🤖 `eb486f2` (sin cambios en el proyecto) | Juan Pablo Mencia | 2026-12-07 |
+| 6.16 | Corrida 067: `maxlength="100"` en el nombre del formulario de alta | `/implement` | 🤖 `/implement UC-001` (`baa9697`) | Juan Pablo Mencia | 2026-12-07 |
+| 6.17 | Corrida 068: `maxlength="100"` en el nombre y `maxlength="9"` en el documento del formulario de inscripción | `/implement` | 🤖 `/implement UC-002` (`0e5f9a3`) | Juan Pablo Mencia | 2026-12-07 |
+| 6.18 | Corridas 069 y 070: pruebas de largo de UC-001 y UC-002 (ya estaban desde 6.13) | `/spring-boot-test` | 🤖 `/spring-boot-test UC-001` (`4c86dd8`), `UC-002` (`c7edcf6`), ambas sin cambios en el proyecto | Juan Pablo Mencia | 2026-12-07 |
+| 6.19 | Merge final y entrega | — | 🔀 | | |
 
 > 🏁 **Hito semana 2:** partes 3, 4 y 5 completas y entregadas.
