@@ -27,10 +27,10 @@ _Ninguna — el bedel puede dar de alta un taller en cualquier momento._
 
 ### A1: Datos faltantes o inválidos
 
-**Trigger:** Faltan datos o algún dato es inválido (step 5)  
+**Trigger:** Faltan datos o algún dato es inválido, incluido un nombre de taller de más de 100 caracteres (step 5)  
 **Flow:**
 
-1. El sistema muestra un mensaje en español que indica qué dato falta o es inválido, sin perder los datos ingresados.
+1. El sistema muestra un mensaje en español que indica qué dato falta o es inválido, sin perder los datos ingresados. Cuando el nombre del taller supera los 100 caracteres, el mensaje es: «El nombre no puede tener más de 100 caracteres.»
 2. Use case continues at step 3.
 
 ### A2: Fechas incoherentes
@@ -65,7 +65,7 @@ _Ninguna — el bedel puede dar de alta un taller en cualquier momento._
 
 ### BR-001: Datos obligatorios y fechas coherentes
 
-El nombre, la fecha de inicio, la fecha límite de inscripción y el cupo son obligatorios para dar de alta un taller. Debe cumplirse que la fecha de alta < la fecha límite de inscripción <= la fecha de inicio, donde la fecha de alta es el día en que se da de alta el taller.
+El nombre, la fecha de inicio, la fecha límite de inscripción y el cupo son obligatorios para dar de alta un taller. El nombre del taller no puede superar los 100 caracteres; si los supera, el sistema rechaza el alta con el mensaje «El nombre no puede tener más de 100 caracteres.» Debe cumplirse que la fecha de alta < la fecha límite de inscripción <= la fecha de inicio, donde la fecha de alta es el día en que se da de alta el taller.
 
 ### BR-002: Formato de las fechas
 

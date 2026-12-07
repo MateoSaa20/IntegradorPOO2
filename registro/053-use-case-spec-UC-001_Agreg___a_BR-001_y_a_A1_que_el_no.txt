@@ -1,0 +1,46 @@
+Comando: /use-case-spec UC-001 Agregá a BR-001 y a A1 que el nombre del taller no puede superar los 100 caracteres, con el mensaje exacto: El nombre no puede tener más de 100 caracteres.
+Modelo: opencode/deepseek-v4.1-flash-free
+Inicio: 2026-12-06 23:45:06
+Fin: 2026-12-06 23:46:48  código de salida: 0
+
+I'll load the skill first and follow its complete flow.
+
+[skill]  -> completed
+[execute]  -> completed
+[shell] ls docs/ docs/use_cases/ 2>/dev/null -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[grep] nombre|100|varchar -> completed
+[shell] ls docs/adr; echo '---'; grep -rn "100" docs/*.md docs/adr docs/use_cases | head -40 -> completed
+[edit]  -> completed
+[edit]  -> completed
+[shell] python3 .opencode/skills/use-case-spec/scripts/validate_use_case.py --strict docs/use_cases/UC-*.md; echo "exit=$?" -> completed
+[read]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+Listo. Cambié `docs/use_cases/UC-001-dar-de-alta-un-taller.md`.
+
+**Qué quedó**
+
+- **BR-001** ahora dice que el nombre del taller no puede superar los 100 caracteres y que, si los supera, el sistema rechaza el alta con el mensaje exacto «El nombre no puede tener más de 100 caracteres.»
+- **A1** (Datos faltantes o inválidos) incluye la longitud del nombre en su trigger y, en el paso 1, el mensaje exacto para ese caso. Sigue volviendo al paso 3 sin perder los datos.
+
+**Verificación**
+
+- `validate_use_case.py --strict docs/use_cases/UC-*.md` → 5 archivos, 0 errores, 0 warnings.
+- `docs/entity_model.md` ya declara `taller.nombre` como `String(100)`, así que la regla y el esquema coinciden. No hay ADR que contradiga esto.
+
+**Decisiones y supuestos**
+
+- Puse el mensaje en los dos lugares porque lo pediste para BR-001 *y* A1. El costo es una repetición del string entre la regla y el flujo; si preferís que la regla solo enuncie el límite y el mensaje viva únicamente en A1, lo ajusto.
+- Dejé `**Status:** Approved` como estaba: no pediste cambiarlo. Ojo con esto — modificaste una especificación aprobada, y el flujo del skill indica que antes de volver a `Reviewed` corresponde una revisión semántica.
+
+**Siguiente paso**
+
+Corré `/spec-review UC-001`: el validador solo chequea estructura, no si la regla es testeable ni si el flujo cubre el caso. Es el paso 16 del skill y no lo ejecuto yo.
+
+Sesión: ses_db19bfcd6ffeBMhQ8AhakRITJH
