@@ -31,7 +31,8 @@ public class InscripcionController {
 
     @PostMapping
     public String confirmar(@RequestParam(required = false) String tallerId,
-            @RequestParam String nombre, @RequestParam String documento,
+            @RequestParam(required = false) String nombre,
+            @RequestParam(required = false) String documento,
             Model model, RedirectAttributes redirect) {
         try {
             inscripciones.inscribir(taller(tallerId), nombre, documento);
@@ -39,7 +40,8 @@ public class InscripcionController {
             return "redirect:/inscripciones/nueva";
         } catch (InscripcionException ex) {
             model.addAttribute("formulario", new FormularioInscripcion(inscripciones.talleres(),
-                    tallerId == null ? "" : tallerId, nombre, documento, ex.getMessage(), null));
+                    tallerId == null ? "" : tallerId, nombre == null ? "" : nombre,
+                    documento == null ? "" : documento, ex.getMessage(), null));
             return "inscribir/formulario";
         }
     }

@@ -1,0 +1,83 @@
+Comando: /implement UC-002
+Modelo: opencode/deepseek-v4.1-flash-free
+Inicio: 2026-12-06 23:27:17
+Fin: 2026-12-06 23:30:44  código de salida: 0
+
+[skill]  -> completed
+[glob] docs/use_cases/*UC-002* -> completed
+[glob] docs/**/adr/*.md -> completed
+[read]  -> completed
+[read]  -> completed
+[glob] docs/glossary.md -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[shell] find src -type f | sort && echo "---" && ls docs -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[read]  -> completed
+[shell] git status --short && echo "---" && git log --oneline -6 && echo "---" && git branch --show-current -> completed
+[shell] ls -la registro 2>/dev/null | head -20; echo "---"; cat registro/049-implement-UC-002.txt 2>/dev/null | head -40 -> completed
+[read]  -> completed
+[read]  -> completed
+Ya leí el caso, los requisitos enlazados, el glosario, el modelo de entidades, las 11 ADR y el código existente. La implementación de UC-002 ya existe (entidad, repositorio, servicio, controlador, plantilla), así que reconcilio en lugar de duplicar. Encontré una desviación real de A2:
+
+[edit]  -> completed
+[shell] mvn -q test-compile 2>&1 | tail -20; echo "EXIT=$?" -> completed
+[shell] mvn -q -Dtest='UC002*Test,ArquitecturaTest' test 2>&1 | tail -30; echo "EXIT=${PIPESTATUS[0]}" -> completed
+[shell] grep -h "Tests run" target/surefire-reports/*.txt 2>/dev/null; echo "---"; ls target/surefire-reports/*.txt 2>/dev/null | head -> completed
+[shell] git diff -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+Listo. Corrí el flujo completo del skill `implement` para UC-002.
+
+## Qué encontré
+
+- `**Status:** Approved` → seguí.
+- Requisitos enlazados: FR-002, NFR-001, NFR-002, C-001..C-006. Todos resuelven.
+- Glosario, `entity_model.md` y ADR-001..011 leídos. ADR-005 (paquetes por capa), ADR-008 (TransactionTemplate + conflicto) y ADR-011 (booleano de cierre) mandan sobre el código actual.
+- **La implementación ya existía completa**: `InscripcionController`, `InscripcionService`, `Inscripcion`, `Taller.inscribir`, `FormularioInscripcion`, `inscribir/formulario.jte` y las marcas `UC-002 BR-001..BR-006` están en entidad/servicio, no en controlador ni plantilla. No dupliqué nada ni agregué migración.
+
+## Único cambio (desviación real de A2)
+
+`InscripcionController.confirmar` declaraba `nombre` y `documento` como `@RequestParam` obligatorios: si el parámetro faltaba, Spring devolvía HTTP 400 y se perdía el formulario. A2 y NFR-002 piden mensaje en español en la misma pantalla conservando lo ingresado. Ahora son `required = false` y el formulario se rearma con cadena vacía; el dominio sigue emitiendo `El nombre es obligatorio.` / `El documento es obligatorio.`
+
+Compila (`mvn -q test-compile`). Corrí además los tests existentes de UC-002, el de conflicto de taller y Arquitectura: **71 tests, 0 fallos**.
+
+Risk: none (cambio acotado al binding de entrada; el contrato HTTP solo se vuelve más tolerante y los tests lo cubren).
+
+## Preguntas abiertas (no las resolví por suposición)
+
+- **UC-002 A2**: el caso dice "algún dato es inválido" pero solo define obligatoriedad. `documento` es `VARCHAR(9)` y `nombre` `VARCHAR(100)`; un valor más largo hoy termina en error de base (500), no en mensaje de negocio. Falta que la especificación diga qué es inválido y con qué mensaje. Señalá esto con `/use-case-spec`.
+
+No toqué `**Status:**` ni corrí la auditoría.
+
+**Siguiente:** `/spring-boot-test UC-002`
+
+Sesión: ses_db1ac4edaffeje7kjy8MzpN02I
