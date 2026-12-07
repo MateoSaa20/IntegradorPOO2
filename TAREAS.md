@@ -185,6 +185,6 @@ Hoy: `alta`, `inscribir`, `cancelar`, `consultar`, `inicio`. Ciclo: `alta.Taller
 | 6.16 | Corrida 067: `maxlength="100"` en el nombre del formulario de alta | `/implement` | 🤖 `/implement UC-001` (`baa9697`) | Juan Pablo Mencia | 2026-12-07 |
 | 6.17 | Corrida 068: `maxlength="100"` en el nombre y `maxlength="9"` en el documento del formulario de inscripción | `/implement` | 🤖 `/implement UC-002` (`0e5f9a3`) | Juan Pablo Mencia | 2026-12-07 |
 | 6.18 | Corridas 069 y 070: pruebas de largo de UC-001 y UC-002 (ya estaban desde 6.13) | `/spring-boot-test` | 🤖 `/spring-boot-test UC-001` (`4c86dd8`), `UC-002` (`c7edcf6`), ambas sin cambios en el proyecto | Juan Pablo Mencia | 2026-12-07 |
-| 6.19 | Merge final y entrega | — | 🔀 | | |
+| 6.19 | Merge final y entrega | — | 🔀 push de `main` a `origin` | Juan Pablo Mencia | 2026-12-07 |
 
 > 🏁 **Hito semana 2:** partes 3, 4 y 5 completas y entregadas.
