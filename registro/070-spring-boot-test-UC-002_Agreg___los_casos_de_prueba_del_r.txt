@@ -1,0 +1,52 @@
+Comando: /spring-boot-test UC-002 Agregá los casos de prueba del rechazo por documento de más de 9 caracteres y por nombre de participante de más de 100 caracteres, con los mensajes exactos, dentro del flujo A2.
+Modelo: nvidia/minimaxai/minimax-m3.1-flash
+Inicio: 2026-12-07 05:56:46
+Fin: 2026-12-07 06:42:18  código de salida: 0
+
+[skill]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[glob] docs/use_cases/UC-002* -> completed
+[read]  -> completed
+[glob] src/test/**/*.java -> completed
+[read]  -> completed
+[shell] git status --short && echo "---BRANCH---" && git branch --show-current && echo "---LOG---" && git log --oneline -5 && echo "---DIFF STAT---" && git diff --stat -> completed
+[read]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[shell] ls -1 registro | tail -20 -> completed
+[read]  -> completed
+[read]  -> completed
+[shell] ./mvnw -q test -Dtest='UC002InscribirUnParticipanteTest' 2>&1 | tail -30; echo "exit=${PIPESTATUS[0]}"; grep -h "Tests run" target/surefire-reports/*UC002InscribirUnParticipanteTest.txt 2>/dev/null -> completed
+[shell] ./mvnw -q test > /tmp/opencode/uc002-suite-070.log 2>&1; echo "exit=$?"; grep -h "Tests run" target/surefire-reports/*.txt | awk -F'[:,]' '{r+=$2;f+=$4;e+=$6;s+=$8} END {print "run="r" failures="f" errors="e" skipped="s}' -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+[execute]  -> completed
+**Los casos que pediste ya existen y están commiteados** — no agregué duplicados.
+
+Verifiqué el flujo completo del skill:
+
+**Spec** (`docs/use_cases/UC-002-inscribir-un-participante.md`): `**Status:** Approved` → se puede probar sin consultar `/spec-review`. A2 y BR-001 traen los mensajes exactos.
+
+**Cobertura existente** en `src/test/java/edu/unam/talleres/controlador/UC002InscribirUnParticipanteTest.java`:
+
+- `rechazaUnDocumentoDeMasDeNueveCaracteresYConservaLoIngresado` (línea 169) — `scenario = "A2: Datos faltantes o inválidos"`, `businessRules = {"BR-001"}`: documento de 10 caracteres vuelve a `inscribir/formulario` con «El documento no puede tener más de 9 caracteres.», conserva taller/nombre/documento y no persiste inscripción.
+- `rechazaUnNombreDeMasDeCienCaracteresYConservaLoIngresado` (línea 187) — mismo escenario: nombre de 101 caracteres con «El nombre no puede tener más de 100 caracteres.», datos conservados y nada persistido.
+- `aceptaUnDocumentoDeNueveCaracteresYUnNombreDeCien` (línea 205) — pindea que los límites son inclusivos.
+
+Eso ya lo había entregado la corrida 066 (commit `d5db106`); esta es la misma petición re-ejecutada (registro 070). Agregar los casos de nuevo solo habría metido ruido.
+
+**Regla fuera del test** (requisito del skill): vive en `src/main/java/edu/unam/talleres/modelo/Inscripcion.java:51-58`, con los mismos mensajes exactos.
+
+**Verificación observada:**
+- `./mvnw test -Dtest='UC002InscribirUnParticipanteTest'` → `Tests run: 15, Failures: 0, Errors: 0`
+- `./mvnw test` (suite completa) → `run=76 failures=0 errors=0 skipped=0`, exit 0
+
+Sin cambios de código ni de tests: el working tree solo tiene el archivo de registro del harness. `Risk: none` (no hubo mutación de fuentes).
+
+Siguiente: `/coverage-check UC-002`
+
+Sesión: ses_db047b88dffean4ZtM9CMVLtIT
