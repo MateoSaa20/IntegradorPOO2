@@ -1,3 +1,9 @@
+# Integrantes del Grupo
+Aegerter Valentino
+Firka Nicolás 
+Mencia Juan Pablo
+Saavedra Fabio Mateo
+
 # Talleres — inscripción a talleres de extensión
 
 Aplicación web para la bedelía de la facultad. Reemplaza la planilla de papel: registra cada
