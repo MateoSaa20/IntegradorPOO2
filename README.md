@@ -1,7 +1,10 @@
 # Integrantes del Grupo
 Aegerter Valentino
+
 Firka Nicolás 
+
 Mencia Juan Pablo
+
 Saavedra Fabio Mateo
 
 # Talleres — inscripción a talleres de extensión
